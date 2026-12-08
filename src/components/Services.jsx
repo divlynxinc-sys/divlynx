@@ -90,8 +90,8 @@ const GROUPS = [
       {
         icon: FiCreditCard,
         title: "POS systems",
-        blurb: "Reliable point-of-sale platforms that connect checkout, inventory, customers and reporting.",
-        points: ["Sales and payment workflows", "Inventory management", "Receipts and reporting", "Multi-location operations"],
+        blurb: "Reliable point-of-sale platforms that keep sales, access, devices and business data working as one system.",
+        points: ["Role-based access and multi-user workflows", "Real-time data sync and automatic backups", "Receipt printers and connected hardware", "Updates, versioning and ongoing support"],
       },
     ],
   },

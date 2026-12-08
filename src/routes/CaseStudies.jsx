@@ -195,6 +195,31 @@ const CASES = [
     quote: "Execution was swift and outcomes exceeded expectations. Strong recommendation.",
     href: "https://metastore.pk/",
   },
+  {
+    service: "Point-of-sale product development",
+    client: "Melado B17",
+    region: "Pakistan",
+    image: "/assets/projects/2.png",
+    imageWidth: 1363,
+    imageHeight: 724,
+    title: "A dependable POS system built around daily restaurant operations",
+    challenge:
+      "Melado B17 needed a point-of-sale system that staff could rely on throughout service, while giving each team member the right level of access and keeping operational data protected across devices and software updates.",
+    built: [
+      "Role-based accounts and permissions for the different people operating the POS",
+      "Synchronized data flows so current sales and operational records remain consistent across the system",
+      "Automatic backups designed to protect business data without relying on a manual routine",
+      "Managed application updates and version support for a stable, maintainable deployment",
+      "Integrated support for receipt printers and the restaurant's connected locker hardware",
+    ],
+    outcome: [
+      "Staff can use one consistent sales workflow with access appropriate to their responsibilities",
+      "Operational records stay synchronized and are backed up automatically",
+      "Essential counter hardware works within the same day-to-day POS experience",
+      "The system can receive supported updates without leaving the restaurant on an unmanaged version",
+    ],
+    stack: ["POS system", "Role-based access", "Data sync", "Automatic backups", "Hardware integration"],
+  },
 ];
 
 /* Live screenshots shared with the home page's work section */
@@ -226,6 +251,9 @@ function Mark({ d }) {
 
 function CaseCard({ item, index }) {
   const shot = SHOTS[item.client];
+  const hasImage = Boolean(item.image || shot);
+  const image = item.image || `/assets/projects/${shot}-760.webp`;
+  const imageSet = item.image ? undefined : `/assets/projects/${shot}-760.webp 760w, /assets/projects/${shot}.webp 1400w`;
   return (
     <article id={slugFor(item.client)} className="case reveal">
       <header className="case__head">
@@ -243,19 +271,34 @@ function CaseCard({ item, index }) {
           {item.client} · {item.region}
         </p>
 
-        {shot && (
+        {hasImage && item.href && (
           <a className="case__shot" href={item.href} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true">
             <img
-              src={`/assets/projects/${shot}-760.webp`}
-              srcSet={`/assets/projects/${shot}-760.webp 760w, /assets/projects/${shot}.webp 1400w`}
+              src={image}
+              srcSet={imageSet}
               sizes="(max-width: 900px) 100vw, 460px"
-              width="760"
-              height="480"
+              width={item.imageWidth || 760}
+              height={item.imageHeight || 480}
               alt=""
               loading="lazy"
               decoding="async"
             />
           </a>
+        )}
+
+        {hasImage && !item.href && (
+          <div className="case__shot">
+            <img
+              src={image}
+              srcSet={imageSet}
+              sizes="(max-width: 900px) 100vw, 460px"
+              width={item.imageWidth || 760}
+              height={item.imageHeight || 480}
+              alt={`${item.client} point-of-sale interface`}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
         )}
 
         {item.href && (

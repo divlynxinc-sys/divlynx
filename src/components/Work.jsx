@@ -17,6 +17,16 @@ const PROJECTS = [
     href: "https://www.sincere-estate.nl/",
   },
   {
+    client: "Melado B17",
+    title: "Restaurant point-of-sale system",
+    kind: "POS",
+    region: "Pakistan",
+    note: "A restaurant POS built for dependable counter operations, with role-based access, synchronized records, automatic backups, supported updates, and connected hardware.",
+    tech: ["Multi-role access", "Data sync", "Automatic backups", "Printer and locker support"],
+    imageSrc: "/assets/projects/2.png",
+    imageHeight: 724,
+  },
+  {
     client: "JobSynk AI",
     title: "AI resume and job application platform",
     kind: "Product",
@@ -127,10 +137,9 @@ const PROJECTS = [
   },
 ];
 
-// The landing page is deliberately limited to work visitors can open and
-// verify today. Archived and private engagements remain in the full case-study
-// view, where there is enough room to explain them properly.
-const LIVE_PROJECTS = PROJECTS.filter((project) => Boolean(project.href));
+// The landing page shows projects with an approved visual. Public products link
+// out; private engagements such as Melado remain intentionally non-clickable.
+const SHOWCASE_PROJECTS = PROJECTS.filter((project) => Boolean(project.image || project.imageSrc));
 
 /* Keep the arrow on the same line as the last word, so it never wraps alone. */
 function lastWordWith(text, icon) {
@@ -161,28 +170,42 @@ export default function Work() {
         </div>
 
         <ul className="work__list">
-          {LIVE_PROJECTS.map((p, i) => (
+          {SHOWCASE_PROJECTS.map((p, i) => (
             <li
               key={p.title}
               className="work__row reveal"
               style={{ "--reveal-delay": `${(i % 2) * 80}ms` }}>
-              <a
-                className="work__visual"
-                href={p.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Open ${p.client} live website`}>
-                <img
-                  src={`${p.image}.webp`}
-                  srcSet={`${p.image}-760.webp 760w, ${p.image}.webp 1400w`}
-                  sizes="(max-width: 900px) 100vw, 680px"
-                  width="1400"
-                  height={p.imageHeight}
-                  alt={`${p.client} live product interface`}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </a>
+              {p.href ? (
+                <a
+                  className="work__visual"
+                  href={p.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Open ${p.client} live website`}>
+                  <img
+                    src={`${p.image}.webp`}
+                    srcSet={`${p.image}-760.webp 760w, ${p.image}.webp 1400w`}
+                    sizes="(max-width: 900px) 100vw, 680px"
+                    width="1400"
+                    height={p.imageHeight}
+                    alt={`${p.client} live product interface`}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+              ) : (
+                <div className="work__visual">
+                  <img
+                    src={p.imageSrc}
+                    sizes="(max-width: 900px) 100vw, 680px"
+                    width="1363"
+                    height={p.imageHeight}
+                    alt={`${p.client} point-of-sale interface`}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              )}
 
               <div className="work__main">
                 {/* Same order as the team cards: name, handwritten role line, description */}

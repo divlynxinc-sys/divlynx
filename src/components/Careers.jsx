@@ -36,38 +36,50 @@ export default function Careers() {
     <section id="careers" className="band careers">
       <div className="shell">
         <header className="careers__head">
-          <div>
-            <h2 className="display h2">
+          <div className="careers__heading">
+            <p className="careers__eyebrow">Careers at Divlynx</p>
+            <h1 className="display h2">
               Do work you can <Scribble variant="underline">point to</Scribble>.
-            </h2>
-          </div>
-          <div className="careers__intro">
+            </h1>
             <p className="lede">
               We are building a small, senior team that cares about useful software, direct
               communication, and taking responsibility from first idea through launch.
             </p>
           </div>
+          <ul className="careers__meta" aria-label="Work location and approach">
+            <li>Islamabad</li>
+            <li>Flexible hybrid</li>
+            <li>Small delivery teams</li>
+          </ul>
         </header>
 
-        <div className="careers__paths">
-          {PATHS.map((path, index) => {
-            const Icon = path.icon;
-            return (
-              <article
-                key={path.title}
-                className="career-path reveal"
-                style={{ "--reveal-delay": `${Math.round((index * .08) * 1000)}ms` }}>
-              <Icon className="career-path__icon" aria-hidden="true" />
-                <h3>{path.title}</h3>
-                <p>{path.text}</p>
-              </article>
-            );
-          })}
-        </div>
+        <section className="careers__areas" aria-labelledby="career-areas-title">
+          <div className="careers__section-head">
+            <p className="careers__label">Where you could fit</p>
+            <h2 id="career-areas-title">Different disciplines. One delivery team.</h2>
+          </div>
+          <div className="careers__paths">
+            {PATHS.map((path, index) => {
+              const Icon = path.icon;
+              return (
+                <article
+                  key={path.title}
+                  className="career-path reveal"
+                  style={{ "--reveal-delay": `${Math.round((index * .08) * 1000)}ms` }}>
+                  <span className="career-path__number" aria-hidden="true">0{index + 1}</span>
+                  <Icon className="career-path__icon" aria-hidden="true" />
+                  <h3>{path.title}</h3>
+                  <p>{path.text}</p>
+                </article>
+              );
+            })}
+          </div>
+        </section>
 
         <div className="careers__details">
           <div className="careers__values">
             <p className="careers__label">What matters here</p>
+            <h2>How we show up for the work.</h2>
             <ul>
               <li><strong>Ownership</strong><span>You understand the problem and stay involved through delivery.</span></li>
               <li><strong>Craft</strong><span>You care about clarity, reliability, and details customers actually notice.</span></li>
@@ -80,6 +92,7 @@ export default function Careers() {
 
           <div className="careers__process">
             <p className="careers__label">How hiring works</p>
+            <h2>A straightforward process, with no theatre.</h2>
             <ol>
               {PROCESS.map(([number, title, text]) => (
                 <li key={number}>
@@ -90,7 +103,11 @@ export default function Careers() {
             </ol>
 
             <aside className="careers__cta">
-              <h3>Do not see a listed role?</h3>
+              <div>
+                <p className="careers__cta-kicker">Open applications</p>
+                <h3>Do not see a listed role?</h3>
+                <p>Show us the work you are proud of and where you could add value.</p>
+              </div>
               <a className="btn btn--primary" href={`mailto:${EMAIL}?subject=${subject}&body=${body}`}>
                 Introduce yourself <FiArrowUpRight aria-hidden />
               </a>

@@ -235,7 +235,7 @@ export default function Navbar() {
               <path d="M1 7 L 7 4.2 L 24 4.2 C 26 4.2, 27 5.4, 27 7 C 27 8.6, 26 9.8, 24 9.8 L 7 9.8 Z" fill="#f78400" />
               <path d="M1 7 L 7 4.2 L 7 9.8 Z" fill="#f6efdf" />
               <path d="M1 7 L 3.2 6 L 3.2 8 Z" fill="#1d150c" />
-              <path d="M21 4.2 L 21 9.8" stroke="#1d150c" stroke-opacity=".45" stroke-width="1" />
+              <path d="M21 4.2 L 21 9.8" stroke="#1d150c" strokeOpacity=".45" strokeWidth="1" />
             </svg>
           </motion.span>
         </div>

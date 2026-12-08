@@ -9,9 +9,10 @@ const CLIENTS = [
   { src: "/assets/clients/sincere-capital.webp", alt: "Sincere Capital", place: "Netherlands", contain: true, dark: true },
   { src: "/assets/clients/range-fit-gym.webp", alt: "Range Fit Gym", place: "Pakistan" },
   { src: "/assets/clients/cave-clan.webp", alt: "Cave Clan Studios", place: "Pakistan" },
+  { src: "/assets/clients/melado-logo.jpeg", alt: "Melado B17", place: "Pakistan" },
 ];
 
-const TILTS = [-5, 4, -3, 6, -4, 3];
+const TILTS = [-5, 4, -3, 6, -4, 3, -2];
 
 export default function TrustStrip() {
   return (

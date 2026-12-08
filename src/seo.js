@@ -26,9 +26,9 @@ export function metaForPath(pathname) {
 
   if (pathname === "/about" || pathname === "/about/") {
     return {
-      title: "About Divlynx, our team, principles and careers",
+      title: "About Divlynx, our vision, ideal clients and approach",
       description:
-        "Meet the Divlynx team, learn how we work, read practical answers about delivery and ownership, and explore careers with our software studio.",
+        "Meet Divlynx, read founder Mustafa Irfan's vision, see who our software studio works best with, and learn how we turn operational problems into dependable products.",
       canonical: `${SITE_URL}/about`,
       type: "website",
     };
