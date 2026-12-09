@@ -1,4 +1,9 @@
-.svc { overflow-x: clip; }
+.svc {
+  overflow-x: clip;
+  /* the section above already ends with its own bottom padding */
+  padding-top: clamp(8px, 1.5vw, 20px);
+}
+
 
 .svc__layout {
   display: grid;

@@ -1,0 +1,20 @@
+/* Brand tagline: "think. build. automate." in the handwriting face. */
+.tagline {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.32em;
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: 1.35rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+  color: var(--text);
+}
+
+.tagline__word { white-space: nowrap; }
+
+.tagline__dot { color: var(--amber); }
+
+.band--amber .tagline__dot { color: var(--ink); }

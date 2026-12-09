@@ -1,10 +1,12 @@
 import { POSTS } from "./blog/posts";
+import { FAQS } from "./data/faqs";
+import { TAGLINE } from "./site";
 
 /** Change this once if the production domain ever moves. */
 export const SITE_URL = "https://divlynx.com";
 export const SITE_NAME = "Divlynx";
 
-const HOME_TITLE = "Divlynx, AI automation, voice agents & software engineering";
+const HOME_TITLE = `Divlynx: ${TAGLINE} AI automation & software engineering`;
 const HOME_DESC =
   "Divlynx builds AI automation, voice agents, n8n workflows, web platforms and mobile apps for companies that want the busywork gone.";
 
@@ -107,6 +109,7 @@ export function jsonLdForPath(pathname) {
     "@id": `${SITE_URL}/#organization`,
     name: SITE_NAME,
     legalName: "Divlynx Inc.",
+    slogan: TAGLINE,
     url: SITE_URL,
     logo: {
       "@type": "ImageObject",
@@ -183,6 +186,23 @@ export function jsonLdForPath(pathname) {
         mainEntityOfPage: { "@id": `${meta.canonical}#webpage` },
         inLanguage: "en",
         keywords: meta.post.tags.join(", "),
+      },
+    ];
+  }
+
+  if (meta.canonical === `${SITE_URL}/faq`) {
+    return [
+      organisation,
+      website,
+      webpage,
+      {
+        "@type": "FAQPage",
+        "@id": `${meta.canonical}#faq`,
+        mainEntity: FAQS.map((item) => ({
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: { "@type": "Answer", text: item.a },
+        })),
       },
     ];
   }

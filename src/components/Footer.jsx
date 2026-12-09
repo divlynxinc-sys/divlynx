@@ -1,6 +1,7 @@
 import { Link, useLocation } from "react-router-dom";
 import { FiArrowUpRight, FiInstagram, FiLinkedin, FiMail, FiMapPin, FiPhone } from "../icons.jsx";
 import Logo from "./Logo";
+import Tagline from "./Tagline";
 import { CALENDLY, EMAIL, NAV, OFFICE, PHONE, PHONE_HREF, SOCIAL, scrollToId } from "../site";
 import "../css/footer.css";
 import Scribble from "./Scribble";
@@ -65,6 +66,7 @@ export default function Footer() {
         <div className="foot__cols">
           <div className="foot__brand">
             <Logo variant="stacked" className="foot__logo" />
+            <Tagline className="foot__tagline" />
             <p className="foot__blurb">
               A software studio building AI automation, voice agents and the products they run on.
             </p>

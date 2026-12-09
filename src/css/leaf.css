@@ -1,0 +1,338 @@
+/* ==========================================================================
+   Sketchbook leaf: the shared layout for About, Careers and FAQ.
+   One intro, then chapters that all follow the same rhythm:
+   handwritten label + heading on the left, plain content on the right,
+   dashed pencil rules between them. No cards, no boxes.
+   ========================================================================== */
+
+.leaf {
+  position: relative;
+  padding-top: clamp(124px, 12vw, 168px);
+  padding-bottom: clamp(56px, 7vw, 96px);
+}
+
+/* faint warm light behind the intro, like a desk lamp on the page */
+.leaf::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: min(620px, 60vw);
+  pointer-events: none;
+  background: radial-gradient(circle at 82% 10%, rgba(247, 132, 0, 0.09), transparent 38%);
+}
+
+.leaf > .shell { position: relative; }
+
+/* ---- handwritten label ---- */
+
+.leaf__label {
+  display: inline-block;
+  margin-bottom: 14px;
+  font-family: var(--font-hand);
+  font-size: 1.45rem;
+  line-height: 1;
+  color: var(--amber);
+  transform: rotate(-2deg);
+  transform-origin: left;
+}
+
+/* ---- intro ---- */
+
+.leaf__intro {
+  padding-bottom: clamp(48px, 6vw, 80px);
+  border-bottom: 1.5px dashed rgba(239, 236, 229, 0.16);
+}
+
+.leaf__intro .leaf__label { font-size: 1.6rem; margin-bottom: 20px; }
+
+.leaf__title {
+  max-width: 20ch;
+  font-size: clamp(2.5rem, 5.4vw, 4.5rem);
+  line-height: 1;
+}
+
+.leaf__intro-foot {
+  margin-top: clamp(26px, 3vw, 38px);
+}
+
+.leaf__intro-foot .lede { max-width: 72ch; }
+
+.leaf__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 22px;
+  margin-top: clamp(28px, 3.4vw, 40px);
+}
+
+/* ---- chapter ---- */
+
+.leaf-section {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: 32px clamp(36px, 7vw, 112px);
+  align-items: start;
+  padding-block: clamp(56px, 7vw, 100px);
+  border-bottom: 1.5px dashed rgba(239, 236, 229, 0.12);
+  scroll-margin-top: 90px;
+}
+
+.leaf-section:last-child { border-bottom: 0; padding-bottom: 0; }
+
+.leaf-section__aside {
+  position: sticky;
+  top: 112px;
+}
+
+.leaf-section__title {
+  max-width: 18ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 2.7vw, 2.3rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.leaf-section__note {
+  max-width: 40ch;
+  margin-top: 16px;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--text-dim);
+}
+
+/* stacked chapter: heading on top, content full width underneath */
+.leaf-section--stacked {
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(32px, 4vw, 52px);
+}
+
+.leaf-section--stacked .leaf-section__aside { position: static; }
+.leaf-section--stacked .leaf-section__title { max-width: 30ch; }
+
+/* ---- hand-drawn marks ---- */
+
+.leaf-num {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  font-family: var(--font-hand);
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--amber);
+}
+
+.leaf-num svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.leaf-num path { stroke-width: 1.8; }
+
+.leaf-tick {
+  width: 22px;
+  height: 22px;
+  color: var(--amber);
+  overflow: visible;
+}
+
+.leaf-tick path { stroke-width: 2.4; }
+
+.leaf-arrow {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 18px;
+  margin-top: 2px;
+  color: var(--amber);
+  overflow: visible;
+}
+
+.leaf-arrow path { stroke-width: 1.8; }
+
+/* ---- numbered list ---- */
+
+.leaf-list > li {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  gap: 22px;
+  padding-block: 28px;
+  border-bottom: 1.5px dashed rgba(239, 236, 229, 0.12);
+}
+
+.leaf-list > li:first-child { padding-top: 0; }
+.leaf-list > li:last-child { border-bottom: 0; padding-bottom: 0; }
+
+.leaf-list h3 {
+  margin-top: 9px;
+  margin-bottom: 8px;
+  font-family: var(--font-display);
+  font-size: clamp(1.18rem, 1.7vw, 1.4rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.leaf-list p {
+  max-width: 58ch;
+  font-size: 1rem;
+  line-height: 1.68;
+  color: var(--text-dim);
+}
+
+/* margin note under a list item */
+.leaf-list .leaf-list__note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 14px;
+  font-family: var(--font-hand);
+  font-size: 1.22rem;
+  line-height: 1.2;
+  color: var(--amber-ink);
+}
+
+/* connected steps: a dashed pencil line joins the circles */
+.leaf-steps > li {
+  position: relative;
+  border-bottom: 0;
+  padding-block: 0 36px;
+}
+
+.leaf-steps > li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 54px;
+  bottom: 8px;
+  left: 22px;
+  border-left: 1.5px dashed rgba(247, 132, 0, 0.45);
+}
+
+/* ---- ticked list (values, principles) ---- */
+
+.leaf-ticks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 34px clamp(28px, 4vw, 56px);
+}
+
+.leaf-ticks--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.leaf-ticks > li {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 14px;
+}
+
+.leaf-ticks .leaf-tick { margin-top: 2px; }
+
+.leaf-ticks h3 {
+  margin-bottom: 6px;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.leaf-ticks p {
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--text-dim);
+}
+
+/* link under a chapter's content */
+.leaf-link {
+  margin-top: clamp(32px, 4vw, 44px);
+}
+
+.leaf-link a { font-size: 1rem; }
+
+/* ---- pinned paper note ---- */
+
+.leaf-note {
+  position: relative;
+  padding: 32px 24px 24px;
+  border-radius: 2px 2px 3px 16px / 2px 2px 3px 12px;
+  background: linear-gradient(175deg, #ffb347, #f9a032);
+  color: #1d150c;
+  box-shadow: 0 16px 26px -12px rgba(0, 0, 0, 0.7), inset 0 -18px 24px -20px rgba(80, 40, 0, 0.35);
+  transform: rotate(2deg);
+  transform-origin: 50% 12px;
+  transition: transform 0.6s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+.leaf-note:hover { transform: rotate(-1deg); }
+
+.leaf-note__pin {
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #9a9a9a 0 16%, #2a2a2a 40%, #050505 100%);
+  box-shadow: 2px 4px 4px rgba(0, 0, 0, 0.45);
+}
+
+.leaf-note__title {
+  font-family: var(--font-hand);
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.leaf-note ul {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.leaf-note li {
+  position: relative;
+  padding-left: 22px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.leaf-note li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.32em;
+  width: 11px;
+  height: 6px;
+  border-left: 2.2px solid #1d150c;
+  border-bottom: 2.2px solid #1d150c;
+  border-radius: 1px 0 1px 2px;
+  transform: rotate(-48deg) skewX(-8deg);
+}
+
+/* ---- responsive ---- */
+
+@media (max-width: 900px) {
+  .leaf-section { grid-template-columns: 1fr; }
+  .leaf-section__aside { position: static; }
+  .leaf-ticks--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 620px) {
+  .leaf { padding-top: 108px; }
+  .leaf__title { font-size: clamp(2.3rem, 11vw, 3.2rem); }
+  .leaf-ticks,
+  .leaf-ticks--3 { grid-template-columns: 1fr; gap: 26px; }
+  .leaf-list > li { grid-template-columns: 40px minmax(0, 1fr); gap: 16px; }
+  .leaf-num { width: 40px; height: 40px; font-size: 1.35rem; }
+  .leaf-list h3 { margin-top: 6px; }
+  .leaf-steps > li:not(:last-child)::before { top: 48px; left: 19px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leaf-note { transition: none; }
+}

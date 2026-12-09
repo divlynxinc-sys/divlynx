@@ -8,6 +8,7 @@ import Testimonials from "../components/Testimonials";
 import Team from "../components/Team";
 import Contact from "../components/Contact";
 import JournalTeaser from "../components/JournalTeaser";
+import "../css/home.css";
 
 /**
  * Sections render eagerly rather than mounting on scroll. Two reasons: in-page
@@ -16,7 +17,7 @@ import JournalTeaser from "../components/JournalTeaser";
  */
 export default function Home() {
   return (
-    <>
+    <div className="home">
       <Hero />
       <TrustStrip />
       <Solved />
@@ -27,6 +28,6 @@ export default function Home() {
       <Team />
       <JournalTeaser />
       <Contact />
-    </>
+    </div>
   );
 }

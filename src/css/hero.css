@@ -32,7 +32,9 @@
 
 .hero__w {
   display: inline-block;
-  overflow: hidden;
+  /* Mask only the bottom edge (where the word rises from). Clipping the sides
+     too cut off glyphs that overhang their box under the tight tracking. */
+  clip-path: inset(-0.3em -0.3em 0 -0.3em);
   padding-bottom: 0.08em;
   margin-bottom: -0.08em;
   vertical-align: top;
@@ -249,9 +251,16 @@
 /* ---- copy ---- */
 
 .hero__lede {
-  max-width: 40ch;
+  max-width: 44ch;
   font-size: clamp(1.1rem, 1.5vw, 1.3rem);
   color: var(--text-dim);
+}
+
+/* the proof points: numbers read first */
+.hero__lede strong {
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
 }
 
 .hero__actions {

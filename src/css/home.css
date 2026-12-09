@@ -1,0 +1,7 @@
+/* Landing page: a tighter vertical rhythm than the inner pages, so the
+   sections read as one continuous story rather than separate islands. */
+.home {
+  --section-y: clamp(40px, 5vw, 64px);
+}
+
+.home .hero { padding-bottom: clamp(36px, 4.5vw, 60px); }

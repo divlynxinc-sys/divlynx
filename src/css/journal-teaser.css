@@ -1,10 +1,8 @@
 .jt__side {
   display: grid;
-  justify-items: end;
+  justify-items: start;
   gap: 14px;
 }
-
-.jt__side .lede { text-align: right; }
 
 .jt__list { border-top: 1px solid var(--text); }
 
@@ -81,8 +79,6 @@
 }
 
 @media (max-width: 820px) {
-  .jt__side { justify-items: start; }
-  .jt__side .lede { text-align: left; }
 
   .jt__row {
     grid-template-columns: minmax(0, 1fr) 44px;

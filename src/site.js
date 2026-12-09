@@ -3,6 +3,10 @@
  * Anything a non-developer might need to change lives here.
  */
 
+/** Brand tagline. Rendered by <Tagline /> and used in page titles and metadata. */
+export const TAGLINE_WORDS = ["Think", "Build", "Automate"];
+export const TAGLINE = TAGLINE_WORDS.map((w) => `${w}.`).join(" ");
+
 export const EMAIL = import.meta.env.VITE_CONTACT_TO_EMAIL || "divlynx.inc@gmail.com";
 export const PHONE = "+92 309 5222648";
 export const PHONE_HREF = "+923095222648";

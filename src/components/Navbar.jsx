@@ -32,18 +32,18 @@ const NAV_DRAWERS = {
     label: "Journal topics",
     columns: [
       {
-        title: "AI systems",
+        title: "Latest",
         links: [
-          { label: "Claude AI in production", href: "/blog/claude-ai-in-production" },
-          { label: "AI skills vs tools", href: "/blog/ai-skills-vs-tools" },
-          { label: "What makes an AI agent", href: "/blog/what-makes-an-ai-agent" },
+          { label: "AI agents get IDs and rules", href: "/blog/ai-agent-news-december-2026" },
+          { label: "Lessons from ten projects", href: "/blog/what-ten-client-projects-taught-us" },
+          { label: "MCP for business owners", href: "/blog/mcp-for-business" },
         ],
       },
       {
-        title: "Automation practice",
+        title: "Popular",
         links: [
-          { label: "Agentic AI without hype", href: "/blog/agentic-ai-without-the-hype" },
-          { label: "Choosing first automation", href: "/blog/how-to-choose-your-first-automation" },
+          { label: "Claude AI in production", href: "/blog/claude-ai-in-production" },
+          { label: "What makes an AI agent", href: "/blog/what-makes-an-ai-agent" },
           { label: "n8n vs Zapier vs Make", href: "/blog/n8n-vs-zapier-vs-make" },
         ],
       },

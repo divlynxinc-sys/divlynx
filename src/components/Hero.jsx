@@ -131,7 +131,8 @@ export default function Hero() {
 
           <p className="lede hero__lede">
             We find the tasks <mark className="hl">draining your team</mark> and hand them to AI
-            agents that run them for you, around the clock.
+            agents that run them <strong>24/7</strong>. <strong>30+ projects</strong> shipped,
+            with the first release live in <strong>about 4 weeks</strong>.
           </p>
 
           <div className="hero__actions">

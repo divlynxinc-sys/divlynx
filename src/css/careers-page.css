@@ -1,20 +1,20 @@
-.careers-page {
-  position: relative;
-  overflow: clip;
+/* Careers page: built on the shared leaf layout (leaf.css). */
+
+/* Open applications: the text and the note sit together as one block,
+   instead of being pushed to opposite edges of the page. */
+.leaf-section.careers-apply {
+  grid-template-columns: minmax(0, 460px) minmax(0, 360px);
+  justify-content: start;
+  align-items: center;
+  gap: 40px clamp(40px, 5vw, 72px);
 }
 
-.careers-page::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: min(640px, 62vw);
-  pointer-events: none;
-  background: radial-gradient(circle at 78% 8%, rgba(247, 132, 0, .11), transparent 36%);
-}
+.careers-apply .leaf-section__title { max-width: none; }
 
-.careers-page .careers { padding-top: clamp(116px, 12vw, 156px); }
+.careers-apply .leaf-section__aside { position: static; }
+.careers-apply .leaf-section__note { max-width: 44ch; }
 
-@media (max-width: 700px) {
-  .careers-page .careers { padding-top: 104px; }
-  .careers-page::before { height: 520px; background-position: 72% 0; }
+@media (max-width: 900px) {
+  .leaf-section.careers-apply { grid-template-columns: minmax(0, 1fr); }
+  .careers-apply .leaf-note { max-width: 360px; }
 }

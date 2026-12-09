@@ -16,7 +16,7 @@ const tree = (
 
 // Pages are prerendered at build time, so attach to the existing markup rather
 // than throwing it away. Falls back to a fresh render in dev.
-if (root.hasChildNodes()) {
+if (root.firstElementChild) {
   hydrateRoot(root, tree);
 } else {
   createRoot(root).render(tree);
