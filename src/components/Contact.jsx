@@ -4,7 +4,7 @@ import { CALENDLY, EMAIL, PHONE, PHONE_HREF, SOCIAL, composeUrl } from "../site"
 import Scribble from "./Scribble";
 import "../css/contact.css";
 
-/** Same-origin, so no CORS. Backed by functions/index.js sending through Resend. */
+
 const ENDPOINT = "/api/contact";
 const WHATSAPP_URL = `https://wa.me/${PHONE_HREF.replace("+", "")}?text=${encodeURIComponent("Hi Divlynx, I would like to discuss a project.")}`;
 
