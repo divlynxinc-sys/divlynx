@@ -280,3 +280,6 @@
   .svc__row.is-active .svc__name { transform: none; }
   .svc__group-note { display: none; }
 }
+
+/* link from a service summary to its full page */
+.svc__more { margin-top: 24px; font-size: 0.98rem; color: var(--amber-ink); }

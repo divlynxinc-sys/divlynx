@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { FiArrowUpRight } from "../icons.jsx";
 import "../css/case-studies.css";
 import Scribble from "../components/Scribble";
+import { caseAnchor } from "../site";
 
 /** Live client projects only. Outcomes remain qualitative until a client has
  * approved measurable commercial results for publication. */
@@ -234,9 +235,6 @@ const SHOTS = {
   MetaStore: "metastore-project-v2",
 };
 
-const slugFor = (client) =>
-  `case-${client.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}`;
-
 const TICK = "M3 12.5 C 5 14.5, 7 16.5, 8.5 19 C 11.5 12, 15.5 6.5, 21 2.5";
 const ARROW = "M2 12 C 8 10, 14 14, 20 11 M15 6 L 21 11 L 15 16";
 const RING = "M30 6 C 16 4, 5 13, 6 28 C 7 42, 20 52, 33 50 C 46 48, 54 37, 51 23 C 49 12, 40 5, 26 7";
@@ -255,7 +253,7 @@ function CaseCard({ item, index }) {
   const image = item.image || `/assets/projects/${shot}-760.webp`;
   const imageSet = item.image ? undefined : `/assets/projects/${shot}-760.webp 760w, /assets/projects/${shot}.webp 1400w`;
   return (
-    <article id={slugFor(item.client)} className="case reveal">
+    <article id={caseAnchor(item.client)} className="case reveal">
       <header className="case__head">
         <div className="case__kicker">
           <span className="case__index" aria-hidden="true">
@@ -370,7 +368,7 @@ export default function CaseStudies() {
             <ol>
               {CASES.map((c, i) => (
                 <li key={c.client}>
-                  <a href={`#${slugFor(c.client)}`}>
+                  <a href={`#${caseAnchor(c.client)}`}>
                     <span className="cases__contents-n">{i + 1}.</span>
                     <span className="cases__contents-name">{c.client}</span>
                     <span className="cases__contents-kind">{c.service}</span>

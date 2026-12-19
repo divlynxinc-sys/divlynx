@@ -3,21 +3,9 @@ import { FiArrowUpRight, FiInstagram, FiLinkedin, FiMail, FiMapPin, FiPhone } fr
 import Logo from "./Logo";
 import Tagline from "./Tagline";
 import { CALENDLY, EMAIL, NAV, OFFICE, PHONE, PHONE_HREF, SOCIAL, scrollToId } from "../site";
+import { SERVICES, servicePath } from "../data/services";
 import "../css/footer.css";
 import Scribble from "./Scribble";
-
-const SERVICES = [
-  "AI automation",
-  "AI voice agents",
-  "n8n & integrations",
-  "Web design & development",
-  "Mobile apps",
-  "Cloud, data & DevOps",
-  "Game development",
-  "POS systems",
-  "SEO",
-  "Digital advertising",
-];
 
 export default function Footer() {
   const { pathname } = useLocation();
@@ -68,7 +56,7 @@ export default function Footer() {
             <Logo variant="stacked" className="foot__logo" />
             <Tagline className="foot__tagline" />
             <p className="foot__blurb">
-              A software studio building AI automation, voice agents and the products they run on.
+              An AI automation and software development company in Islamabad, building for clients worldwide.
             </p>
             <address className="foot__contact">
               <a href={`mailto:${EMAIL}`}><FiMail aria-hidden /><span>{EMAIL}</span></a>
@@ -81,8 +69,9 @@ export default function Footer() {
             <h3 className="foot__col-title">Services</h3>
             <ul>
               {SERVICES.map((s) => (
-                <li key={s}>{hashLink("#services", s, s)}</li>
+                <li key={s.slug}><Link to={servicePath(s)}>{s.name}</Link></li>
               ))}
+              <li><Link to="/services">All services</Link></li>
             </ul>
           </nav>
 

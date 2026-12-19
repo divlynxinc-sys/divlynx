@@ -3,6 +3,7 @@ import { FiArrowLeft, FiArrowUpRight } from "../icons.jsx";
 import PostBody from "../blog/PostBody";
 import { POSTS_BY_DATE, findPost, formatDate } from "../blog/posts";
 import { EMAIL } from "../site";
+import { serviceForPost, servicePath } from "../data/services";
 import NotFound from "./NotFound";
 import "../css/blog.css";
 
@@ -14,6 +15,8 @@ export default function BlogPost() {
 
   // One suggestion, not a wall of related posts.
   const next = POSTS_BY_DATE.filter((p) => p.slug !== post.slug)[0];
+
+  const service = serviceForPost(post.slug);
 
   return (
     <article className="band post">
@@ -40,6 +43,11 @@ export default function BlogPost() {
             <p className="post__cta-sub">
               We scope honestly and tell you when something is not worth automating.
             </p>
+            {service && (
+              <p className="post__cta-sub">
+                See what is included: <Link to={servicePath(service)} className="tlink">{service.serviceType}</Link>
+              </p>
+            )}
             <div className="post__cta-actions">
               <Link to="/#contact" className="btn btn--primary">
                 Start a project <FiArrowUpRight aria-hidden />

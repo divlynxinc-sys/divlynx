@@ -176,6 +176,10 @@
   gap: 4px 22px;
 }
 
+/* longer labels: leave room for the second column of numbers */
+.nav-mega--services { width: min(580px, 90vw); }
+.nav-mega--services .nav-mega__columns { column-gap: 62px; }
+
 .nav-mega__column { min-width: 0; }
 
 .nav-mega__column ul { display: grid; }
@@ -389,6 +393,8 @@
 /* Seven links plus the logo and CTA run out of room before the drawer takes
    over at 940px, so tighten the links rather than let them wrap. */
 @media (max-width: 1180px) {
+  /* the wide services page would run off the left edge here */
+  .nav-mega--services { left: calc(50% + 60px); }
   .nav__links {
     gap: 0;
   }

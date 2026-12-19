@@ -1,0 +1,63 @@
+/* Service pages: shared leaf layout (leaf.css) plus breadcrumb and link lists. */
+
+.service-page .leaf__title {
+  max-width: 22ch;
+  font-size: clamp(2.2rem, 4.6vw, 3.9rem);
+  line-height: 1.04;
+}
+
+/* keep the hand-drawn underline in one piece */
+.service-page .leaf__title .scribble { white-space: nowrap; }
+
+.service-page__crumbs { margin-bottom: 26px; }
+
+.service-page__crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.service-page__crumbs li + li::before {
+  content: "/";
+  margin-right: 10px;
+  color: var(--amber);
+}
+
+.service-page__crumbs a { color: var(--text-dim); }
+.service-page__crumbs a:hover { color: var(--amber-ink); }
+
+.service-page__fit p { font-size: 1.02rem; color: var(--text); }
+
+.service-page__link:hover { color: var(--amber-ink); }
+
+.service-page__related {
+  display: grid;
+  gap: 34px;
+}
+
+.service-page__related h3 {
+  margin-bottom: 10px;
+  font-family: var(--font-hand);
+  font-size: 1.35rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--amber);
+}
+
+.service-page__related li + li { border-top: 1.5px dashed rgba(239, 236, 229, 0.12); }
+
+.service-page__related a {
+  display: block;
+  padding: 12px 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.35;
+  transition: color 0.25s var(--ease);
+}
+
+.service-page__related a:hover { color: var(--amber-ink); }
+
+/* icons are block-level by default: keep the arrow beside the name */
+.service-page__link svg { display: inline-block; vertical-align: -0.12em; }

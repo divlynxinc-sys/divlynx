@@ -38,6 +38,10 @@ export const NAV = [
   { label: "Contact", href: "#contact", kind: "hash" },
 ];
 
+/** Anchor id of a client on /case-studies. */
+export const caseAnchor = (client) =>
+  `case-${client.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}`;
+
 /** Opens the visitor's webmail compose window pre-addressed to us. */
 export function composeUrl(subject = "Project enquiry", body = "") {
   const provider = (import.meta.env.VITE_DEFAULT_WEBMAIL || "gmail").toLowerCase();

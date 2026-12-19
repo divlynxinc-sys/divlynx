@@ -6,6 +6,8 @@ import Footer from "./components/Footer";
 import ScrollTop from "./components/ScrollTop";
 import Home from "./routes/Home";
 import CaseStudies from "./routes/CaseStudies";
+import ServicesIndex from "./routes/ServicesIndex";
+import ServicePage from "./routes/ServicePage";
 import About from "./routes/About";
 import Faq from "./routes/Faq";
 import CareersPage from "./routes/CareersPage";
@@ -86,6 +88,8 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/case-studies" element={<CaseStudies />} />
+            <Route path="/services" element={<ServicesIndex />} />
+            <Route path="/services/:slug" element={<ServicePage />} />
             <Route path="/about" element={<About />} />
             <Route path="/careers" element={<CareersPage />} />
             <Route path="/faq" element={<Faq />} />

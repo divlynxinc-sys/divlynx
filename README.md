@@ -261,7 +261,7 @@ Home (`src/routes/Home.jsx`), top to bottom:
 9. **Journal:** latest four posts
 10. **Contact:** amber band with channels and the form
 
-Other routes: `/case-studies`, `/about`, `/careers`, `/faq`, `/blog`, `/blog/:slug`, `/privacy` and a prerendered 404.
+Other routes: `/services`, `/services/:slug`, `/case-studies`, `/about`, `/careers`, `/faq`, `/blog`, `/blog/:slug`, `/privacy` and a prerendered 404.
 
 ---
 
@@ -375,7 +375,9 @@ The browser posts enquiries to `/api/contact`. `api/contact.js` validates the re
 
 ## Routes and SEO
 
-The build prerenders `/`, `/about`, `/careers`, `/faq`, `/case-studies`, `/blog`, `/privacy` and every post in `src/blog/posts.js`. `scripts/prerender.mjs` also writes the 404 page, `sitemap.xml` and `robots.txt`. Titles, descriptions, canonical URLs, social metadata and Schema.org JSON-LD come from `src/seo.js` (`metaForPath()` and `jsonLdForPath()`).
+The build prerenders `/`, `/services`, every service in `src/data/services.js`, `/about`, `/careers`, `/faq`, `/case-studies`, `/blog`, `/privacy` and every post in `src/blog/posts.js`. `scripts/prerender.mjs` also writes the 404 page, `sitemap.xml` and `robots.txt`. Titles, descriptions, canonical URLs, social metadata and Schema.org JSON-LD come from `src/seo.js` (`metaForPath()` and `jsonLdForPath()`).
+
+Each service page targets its own group of searches, listed in the `keywords` field of `src/data/services.js`. Keep one search per page so pages do not compete, and work phrases into the copy naturally: there is no meta keywords tag because Google ignores it.
 
 To add a journal post, add it to `src/blog/posts.js`; its route and sitemap entry are generated automatically.
 

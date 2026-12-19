@@ -129,14 +129,14 @@ for (const path of allPaths()) {
 }
 
 /* --- sitemap.xml --- */
-const today = new Date().toISOString().slice(0, 10);
-
+// lastmod only where the real date is known. Stamping every page with the
+// build date teaches search engines to ignore the field.
 const urls = allPaths()
   .map((p) => {
     const meta = metaForPath(p);
-    const lastmod = meta.post?.date || today;
-    const priority = p === "/" ? "1.0" : p === "/blog" ? "0.8" : "0.7";
-    return `  <url>\n    <loc>${meta.canonical}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <priority>${priority}</priority>\n  </url>`;
+    const lastmod = meta.post ? `\n    <lastmod>${meta.post.date}</lastmod>` : "";
+    const priority = p === "/" ? "1.0" : p === "/blog" || p.startsWith("/services") ? "0.8" : "0.7";
+    return `  <url>\n    <loc>${meta.canonical}</loc>${lastmod}\n    <priority>${priority}</priority>\n  </url>`;
   })
   .join("\n");
 

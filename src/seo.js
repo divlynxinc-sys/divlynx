@@ -1,14 +1,15 @@
 import { POSTS } from "./blog/posts";
 import { FAQS } from "./data/faqs";
+import { SERVICES, findService, servicePath } from "./data/services";
 import { TAGLINE } from "./site";
 
 /** Change this once if the production domain ever moves. */
 export const SITE_URL = "https://divlynx.com";
 export const SITE_NAME = "Divlynx";
 
-const HOME_TITLE = `Divlynx: ${TAGLINE} AI automation & software engineering`;
+const HOME_TITLE = "AI Automation & Software Development Company | Divlynx";
 const HOME_DESC =
-  "Divlynx builds AI automation, voice agents, n8n workflows, web platforms and mobile apps for companies that want the busywork gone.";
+  "AI automation and software development company in Islamabad, working worldwide. AI agents, voice agents, n8n workflows, websites, mobile apps, POS and SEO.";
 
 /** Head tags for a given path. Used by the prerenderer and by client routing. */
 export function metaForPath(pathname) {
@@ -16,11 +17,33 @@ export function metaForPath(pathname) {
     return { title: HOME_TITLE, description: HOME_DESC, canonical: `${SITE_URL}/`, type: "website" };
   }
 
+  if (pathname === "/services" || pathname === "/services/") {
+    return {
+      title: "AI, Web, App & Software Development Services | Divlynx",
+      description:
+        "Explore Divlynx services: AI automation, voice agents, n8n, custom software, website and mobile app development, DevOps, games, POS systems, SEO and ads.",
+      canonical: `${SITE_URL}/services`,
+      type: "website",
+    };
+  }
+
+  const serviceMatch = pathname.match(/^\/services\/([^/]+)\/?$/);
+  const service = serviceMatch && findService(serviceMatch[1]);
+  if (service) {
+    return {
+      title: service.title,
+      description: service.description,
+      canonical: `${SITE_URL}${servicePath(service)}`,
+      type: "website",
+      service,
+    };
+  }
+
   if (pathname === "/case-studies" || pathname === "/case-studies/") {
     return {
-      title: "Case studies, AI automation, voice agents & software | Divlynx",
+      title: "Case Studies: Web, App, AI & POS Projects | Divlynx",
       description:
-        "How Divlynx engagements actually ran: the problem we were handed, what we built, and what changed afterwards, one case study per service line.",
+        "Real software projects by Divlynx: property and e-commerce websites, marketplaces, AI products, booking platforms and restaurant POS systems.",
       canonical: `${SITE_URL}/case-studies`,
       type: "website",
     };
@@ -28,9 +51,9 @@ export function metaForPath(pathname) {
 
   if (pathname === "/about" || pathname === "/about/") {
     return {
-      title: "About Divlynx, our vision, ideal clients and approach",
+      title: "About Divlynx | Software Company in Islamabad, Pakistan",
       description:
-        "Meet Divlynx, read founder Mustafa Irfan's vision, see who our software studio works best with, and learn how we turn operational problems into dependable products.",
+        "Meet Divlynx, a software and AI automation company in Islamabad, Pakistan, working with clients worldwide. Our founder's vision, approach and ideal clients.",
       canonical: `${SITE_URL}/about`,
       type: "website",
     };
@@ -58,7 +81,7 @@ export function metaForPath(pathname) {
 
   if (pathname === "/blog" || pathname === "/blog/") {
     return {
-      title: "Journal, practical notes on AI automation | Divlynx",
+      title: "AI Automation & Software Development Blog | Divlynx",
       description:
         "Field notes from building AI automation, voice agents and n8n workflows for real companies. No hype, just what worked.",
       canonical: `${SITE_URL}/blog`,
@@ -97,8 +120,28 @@ export function metaForPath(pathname) {
 }
 
 export function allPaths() {
-  return ["/", "/about", "/careers", "/faq", "/case-studies", "/blog", "/privacy", ...POSTS.map((p) => `/blog/${p.slug}`)];
+  return ["/", "/services", ...SERVICES.map(servicePath), "/about", "/careers", "/faq", "/case-studies", "/blog", "/privacy", ...POSTS.map((p) => `/blog/${p.slug}`)];
 }
+
+const faqPage = (canonical, faqs) => ({
+  "@type": "FAQPage",
+  "@id": `${canonical}#faq`,
+  mainEntity: faqs.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: { "@type": "Answer", text: item.a },
+  })),
+});
+
+const breadcrumbs = (trail) => ({
+  "@type": "BreadcrumbList",
+  itemListElement: trail.map(([name, path], i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name,
+    item: `${SITE_URL}${path}`,
+  })),
+});
 
 /** Schema.org JSON-LD for a path, helps search engines show rich results. */
 export function jsonLdForPath(pathname) {
@@ -130,6 +173,7 @@ export function jsonLdForPath(pathname) {
     },
     description: HOME_DESC,
     areaServed: "Worldwide",
+    knowsAbout: SERVICES.map((s) => s.serviceType),
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "sales and customer enquiries",
@@ -178,6 +222,7 @@ export function jsonLdForPath(pathname) {
       {
         "@type": "BlogPosting",
         headline: meta.post.title,
+        image: `${SITE_URL}/assets/brand/divlynx-og.jpg`,
         description: meta.post.excerpt,
         datePublished: meta.post.date,
         dateModified: meta.post.date,
@@ -190,20 +235,59 @@ export function jsonLdForPath(pathname) {
     ];
   }
 
-  if (meta.canonical === `${SITE_URL}/faq`) {
+  if (meta.service) {
+    const { service } = meta;
     return [
       organisation,
       website,
       webpage,
       {
-        "@type": "FAQPage",
-        "@id": `${meta.canonical}#faq`,
-        mainEntity: FAQS.map((item) => ({
-          "@type": "Question",
-          name: item.q,
-          acceptedAnswer: { "@type": "Answer", text: item.a },
+        "@type": "Service",
+        "@id": `${meta.canonical}#service`,
+        name: service.name,
+        serviceType: service.serviceType,
+        description: service.description,
+        url: meta.canonical,
+        provider: { "@id": `${SITE_URL}/#organization` },
+        areaServed: "Worldwide",
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: service.includesTitle,
+          itemListElement: service.includes.map((item) => ({
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name: item.title, description: item.body },
+          })),
+        },
+      },
+      breadcrumbs([["Home", "/"], ["Services", "/services"], [service.name, servicePath(service)]]),
+      faqPage(meta.canonical, service.faqs),
+    ];
+  }
+
+  if (meta.canonical === `${SITE_URL}/services`) {
+    return [
+      organisation,
+      website,
+      webpage,
+      {
+        "@type": "ItemList",
+        "@id": `${meta.canonical}#list`,
+        itemListElement: SERVICES.map((s, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name: s.name,
+          url: `${SITE_URL}${servicePath(s)}`,
         })),
       },
+    ];
+  }
+
+  if (meta.canonical === `${SITE_URL}/faq`) {
+    return [
+      organisation,
+      website,
+      webpage,
+      faqPage(meta.canonical, FAQS),
     ];
   }
 

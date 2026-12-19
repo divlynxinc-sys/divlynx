@@ -1,14 +1,12 @@
-import { useState } from "react";
-import { FiArrowUpRight, FiPlus } from "../icons.jsx";
+import { FiArrowUpRight } from "../icons.jsx";
 import { FAQS } from "../data/faqs";
 import { CALENDLY, EMAIL } from "../site";
+import FaqList from "../components/FaqList";
 import Scribble from "../components/Scribble";
 import "../css/leaf.css";
 import "../css/faq-page.css";
 
 export default function Faq() {
-  const [open, setOpen] = useState(0);
-
   return (
     <div className="leaf faq-page">
       <div className="shell">
@@ -46,39 +44,7 @@ export default function Faq() {
             </ul>
           </div>
 
-          <ul className="leaf-section__content faq__list">
-            {FAQS.map((item, index) => {
-              const isOpen = open === index;
-              const qId = `faq-q-${index}`;
-              const aId = `faq-a-${index}`;
-              return (
-                <li key={item.q} className={`faq__item${isOpen ? " is-open" : ""}`}>
-                  <h2 className="faq__heading">
-                    <button
-                      id={qId}
-                      type="button"
-                      className="faq__q"
-                      aria-expanded={isOpen}
-                      aria-controls={aId}
-                      onClick={() => setOpen(isOpen ? -1 : index)}>
-                      <span className="faq__num" aria-hidden="true">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                      <span className="faq__q-text">{item.q}</span>
-                      <FiPlus className="faq__icon" aria-hidden />
-                    </button>
-                  </h2>
-                  {/* Answers stay in the HTML (for search engines and find-in-page);
-                      closed ones are collapsed and hidden from assistive tech. */}
-                  <div id={aId} className="faq__a" role="region" aria-labelledby={qId} aria-hidden={!isOpen}>
-                    <div className="faq__a-inner">
-                      <p>{item.a}</p>
-                    </div>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
+          <FaqList items={FAQS} className="leaf-section__content" />
         </section>
       </div>
     </div>

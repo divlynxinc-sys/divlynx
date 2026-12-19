@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   FiCpu,
@@ -13,6 +14,7 @@ import {
   FiSearch,
   FiTrendingUp,
   FiPlus,
+  FiArrowUpRight,
   FiCheck,
 } from "../icons.jsx";
 import { isAutoScrolling } from "../site";
@@ -27,6 +29,7 @@ const GROUPS = [
       {
         icon: FiCpu,
         title: "AI automation",
+        slug: "ai-automation-services",
         blurb:
           "The work your team keeps redoing, quoting, triage, data entry, reporting, handed to agents that do it the same way every time.",
         points: [
@@ -39,6 +42,7 @@ const GROUPS = [
       {
         icon: FiPhoneCall,
         title: "AI voice agents",
+        slug: "ai-voice-agents",
         blurb:
           "Phone agents that answer on the first ring, qualify the caller and put the meeting straight into your calendar.",
         points: ["Inbound and outbound calls", "CRM and calendar integration", "Transcripts and summaries", "Human handoff with context"],
@@ -46,6 +50,7 @@ const GROUPS = [
       {
         icon: FiGitMerge,
         title: "n8n & workflow engineering",
+        slug: "n8n-workflow-automation",
         blurb: "Your tools wired together and documented. Self-hosted or cloud, yours to keep.",
         points: ["Multi-system integrations", "Retries and failure alerts", "Self-hosted or n8n Cloud", "Runbooks and handover"],
       },
@@ -58,18 +63,21 @@ const GROUPS = [
       {
         icon: FiLayers,
         title: "Full-stack development",
+        slug: "custom-software-development",
         blurb: "APIs, dashboards and platforms that hold up once real traffic shows up.",
         points: ["Product architecture", "APIs and integrations", "Admin and customer portals", "Testing and observability"],
       },
       {
         icon: FiSmartphone,
         title: "Mobile apps",
+        slug: "mobile-app-development",
         blurb: "iOS and Android from one codebase, taken all the way through store review.",
         points: ["Cross-platform delivery", "Offline-ready workflows", "Push notifications", "App Store and Play submission"],
       },
       {
         icon: FiMonitor,
         title: "Web design & development",
+        slug: "web-development-services",
         blurb:
           "Marketing sites and product UI that load fast, read clearly and give people an obvious next step.",
         points: ["UX and interface design", "Responsive development", "CMS and content modelling", "Performance and accessibility"],
@@ -77,6 +85,7 @@ const GROUPS = [
       {
         icon: FiServer,
         title: "Cloud, data & DevOps",
+        slug: "cloud-devops-services",
         blurb:
           "Pipelines, infrastructure and monitoring set up so releases are boring and outages page someone before customers notice.",
         points: ["Cloud architecture", "CI/CD and infrastructure as code", "Monitoring and alerting", "Backups and recovery"],
@@ -84,12 +93,14 @@ const GROUPS = [
       {
         icon: FiBox,
         title: "Game development",
+        slug: "game-development",
         blurb: "Interactive games and real-time experiences built from prototype through production release.",
         points: ["Unreal Engine development", "Unity game development", "Gameplay systems and UI", "Performance optimisation"],
       },
       {
         icon: FiCreditCard,
         title: "POS systems",
+        slug: "pos-system-development",
         blurb: "Reliable point-of-sale platforms that keep sales, access, devices and business data working as one system.",
         points: ["Role-based access and multi-user workflows", "Real-time data sync and automatic backups", "Receipt printers and connected hardware", "Updates, versioning and ongoing support"],
       },
@@ -102,12 +113,14 @@ const GROUPS = [
       {
         icon: FiSearch,
         title: "SEO",
+        slug: "seo-services",
         blurb: "Technical and content-led search optimisation designed around qualified traffic and measurable growth.",
         points: ["Technical SEO audits", "Keyword and content strategy", "On-page optimisation", "Performance and reporting"],
       },
       {
         icon: FiTrendingUp,
         title: "Digital advertising",
+        slug: "digital-advertising",
         blurb: "Paid campaigns planned, launched and improved around the actions that matter to your business.",
         points: ["Meta ads", "Google search and display", "Creative testing", "Conversion tracking and optimisation"],
       },
@@ -120,6 +133,14 @@ const ALL = GROUPS.flatMap((g) => g.items.map((item) => ({ ...item, group: g.nam
 const TICK = "M3 12.5 C 5 14.5, 7 16.5, 8.5 19 C 11.5 12, 15.5 6.5, 21 2.5";
 const CIRCLE = "M30 6 C 16 4, 5 13, 6 28 C 7 42, 20 52, 33 50 C 46 48, 54 37, 51 23 C 49 12, 40 5, 26 7";
 const UNDERLINE = "M3 9 C 50 4, 120 3, 197 8";
+
+function MoreLink({ item }) {
+  return (
+    <Link to={`/services/${item.slug}`} className="tlink svc__more">
+      More about {item.title} <FiArrowUpRight aria-hidden />
+    </Link>
+  );
+}
 
 /* The open page of the service sketchbook */
 function Detail({ item }) {
@@ -153,6 +174,7 @@ function Detail({ item }) {
           </li>
         ))}
       </ul>
+      <MoreLink item={item} />
     </>
   );
 }
@@ -179,8 +201,9 @@ export default function Services() {
             One studio for the <Scribble variant="underline">automation</Scribble> and the software it runs on.
           </h2>
           <p className="lede reveal" style={{ "--reveal-delay": "80ms" }}>
-            Most teams end up with an AI vendor, a web agency and an app shop that never talk to
-            each other. We do all three, so the pieces fit.
+            Divlynx is an AI automation and software development company. Most teams end up with an
+            AI vendor, a web agency and an app shop that never talk to each other. We do all three,
+            so the pieces fit.
           </p>
         </header>
 
@@ -244,6 +267,7 @@ export default function Services() {
                                     <li key={p}><FiCheck aria-hidden /> {p}</li>
                                   ))}
                                 </ul>
+                                <MoreLink item={item} />
                               </div>
                             </motion.div>
                           )}

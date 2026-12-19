@@ -5,9 +5,21 @@ import { FiArrowUpRight, FiChevronDown, FiMenu, FiX } from "../icons.jsx";
 import Logo from "./Logo";
 import Tagline from "./Tagline";
 import { EMAIL, NAV, PHONE, PHONE_HREF, scrollToId } from "../site";
+import { SERVICES, servicePath } from "../data/services";
 import "../css/navbar.css";
 
+const serviceLinks = (services) => services.map((s) => ({ label: s.name, href: servicePath(s) }));
+const SERVICES_SPLIT = Math.ceil(SERVICES.length / 2);
+
 const NAV_DRAWERS = {
+  "#services": {
+    label: "Services",
+    viewAll: "/services",
+    columns: [
+      { title: "Services", links: serviceLinks(SERVICES.slice(0, SERVICES_SPLIT)) },
+      { title: "More services", links: serviceLinks(SERVICES.slice(SERVICES_SPLIT)) },
+    ],
+  },
   "/case-studies": {
     label: "Selected case studies",
     columns: [
@@ -80,10 +92,10 @@ function NavMega({ item, drawer, onHash, onClose }) {
         ))}
       </div>
       <div className="nav-mega__foot">
-        {item.kind === "hash" ? (
+        {item.kind === "hash" && !drawer.viewAll ? (
           <a href={item.href} onClick={(event) => onHash(event, item.href)}>View all {item.label.toLowerCase()} <FiArrowUpRight /></a>
         ) : (
-          <Link to={item.href} onClick={onClose}>View all {item.label.toLowerCase()} <FiArrowUpRight /></Link>
+          <Link to={drawer.viewAll ?? item.href} onClick={onClose}>View all {item.label.toLowerCase()} <FiArrowUpRight /></Link>
         )}
       </div>
     </div>
@@ -121,7 +133,7 @@ export default function Navbar() {
       const route = NAV.filter((n) => n.kind === "route")
         .sort((a, b) => b.href.length - a.href.length)
         .find((n) => pathname.startsWith(n.href));
-      setActive(route ? route.href : "");
+      setActive(route ? route.href : pathname.startsWith("/services") ? "#services" : "");
       return;
     }
 
