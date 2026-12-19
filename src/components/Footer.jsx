@@ -88,7 +88,7 @@ export default function Footer() {
         </div>
 
         <div className="foot__bar">
-          <p>© {new Date().getFullYear()} Divlynx Inc. Islamabad, working worldwide.</p>
+          <p>© {new Date().getFullYear()} Divlynx Pvt. Ltd. Islamabad, working worldwide.</p>
           <div className="foot__bar-end">
             <Link to="/privacy">Privacy & cookies</Link>
             <div className="foot__social">
