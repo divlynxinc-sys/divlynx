@@ -45,6 +45,21 @@ export default function PostBody({ blocks }) {
                 {block.text}
               </aside>
             );
+          case "sources":
+            return (
+              <section key={i} className="prose__sources" aria-labelledby={`sources-${i}`}>
+                <h2 id={`sources-${i}`}>Sources and further reading</h2>
+                <ul>
+                  {block.items.map((source) => (
+                    <li key={source.href}>
+                      <a href={source.href} target="_blank" rel="noopener noreferrer">
+                        {source.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            );
           default:
             return (
               <p key={i} className="prose__p">

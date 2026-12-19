@@ -78,12 +78,6 @@ const ENGINEERING = [
     description: "Security reviews, hardening and resilient infrastructure.",
   },
   {
-    name: "Khubaib",
-    role: "Game Developer",
-    image: "/assets/team/color/khubaib.webp",
-    description: "Game systems, interactive experiences and gameplay development.",
-  },
-  {
     name: "Salman Asad",
     role: "Full-stack Engineer Intern",
     image: "/assets/team/color/salman-asad.webp",

@@ -7,6 +7,45 @@
 
 export const POSTS = [
   {
+    slug: "npm-chaindrop-nodejs-security-december-2026",
+    title: "npm malware and Node.js security: what to patch after ChainDrop",
+    excerpt:
+      "The ChainDrop npm worm turned trusted packages into credential stealers, while Node.js has shipped December security fixes across versions 22, 24 and 26. Here is what development teams should check now.",
+    date: "2026-12-19",
+    readingMinutes: 9,
+    tags: ["npm security", "Node.js", "Supply chain"],
+    body: [
+      { type: "p", text: "JavaScript teams are dealing with two different security problems at once. The first is a software supply-chain attack: legitimate npm packages were poisoned so malware ran during installation. The second is a set of vulnerabilities in the Node.js runtime itself, fixed in the December 9 security releases. Updating Node does not remove a malicious dependency, and replacing a dependency does not patch the runtime. Both need separate checks." },
+      { type: "h2", text: "What happened in the ChainDrop npm attack" },
+      { type: "p", text: "In August 2026, researchers identified a self-propagating Shai-Hulud-family campaign known as ChainDrop. It began with compromised Keyv and Cacheable project access and spread through poisoned npm releases. Singapore's Cyber Security Agency later reported more than 1,300 affected package versions with a combined reach of roughly two billion monthly downloads." },
+      { type: "p", text: "The malicious packages added a preinstall hook that launched setup.mjs. That dropper downloaded a standalone Bun runtime and executed an obfuscated payload. The payload searched developer machines and CI environments for npm, GitHub, cloud, Kubernetes, Vault and other credentials. Stolen publishing access was then used to create more trojanized package versions, turning one compromised maintainer into a distribution path for the next compromise." },
+      { type: "note", text: "A clean repository does not prove a clean install. The dangerous code may exist only in the package tarball published to npm, a lockfile, a CI cache or an already populated node_modules directory." },
+      { type: "h2", text: "Why an ordinary dependency scan is not enough" },
+      { type: "p", text: "npm audit is useful for known vulnerabilities, but a newly hijacked package may not have a conventional CVE when it first appears. In this attack, the warning signs were behavioural: a new lifecycle script, unexpected network access, credential discovery, package republishing and changes to editor or CI configuration." },
+      { type: "ul", items: ["A preinstall, install or postinstall script appears in a package that did not previously need one", "A release downloads a second runtime or executable during installation", "A dependency begins reading environment variables, credential files or cloud configuration", "A package version is published and promoted to latest unusually quickly", "CI jobs create unexpected repositories, releases, workflows or package versions"] },
+      { type: "h2", text: "If an affected package ran, treat credentials as exposed" },
+      { type: "p", text: "Removing the package is not a complete response. If the install script executed, assume secrets available to that developer machine or runner may have been read. Preserve evidence before cleanup where incident response matters, then isolate the environment and rotate credentials from a known-clean device." },
+      { type: "ol", items: ["Identify affected package names and exact versions in every lockfile, build image, registry cache and deployed artifact", "Disable compromised npm publishing access and revoke GitHub, cloud, CI/CD, Kubernetes and Vault credentials available to the environment", "Review npm publish history, GitHub audit logs, Actions workflows, new repositories and unexpected commits", "Rebuild from a clean machine or runner using a reviewed lockfile instead of trusting the existing node_modules directory", "Check downstream packages and applications that may have consumed artifacts produced by the affected pipeline", "Only restore publishing after accounts, workflows and release permissions have been hardened"] },
+      { type: "h2", text: "The separate Node.js security update" },
+      { type: "p", text: "On December 9, the Node.js project released v22.24.0, v24.24.0 and v26.15.0. The fixes cover the active 22, 24 and 26 release lines, with the highest severity rated high. Teams running an older patch release in any of those lines should update and redeploy, while end-of-life Node versions should be moved to a supported line." },
+      { type: "ul", items: ["An HTTP/2 session-handling issue could let a remote peer keep sessions and sockets open, causing resource exhaustion across Node 22, 24 and 26", "A high-severity TLS renegotiation flaw in Node 24 and 26 could leave a socket marked authorized after a client switched to an untrusted certificate", "HTTPS identity-check and TLS session-resumption flaws could allow connections that an application intended to reject", "Proxy configuration errors could expose proxy credentials in error output", "A Permission Model bypass could write heap snapshots outside an allowed filesystem path"] },
+      { type: "h2", text: "A safer npm baseline for development teams" },
+      { type: "p", text: "The practical goal is to reduce what a surprise dependency release can do and slow adoption long enough for malicious versions to be detected. Node.js now recommends strict lockfile installs and supports a minimum release age in current npm versions. Newer npm releases also provide explicit approval controls for dependency install scripts." },
+      { type: "ul", items: ["Use npm ci in CI so package-lock.json is enforced rather than rewritten", "Pin important dependencies and review lockfile changes as code", "Set a release cooldown such as min-release-age=1 where your npm version supports it", "Block dependency lifecycle scripts by default and approve only packages that genuinely require them", "Run builds with short-lived credentials and the narrowest possible publishing, repository and cloud permissions", "Keep secrets out of developer-wide environment files when a task-specific credential will do", "Monitor new package releases before automatically promoting them into production"] },
+      { type: "h2", text: "For package maintainers: remove the reusable publishing secret" },
+      { type: "p", text: "Maintainers should prefer npm trusted publishing through workload identity instead of storing a long-lived publish token in CI. Where token-based automation remains necessary, npm's stage-only tokens can submit a release for human review without granting direct publish permission. Protect maintainer accounts with phishing-resistant authentication and review every identity allowed to publish." },
+      { type: "quote", text: "A dependency update is executable code entering your build. Review it with the same seriousness as a pull request from someone you do not know." },
+      { type: "sources", items: [
+        { label: "Node.js: December 9, 2026 security releases", href: "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases" },
+        { label: "Cyber Security Agency of Singapore: ChainDrop npm advisory", href: "https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-009/" },
+        { label: "Datadog Security Labs: ChainDrop technical analysis", href: "https://securitylabs.datadoghq.com/articles/npm-worm-compromises-popular-npm-packages/" },
+        { label: "Node.js: security best practices for dependencies", href: "https://nodejs.org/en/learn/getting-started/security-best-practices" },
+        { label: "npm documentation: install-script approvals", href: "https://docs.npmjs.com/cli/commands/npm-install-scripts/" },
+        { label: "GitHub changelog: stage-only npm tokens", href: "https://github.blog/changelog/2026-09-18-stage-only-npm-tokens-for-safer-automation/" },
+      ] },
+    ],
+  },
+  {
     slug: "ai-agent-news-december-2026",
     title: "AI agents now get IDs and rules: what December 2026 changes for your business",
     excerpt:
