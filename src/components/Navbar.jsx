@@ -3,6 +3,7 @@ import { motion, AnimatePresence, useScroll, useSpring, useTransform } from "fra
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { FiArrowUpRight, FiChevronDown, FiMenu, FiX } from "../icons.jsx";
 import Logo from "./Logo";
+import Tagline from "./Tagline";
 import { EMAIL, NAV, PHONE, PHONE_HREF, scrollToId } from "../site";
 import "../css/navbar.css";
 
@@ -181,9 +182,10 @@ export default function Navbar() {
           <a
             href={onHome ? "#hero" : "/#hero"}
             className="nav__brand"
-            aria-label="Divlynx, home"
+            aria-label="Divlynx — think, build, automate — home"
             onClick={(event) => goHash(event, "#hero")}>
             <Logo />
+            <Tagline as="span" className="nav__brand-tagline" />
           </a>
 
           <nav className="nav__links" aria-label="Primary">

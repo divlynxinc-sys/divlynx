@@ -23,10 +23,26 @@
   padding: 14px var(--gutter);
 }
 
+.nav__brand {
+  display: inline-flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+
 .nav__brand .logo {
   --logo-h: 30px;
-  margin-top: 7px; /* optical alignment with the handwritten links */
   transition: opacity 0.25s var(--ease);
+}
+
+.nav__brand-tagline.tagline {
+  padding-left: 3px;
+  font-size: 0.82rem;
+  letter-spacing: 0.025em;
+  line-height: 1;
+  color: var(--muted);
+  opacity: 0.9;
 }
 
 .nav__brand:hover .logo {
@@ -399,6 +415,8 @@
   .nav__end {
     margin-left: auto;
   }
+
+  .nav__brand-tagline.tagline { font-size: 0.76rem; }
 }
 
 @media (min-width: 941px) {
