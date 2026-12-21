@@ -250,7 +250,7 @@ How reveals work:
 
 Home (`src/routes/Home.jsx`), top to bottom:
 
-1. **Hero:** "Your business runs ~~you into the ground~~ on autopilot." (three lines), value line, CTAs with a "free, no slides" margin note, and the "things eating your week" notebook
+1. **Hero:** "Your business runs ~~you into the ground~~ on autopilot." (three lines), value line, CTAs with a "no call needed" margin note, and the "things eating your week" notebook
 2. **Trust strip:** client stickers and headline facts
 3. **Solved:** one pain point → its value, with the step-by-step agent flow
 4. **Services:** Automate / Build / Grow index with a notebook detail page

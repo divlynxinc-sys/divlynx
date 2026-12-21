@@ -1,8 +1,9 @@
 import { Fragment, useEffect, useRef } from "react";
-import { FiArrowUpRight, FiCalendar } from "../icons.jsx";
+import { Link } from "react-router-dom";
+import { FiArrowUpRight, FiNote } from "../icons.jsx";
 import PainList from "./PainList";
 import Pen from "./Pen";
-import { CALENDLY, scrollToId } from "../site";
+import { scrollToId } from "../site";
 import "../css/hero.css";
 
 /* Each word rises out of its own mask. Plain CSS so it runs on first paint of
@@ -135,17 +136,17 @@ export default function Hero() {
               }}>
               Find what to automate <FiArrowUpRight aria-hidden />
             </a>
-            <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="btn btn--ghost">
-              <FiCalendar aria-hidden /> Book a 30-min call
-            </a>
+            <Link to="/free-automation-audit" className="btn btn--ghost">
+              <FiNote aria-hidden /> Get a free audit
+            </Link>
             <p className="hero__note" aria-hidden="true">
               <svg viewBox="0 0 60 30" focusable="false">
                 <path d="M57 20 C 44 8, 24 27, 5 15" pathLength="1" />
                 <path d="M13 8.5 L 4.5 15 L 13 20.5" pathLength="1" />
               </svg>
-              free, no slides,
+              no call needed,
               <br />
-              just a plan
+              just a written plan
             </p>
           </div>
 

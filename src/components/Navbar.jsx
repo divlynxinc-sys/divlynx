@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence, useScroll, useSpring, useTransform } from "framer-motion";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { FiArrowUpRight, FiChevronDown, FiMenu, FiX } from "../icons.jsx";
+import { FiArrowUpRight, FiCalendar, FiChevronDown, FiMenu, FiX } from "../icons.jsx";
 import Logo from "./Logo";
 import Tagline from "./Tagline";
 import { CALENDLY, EMAIL, NAV, PHONE, PHONE_HREF, pageForHiddenSection, scrollToId } from "../site";
@@ -332,6 +332,9 @@ export default function Navbar() {
                   className="btn btn--primary drawer__cta"
                   onClick={(e) => goHash(e, "#contact")}>
                   Start a project <FiArrowUpRight aria-hidden />
+                </a>
+                <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="btn btn--ghost drawer__call">
+                  <FiCalendar aria-hidden /> Book a call
                 </a>
                 <p className="drawer__reach">or reach us directly</p>
                 <a className="drawer__contact" href={`mailto:${EMAIL}`}>{EMAIL}</a>

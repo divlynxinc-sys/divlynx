@@ -204,7 +204,7 @@
 /* handed over: the notebook's pencil takes its place */
 .hero__pen.is-gone { visibility: hidden; }
 
-/* ---- side note pointing at the call button ---- */
+/* ---- side note pointing at the audit button ---- */
 
 .hero__actions { position: relative; }
 

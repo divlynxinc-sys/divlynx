@@ -23,6 +23,7 @@ export {
   PiMegaphone as FiTrendingUp,
   PiEnvelopeSimple as FiMail,
   PiCalendarBlank as FiCalendar,
+  PiNotePencil as FiNote,
   PiWhatsappLogo as FaWhatsapp,
   PiInstagramLogo as FiInstagram,
   PiLinkedinLogo as FiLinkedin,

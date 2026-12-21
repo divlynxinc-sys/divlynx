@@ -265,9 +265,12 @@
 
 .nav__cta.btn::after { transform: translate(3px, 3px) rotate(-0.8deg); }
 
-/* phones: the menu has its own call to action */
+/* phones: the button moves into the menu */
+.drawer__call { display: none; }
+
 @media (max-width: 480px) {
   .nav__cta.btn { display: none; }
+  .drawer__call.btn { display: flex; width: 100%; margin-bottom: 16px; }
 }
 
 .nav__burger {
