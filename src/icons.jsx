@@ -6,7 +6,6 @@ import { PiArrowUpRight } from "react-icons/pi";
 
 export {
   PiArrowLeft as FiArrowLeft,
-  PiArrowUp as FiArrowUp,
   PiCaretDown as FiChevronDown,
   PiList as FiMenu,
   PiX as FiX,

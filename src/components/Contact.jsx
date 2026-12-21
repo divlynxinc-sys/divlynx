@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { FiArrowUpRight, FiCalendar, FiLinkedin, FiInstagram, FiMail, FaWhatsapp } from "../icons.jsx";
+import { Link } from "react-router-dom";
+import { FiArrowUpRight, FiCalendar, FiCheck, FiLinkedin, FiInstagram, FiMail, FaWhatsapp } from "../icons.jsx";
 import { CALENDLY, EMAIL, PHONE, SOCIAL, whatsappUrl } from "../site";
 import { trackLead } from "../analytics";
 import { EMAIL_RE, TOPICS } from "../data/enquiry";
@@ -132,6 +133,16 @@ export default function Contact() {
                 </span>
                 <FiArrowUpRight className="channel__go" aria-hidden />
               </a>
+            </li>
+            <li>
+              <Link className="channel" to="/free-automation-audit">
+                <FiCheck className="channel__icon" aria-hidden />
+                <span className="channel__text">
+                  <span className="channel__label">Free automation audit</span>
+                  <span className="channel__value">A written plan, no call needed</span>
+                </span>
+                <FiArrowUpRight className="channel__go" aria-hidden />
+              </Link>
             </li>
           </ul>
 

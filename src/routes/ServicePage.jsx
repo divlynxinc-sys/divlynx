@@ -5,6 +5,7 @@ import ServiceBrief from "../components/ServiceBrief";
 import Scribble from "../components/Scribble";
 import { LeafNum, LeafSection, LeafTick } from "../components/Leaf";
 import { findPost } from "../blog/posts";
+import { PRICES } from "../data/prices";
 import { SERVICES, findService, servicePath } from "../data/services";
 import { CALENDLY, caseAnchor, scrollToId } from "../site";
 import NotFound from "./NotFound";
@@ -19,6 +20,7 @@ export default function ServicePage() {
 
   const [before, marked, after] = service.h1;
   const posts = service.posts.slice(0, MAX_POSTS).map(findPost).filter(Boolean);
+  const price = PRICES[slug];
   const siblings = SERVICES.filter((s) => s.slug !== slug && s.group === service.group);
 
   return (
@@ -39,6 +41,10 @@ export default function ServicePage() {
           <div className="leaf__intro-foot">
             <p className="lede">{service.intro}</p>
           </div>
+          <p className="service-page__price">
+            <strong>From {price.from}</strong>
+            <span>{price.covers}. You get a fixed quote before any work starts.</span>
+          </p>
           <div className="leaf__actions">
             <a
               href="#brief"
@@ -52,6 +58,9 @@ export default function ServicePage() {
             <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="btn btn--ghost">
               <FiCalendar aria-hidden /> Book a 30-min call
             </a>
+            {service.group === "Automate" && (
+              <Link to="/free-automation-audit" className="tlink">Or get a free written audit</Link>
+            )}
           </div>
         </header>
 

@@ -8,8 +8,12 @@ const PROMPTS = {
   "ai-voice-agents": "What should happen when your phone rings?",
   "n8n-workflow-automation": "What do you need help with in your workflows?",
   "custom-software-development": "What are you trying to build?",
+  "pos-system-development": "What should your POS do better?",
   "web-development-services": "What does your website need next?",
   "cloud-devops-services": "What would you like off your plate?",
+  "mobile-app-development": "What does your app need?",
+  "seo-services": "What would help you get found?",
+  "digital-advertising": "Where do you want to start with ads?",
 };
 
 /**
@@ -30,7 +34,12 @@ export default function InlineCta({ service }) {
           </li>
         ))}
       </ul>
-      <p className="inline-cta__foot">Pick one. It takes a few taps, and we reply within one working day.</p>
+      <p className="inline-cta__foot">
+        Pick one. It takes a few taps, and we reply within one working day.
+        {service.group === "Automate" && (
+          <> Not sure? <Link to="/free-automation-audit">Get a free written audit</Link>.</>
+        )}
+      </p>
     </aside>
   );
 }

@@ -1,4 +1,6 @@
-/* Floating WhatsApp link, bottom right. "Back to top" stacks above it. */
+/* Floating WhatsApp link, circled by hand in green marker. It opens to show
+   its label on hover or keyboard focus, and the loop stretches with it. The
+   fill stays dark enough to read over the amber section and the paper slips. */
 .wa-float {
   position: fixed;
   right: max(16px, env(safe-area-inset-right));
@@ -6,23 +8,55 @@
   z-index: 80;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  height: 54px;
-  padding: 0 20px 0 16px;
-  border-radius: 27px;
-  background: #25d366; /* WhatsApp green: recognised faster than brand amber */
-  color: var(--ink);
-  font-family: var(--font-display);
-  font-size: 1rem;
-  font-weight: 600;
+  height: 60px;
+  padding: 0 14px;
+  border-radius: 50%;
+  background: rgba(12, 14, 12, 0.88);
+  color: var(--text);
+  font-family: var(--font-hand);
+  font-size: 1.3rem;
   line-height: 1;
-  box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.7);
+  white-space: nowrap;
+  transform: rotate(-3deg);
   transition: background-color 0.25s, transform 0.35s var(--ease), opacity 0.25s, visibility 0.25s;
 }
 
-.wa-float:hover { background: #4be083; transform: translateY(-2px); }
-.wa-float svg { flex: 0 0 auto; width: 28px; height: 28px; }
+.wa-float svg {
+  fill: none;
+  stroke: #25d366; /* WhatsApp green */
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.wa-float__loop {
+  position: absolute;
+  inset: -2px;
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.wa-float__loop path { stroke-width: 2.4; vector-effect: non-scaling-stroke; }
+.wa-float__icon { flex: 0 0 auto; width: 32px; height: 32px; stroke-width: 2.2; }
+.wa-float__icon .wa-float__phone { fill: #25d366; stroke-width: 0.8; }
+
+.wa-float__label {
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  line-height: 1.4;
+  transition: max-width 0.35s var(--ease), margin 0.35s var(--ease), opacity 0.2s;
+}
+
+.wa-float:focus-visible { background: rgba(12, 14, 12, 0.95); transform: none; }
+.wa-float:focus-visible .wa-float__label { max-width: 150px; margin: 0 12px 0 9px; opacity: 1; }
+
+/* Touch screens keep the circle: a tap opens the chat straight away */
+@media (hover: hover) {
+  .wa-float:hover { background: rgba(12, 14, 12, 0.95); transform: none; }
+  .wa-float:hover .wa-float__label { max-width: 150px; margin: 0 12px 0 9px; opacity: 1; }
+}
 
 .wa-float.is-hidden {
   visibility: hidden;
@@ -30,7 +64,6 @@
   transform: translateY(14px);
 }
 
-@media (max-width: 700px) {
-  .wa-float { width: 54px; padding: 0; }
-  .wa-float__label { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .wa-float, .wa-float__label { transition: none; }
 }

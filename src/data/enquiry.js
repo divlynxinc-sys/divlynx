@@ -31,6 +31,27 @@ export const TIMINGS = ["As soon as possible", "Within a month", "In 2 to 3 mont
 /** Optional. Only used to size the first reply; these are not price tiers. */
 export const BUDGETS = ["Under $500", "$500 to $750", "$750 to $1,000", "$1,000 to $5,000", "$5,000 to $15,000", "Over $15,000"];
 
+/** Free automation audit. `yearly` is the weekly range over 50 working weeks. */
+export const AUDIT_TASKS = [
+  "Answering calls and messages",
+  "Booking appointments",
+  "Following up leads",
+  "Writing quotes and invoices",
+  "Copying data between tools",
+  "Making reports",
+  "Taking and tracking orders",
+  "Something else",
+];
+
+export const AUDIT_HOURS = [
+  { label: "Under 5 hours", yearly: "up to 250" },
+  { label: "5 to 10 hours", yearly: "250 to 500" },
+  { label: "10 to 20 hours", yearly: "500 to 1,000" },
+  { label: "Over 20 hours", yearly: "more than 1,000" },
+];
+
+export const AUDIT_TOOLS = ["Excel or Google Sheets", "WhatsApp", "Email", "A CRM", "Accounting software", "A POS system", "Pen and paper"];
+
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
 
 /** Digits for a wa.me link, or "" when the number has no country code. */

@@ -1,6 +1,6 @@
 import { Resend } from "resend";
 import { caseAnchor } from "../src/data/caseAnchor.js";
-import { BUDGETS, EMAIL_RE, TIMINGS, TOPICS, needsFor, whatsappDigits } from "../src/data/enquiry.js";
+import { AUDIT_HOURS, AUDIT_TASKS, AUDIT_TOOLS, BUDGETS, EMAIL_RE, TIMINGS, TOPICS, needsFor, whatsappDigits } from "../src/data/enquiry.js";
 import { findService } from "../src/data/services.js";
 
 /**
@@ -114,33 +114,67 @@ function readMessage(body) {
   };
 }
 
-/** Service page form: circled answers, checked against the options we offer. */
+/** The reply address both tap-to-answer forms ask for. */
+function readContact(body) {
+  const contact = clean(body.contact, 160);
+  if (body.via === "whatsapp") {
+    const digits = whatsappDigits(contact);
+    if (!digits) return { error: "Enter your number with its country code, like +44 7700 900123." };
+    return { contact, email: "", row: ["WhatsApp", `https://wa.me/${digits}`] };
+  }
+  if (!EMAIL_RE.test(contact)) return { error: "Enter an email we can reply to." };
+  return { contact, email: contact, row: ["Email", contact] };
+}
+
+/** Only answers we offered, so nothing else reaches the email. */
+const pickMany = (value, offered) =>
+  (Array.isArray(value) ? offered.filter((o) => value.includes(o)) : []).join(", ") || "Not specified";
+const pickOne = (value, offered) => (offered.includes(value) ? value : "Not specified");
+
+/** Service page form. */
 function readBrief(body) {
   const service = findService(body.service);
   if (!service) return { error: "Unknown service." };
-
-  const contact = clean(body.contact, 160);
-  const byWhatsApp = body.via === "whatsapp";
-  const digits = byWhatsApp ? whatsappDigits(contact) : "";
-  if (byWhatsApp && !digits) return { error: "Enter your number with its country code, like +44 7700 900123." };
-  if (!byWhatsApp && !EMAIL_RE.test(contact)) return { error: "Enter an email we can reply to." };
-
-  const needs = Array.isArray(body.needs) ? needsFor(service.slug).filter((n) => body.needs.includes(n)) : [];
+  const { error, contact, email, row } = readContact(body);
+  if (error) return { error };
 
   return {
-    email: byWhatsApp ? "" : contact,
+    email,
     message: cleanMultiline(body.note, 1000),
     subject: `New enquiry, ${service.name}, ${contact}`,
     rows: [
-      byWhatsApp ? ["WhatsApp", `https://wa.me/${digits}`] : ["Email", contact],
+      row,
       ["Service", service.name],
-      ["Needs", needs.join(", ") || "Not specified"],
-      ["Start", TIMINGS.includes(body.timing) ? body.timing : "Not specified"],
-      ["Budget", BUDGETS.includes(body.budget) ? body.budget : "Not specified"],
+      ["Needs", pickMany(body.needs, needsFor(service.slug))],
+      ["Start", pickOne(body.timing, TIMINGS)],
+      ["Budget", pickOne(body.budget, BUDGETS)],
     ],
     service,
   };
 }
+
+/** Free automation audit. */
+function readAudit(body) {
+  const { error, contact, email, row } = readContact(body);
+  if (error) return { error };
+
+  return {
+    email,
+    message: cleanMultiline(body.note, 1000),
+    subject: `Free audit request, ${contact}`,
+    rows: [
+      row,
+      ["Tasks", pickMany(body.tasks, AUDIT_TASKS)],
+      ["Hours a week", pickOne(body.hours, AUDIT_HOURS.map((h) => h.label))],
+      ["Tools", pickMany(body.tools, AUDIT_TOOLS)],
+    ],
+    service: findService("ai-automation-services"),
+    opening: "Thanks for asking for a free automation audit. Someone on our team will read your answers and reply within one working day.",
+  };
+}
+
+const READERS = { service: readBrief, audit: readAudit };
+const FORM_NAMES = { service: "service page", audit: "free audit" };
 
 /** One confirmation per address every ten minutes, per instance. */
 const REPLY_WINDOW_MS = 600_000;
@@ -159,19 +193,20 @@ function mayConfirm(email) {
  * Automatic confirmation. The address is unverified, so this must never repeat
  * anything the visitor typed: otherwise the form could mail text to strangers.
  */
-function confirmation(service) {
+function confirmation({ service, opening }) {
   const example = service?.cases[0];
   const work = example
     ? { label: example.label, url: `${SITE}/case-studies#${caseAnchor(example.client)}` }
     : { label: "Our case studies", url: `${SITE}/case-studies` };
   const about = service ? ` about ${service.name}` : "";
+  const intro = opening ?? `Thanks for getting in touch${about}. Someone on our team will read it and reply within one working day.`;
 
   return {
     subject: "We got your enquiry",
     text: [
       "Hi,",
       "",
-      `Thanks for getting in touch${about}. Someone on our team will read it and reply within one working day.`,
+      intro,
       "",
       `Prefer to talk sooner? Book a free 30-minute call: ${CALENDLY}`,
       "",
@@ -188,7 +223,7 @@ function confirmation(service) {
     html: `
       <div style="font-family:ui-sans-serif,system-ui,sans-serif;font-size:15px;line-height:1.6;color:#111;max-width:520px">
         <p>Hi,</p>
-        <p>Thanks for getting in touch${escapeHtml(about)}. Someone on our team will read it and reply within one working day.</p>
+        <p>${escapeHtml(intro)}</p>
         <p style="margin:24px 0"><a href="${escapeHtml(CALENDLY)}" style="background:#f78400;color:#0a0a09;padding:12px 20px;border-radius:10px;font-weight:600;text-decoration:none">Book a free 30-minute call</a></p>
         <p>Related work: <a href="${escapeHtml(work.url)}">${escapeHtml(work.label)}</a></p>
         <p>Want to add something? Just reply to this email.</p>
@@ -255,9 +290,9 @@ export default async function handler(req, res) {
   // tell they were caught.
   if (clean(body.company, 100)) return res.status(200).json({ ok: true });
 
-  const enquiry = body.kind === "service" ? readBrief(body) : readMessage(body);
+  const enquiry = (Object.hasOwn(READERS, body.kind) ? READERS[body.kind] : readMessage)(body);
   if (enquiry.error) return res.status(400).json({ error: enquiry.error });
-  const { email, message, subject, rows, service } = enquiry;
+  const { email, message, subject, rows } = enquiry;
 
   if (!process.env.RESEND_API_KEY) {
     console.error("RESEND_API_KEY is not set on this deployment");
@@ -279,7 +314,7 @@ export default async function handler(req, res) {
         "",
         message || "No note added.",
         "",
-        `Sent from the divlynx.com ${body.kind === "service" ? "service page" : "contact"} form (${ip})`,
+        `Sent from the divlynx.com ${Object.hasOwn(FORM_NAMES, body.kind) ? FORM_NAMES[body.kind] : "contact"} form (${ip})`,
       ].join("\n"),
       html: `
         <div style="font-family:ui-sans-serif,system-ui,sans-serif;line-height:1.6;color:#111">
@@ -309,7 +344,7 @@ export default async function handler(req, res) {
           from: "Divlynx <noreply@divlynx.com>",
           to: [email],
           replyTo: TO,
-          ...confirmation(service),
+          ...confirmation(enquiry),
         });
         if (reply.error) console.error("confirmation rejected", reply.error);
       } catch (err) {

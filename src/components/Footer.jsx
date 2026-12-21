@@ -46,6 +46,11 @@ export default function Footer() {
                 <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="btn btn--ghost">
                   Book a call
                 </a>
+                {!pathname.startsWith("/free-automation-audit") && (
+                  <Link to="/free-automation-audit" className="tlink foot__audit">
+                    Not ready for a call? Get a free audit
+                  </Link>
+                )}
               </div>
             </div>
           </div>
@@ -72,6 +77,7 @@ export default function Footer() {
                 <li key={s.slug}><Link to={servicePath(s)}>{s.name}</Link></li>
               ))}
               <li><Link to="/services">All services</Link></li>
+              <li><Link to="/free-automation-audit">Free automation audit</Link></li>
             </ul>
           </nav>
 

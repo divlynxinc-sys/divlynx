@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { FiArrowUpRight } from "../icons.jsx";
 import Scribble from "../components/Scribble";
 import { LeafSection, LeafTick } from "../components/Leaf";
+import { PRICES } from "../data/prices";
 import { SERVICE_GROUPS, servicePath } from "../data/services";
 import "../css/service-page.css";
 
@@ -46,6 +47,7 @@ export default function ServicesIndex() {
                         {s.name} <FiArrowUpRight aria-hidden />
                       </Link>
                     </h3>
+                    <p className="service-page__from">from {PRICES[s.slug].from}</p>
                     <p>{s.description}</p>
                   </div>
                 </li>

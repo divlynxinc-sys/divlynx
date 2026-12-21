@@ -15,6 +15,7 @@ import Faq from "./routes/Faq";
 import CareersPage from "./routes/CareersPage";
 import BlogIndex from "./routes/BlogIndex";
 import BlogPost from "./routes/BlogPost";
+import Audit from "./routes/Audit";
 import NotFound from "./routes/NotFound";
 import Privacy from "./routes/Privacy";
 import CookieNotice from "./components/CookieNotice";
@@ -94,6 +95,7 @@ export default function App() {
             <Route path="/case-studies" element={<CaseStudies />} />
             <Route path="/services" element={<ServicesIndex />} />
             <Route path="/services/:slug" element={<ServicePage />} />
+            <Route path="/free-automation-audit" element={<Audit />} />
             <Route path="/about" element={<About />} />
             <Route path="/careers" element={<CareersPage />} />
             <Route path="/faq" element={<Faq />} />

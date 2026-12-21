@@ -48,6 +48,8 @@
   text-underline-offset: 3px;
 }
 
+.cookie-notice__short { display: none; }
+
 .cookie-notice__actions { display: flex; gap: 10px; }
 
 .cookie-notice__actions .btn {
@@ -76,4 +78,47 @@
 @keyframes cookie-fade {
   from { opacity: 0; }
   to { opacity: 1; }
+}
+
+/* Phones: a slim bar along the bottom, with the floating buttons above it */
+@media (max-width: 700px) {
+  .cookie-notice {
+    right: 0;
+    bottom: 0;
+    left: 0;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    width: auto;
+    padding: 9px max(12px, env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+    border-radius: 0;
+    font-size: 0.8rem;
+    line-height: 1.35;
+    transform: none;
+    animation: cookie-fade 0.4s ease 0.8s both;
+  }
+
+  .cookie-notice__pin,
+  .cookie-notice__title,
+  .cookie-notice__full,
+  .cookie-notice .btn::after { display: none; }
+
+  .cookie-notice__short { display: block; }
+  .cookie-notice__actions { gap: 6px; }
+
+  .cookie-notice__actions .btn {
+    flex: none;
+    min-height: 40px;
+    padding-inline: 11px;
+    font-size: 0.82rem;
+  }
+
+  .page:has(.cookie-notice) .wa-float { bottom: calc(72px + env(safe-area-inset-bottom)); }
+  .page:has(.cookie-notice) .to-top { bottom: calc(146px + env(safe-area-inset-bottom)); }
+}
+
+/* The narrowest phones wrap the text to more lines, so the bar is taller */
+@media (max-width: 370px) {
+  .page:has(.cookie-notice) .wa-float { bottom: calc(100px + env(safe-area-inset-bottom)); }
+  .page:has(.cookie-notice) .to-top { bottom: calc(174px + env(safe-area-inset-bottom)); }
 }

@@ -261,7 +261,9 @@ Home (`src/routes/Home.jsx`), top to bottom:
 9. **Journal:** latest four posts
 10. **Contact:** amber band with channels and the form
 
-Other routes: `/services`, `/services/:slug`, `/case-studies`, `/about`, `/careers`, `/faq`, `/blog`, `/blog/:slug`, `/privacy` and a prerendered 404.
+Starting prices live in `src/data/prices.js` and appear on the service pages, the services index and the cost article.
+
+Other routes: `/services`, `/services/:slug`, `/free-automation-audit`, `/case-studies`, `/about`, `/careers`, `/faq`, `/blog`, `/blog/:slug`, `/privacy` and a prerendered 404.
 
 ---
 
@@ -369,7 +371,7 @@ VITE_DEFAULT_WEBMAIL=gmail
 
 ### Contact form
 
-Two forms post to `/api/contact`: the home page form and the tap-to-answer form on every service page (`ServiceBrief.jsx`). `api/contact.js` validates the request and sends it through Resend from the verified `divlynx.com` domain to `divlynx.inc@gmail.com`. Visitors who leave an email address also get an automatic confirmation; it never repeats text they typed, so the form cannot be used to send messages to strangers. Topics, timings and budget ranges live in `src/data/enquiry.js`, shared by the browser and the server. If sending fails, the visitor keeps their message and can send it by WhatsApp or email instead.
+Three forms post to `/api/contact`: the home page form, the tap-to-answer form on every service page (`ServiceBrief.jsx`) and the free automation audit (`routes/Audit.jsx`). The last two share `EnquirySheet.jsx`. `api/contact.js` validates the request and sends it through Resend from the verified `divlynx.com` domain to `divlynx.inc@gmail.com`. Visitors who leave an email address also get an automatic confirmation; it never repeats text they typed, so the form cannot be used to send messages to strangers. Topics, timings and budget ranges live in `src/data/enquiry.js`, shared by the browser and the server. If sending fails, the visitor keeps their message and can send it by WhatsApp or email instead.
 
 ---
 

@@ -41,7 +41,7 @@ export const SERVICES = [
       { q: "Will our business data stay private?", a: "We define data boundaries before building. Suitable models, workflow tools and document stores can run in your own cloud account or on-premise, with access controls and logging." },
     ],
     cases: [{ client: "JobSynk AI", label: "JobSynk AI: an AI job application workspace" }],
-    posts: ["ai-automation-for-small-business", "how-to-build-ai-agent-for-business", "how-to-choose-your-first-automation", "what-makes-an-ai-agent", "agentic-ai-without-the-hype", "mcp-for-business", "claude-ai-in-production", "ai-skills-vs-tools", "rag-in-production", "ai-agent-news-december-2026"],
+    posts: ["how-to-automate-whatsapp-messages", "ai-automation-cost-small-business", "ai-automation-for-small-business", "how-to-build-ai-agent-for-business", "how-to-choose-your-first-automation", "what-makes-an-ai-agent", "agentic-ai-without-the-hype", "mcp-for-business", "claude-ai-in-production", "ai-skills-vs-tools", "rag-in-production", "ai-agent-news-december-2026"],
   },
   {
     slug: "ai-voice-agents",
@@ -74,7 +74,7 @@ export const SERVICES = [
       { q: "Can it work with our current phone number and CRM?", a: "Usually. Calls can often be forwarded from your current number, and the agent connects to CRMs and calendars that provide an API. We confirm access during discovery before promising an integration." },
     ],
     cases: [],
-    posts: ["ai-receptionist-for-small-business", "what-ai-voice-agents-cost"],
+    posts: ["ai-receptionist-for-clinics", "ai-receptionist-for-small-business", "what-ai-voice-agents-cost"],
   },
   {
     slug: "n8n-workflow-automation",
@@ -177,7 +177,7 @@ export const SERVICES = [
       { q: "Can you take over an existing app?", a: "Yes, after a technical review. We check the code, dependencies, store access and current issues, then recommend whether to repair, refactor or replace parts of it." },
     ],
     cases: [{ client: "JeeUstaad", label: "JeeUstaad: a marketplace with an Android app" }],
-    posts: ["what-ten-client-projects-taught-us"],
+    posts: ["how-much-does-it-cost-to-build-an-app", "what-ten-client-projects-taught-us"],
   },
   {
     slug: "web-development-services",
@@ -215,7 +215,7 @@ export const SERVICES = [
       { client: "El Club", label: "El Club: an e-commerce storefront" },
       { client: "MetaStore", label: "MetaStore: a digital subscriptions store" },
     ],
-    posts: ["threejs-performance-guide-production-websites", "threejs-webgpu-react-three-fiber-what-to-choose"],
+    posts: ["website-cost-in-pakistan", "shopify-vs-woocommerce-vs-custom-website", "threejs-performance-guide-production-websites", "threejs-webgpu-react-three-fiber-what-to-choose"],
   },
   {
     slug: "cloud-devops-services",
@@ -317,7 +317,7 @@ export const SERVICES = [
       { client: "Melado B17", label: "Melado B17: a restaurant POS system" },
       { client: "Mise", label: "Mise: restaurant ordering and kitchen operations" },
     ],
-    posts: ["what-ten-client-projects-taught-us"],
+    posts: ["pos-system-cost-pakistan", "what-ten-client-projects-taught-us"],
   },
   {
     slug: "seo-services",
@@ -350,7 +350,7 @@ export const SERVICES = [
       { q: "Is SEO better than Google Ads?", a: "They do different jobs. Ads can bring visitors quickly but stop when spending stops. SEO is slower and can keep bringing visitors over time. Many businesses use ads to learn which searches convert, then build content around them." },
     ],
     cases: [],
-    posts: [],
+    posts: ["why-is-my-website-not-showing-on-google"],
   },
   {
     slug: "digital-advertising",
@@ -383,7 +383,7 @@ export const SERVICES = [
       { q: "Do we keep our advertising accounts?", a: "Yes. The ad accounts, tracking and data should belong to you. We work with the access you give us, and you keep the history if we stop." },
     ],
     cases: [],
-    posts: [],
+    posts: ["google-ads-vs-meta-ads"],
   },
 ];
 

@@ -448,7 +448,7 @@
   list-style: none;
 }
 
-.inline-cta a {
+.inline-cta li a {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -464,8 +464,9 @@
   transition: background-color 0.25s;
 }
 
-.inline-cta a:hover { background: var(--amber-hi); }
+.inline-cta li a:hover { background: var(--amber-hi); }
 .inline-cta__foot { font-size: 0.95rem; color: var(--text-dim); }
+.inline-cta__foot a { color: var(--text); text-decoration: underline; text-decoration-color: var(--amber); text-underline-offset: 4px; }
 
 .prose__sources {
   margin-top: clamp(42px, 6vw, 68px);

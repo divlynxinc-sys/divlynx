@@ -47,9 +47,9 @@ const NAV_DRAWERS = {
       {
         title: "Latest",
         links: [
-          { label: "AI agents get IDs and rules", href: "/blog/ai-agent-news-december-2026" },
-          { label: "Lessons from ten projects", href: "/blog/what-ten-client-projects-taught-us" },
-          { label: "MCP for business owners", href: "/blog/mcp-for-business" },
+          { label: "Website cost in Pakistan", href: "/blog/website-cost-in-pakistan" },
+          { label: "Automate WhatsApp messages", href: "/blog/how-to-automate-whatsapp-messages" },
+          { label: "Not showing up on Google?", href: "/blog/why-is-my-website-not-showing-on-google" },
         ],
       },
       {

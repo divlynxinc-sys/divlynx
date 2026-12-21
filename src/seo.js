@@ -79,6 +79,16 @@ export function metaForPath(pathname) {
     };
   }
 
+  if (pathname === "/free-automation-audit" || pathname === "/free-automation-audit/") {
+    return {
+      title: "Free AI Automation Audit for Your Business | Divlynx",
+      description:
+        "Get a free written automation audit: what to automate first, a rough cost and what to leave alone. Takes about a minute to request, no call needed.",
+      canonical: `${SITE_URL}/free-automation-audit`,
+      type: "website",
+    };
+  }
+
   if (pathname === "/blog" || pathname === "/blog/") {
     return {
       title: "AI Automation & Software Development Blog | Divlynx",
@@ -120,7 +130,7 @@ export function metaForPath(pathname) {
 }
 
 export function allPaths() {
-  return ["/", "/services", ...SERVICES.map(servicePath), "/about", "/careers", "/faq", "/case-studies", "/blog", "/privacy", ...POSTS.map((p) => `/blog/${p.slug}`)];
+  return ["/", "/services", ...SERVICES.map(servicePath), "/free-automation-audit", "/about", "/careers", "/faq", "/case-studies", "/blog", "/privacy", ...POSTS.map((p) => `/blog/${p.slug}`)];
 }
 
 const faqPage = (canonical, faqs) => ({
@@ -151,7 +161,7 @@ export function jsonLdForPath(pathname) {
     "@type": "Organization",
     "@id": `${SITE_URL}/#organization`,
     name: SITE_NAME,
-    legalName: "Divlynx Inc.",
+    legalName: "Divlynx Pvt. Ltd.",
     slogan: TAGLINE,
     url: SITE_URL,
     logo: {

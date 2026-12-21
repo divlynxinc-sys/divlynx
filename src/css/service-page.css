@@ -28,6 +28,34 @@
 .service-page__crumbs a { color: var(--text-dim); }
 .service-page__crumbs a:hover { color: var(--amber-ink); }
 
+/* starting price: written by hand, with what it covers beside it */
+.service-page__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 18px;
+  margin-top: clamp(24px, 3vw, 34px);
+}
+
+.service-page__price strong {
+  font-family: var(--font-hand);
+  font-size: clamp(2.1rem, 3.6vw, 2.8rem);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--amber);
+}
+
+.service-page__price span { max-width: 52ch; line-height: 1.5; color: var(--text-dim); }
+.service-page__price span::first-letter { text-transform: uppercase; }
+
+.leaf-ticks .service-page__from {
+  margin-bottom: 4px;
+  font-family: var(--font-hand);
+  font-size: 1.3rem;
+  line-height: 1.2;
+  color: var(--amber);
+}
+
 .service-page__fit p { font-size: 1.02rem; color: var(--text); }
 
 .service-page__link:hover { color: var(--amber-ink); }

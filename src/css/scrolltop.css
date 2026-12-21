@@ -1,20 +1,38 @@
+/* Back to top: an arrow circled in amber marker, the partner of the green
+   WhatsApp loop below it. */
 .to-top {
   position: fixed;
-  right: calc(max(16px, env(safe-area-inset-right)) + 3px);
-  bottom: calc(max(16px, env(safe-area-inset-bottom)) + 66px); /* clears the WhatsApp button */
+  right: calc(max(16px, env(safe-area-inset-right)) + 6px);
+  bottom: calc(max(16px, env(safe-area-inset-bottom)) + 76px); /* clears the WhatsApp button */
   z-index: 80;
-  display: grid;
-  place-items: center;
   width: 48px;
   height: 48px;
+  padding: 0;
   border: 0;
   border-radius: 50%;
-  background: var(--amber);
-  color: var(--ink);
-  box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.7);
+  background: rgba(12, 14, 12, 0.88);
+  color: var(--amber);
   cursor: pointer;
-  transition: background-color 0.25s, color 0.25s;
+  transition: background-color 0.25s;
 }
 
-.to-top:hover { background: var(--text); }
-.to-top svg { width: 20px; height: 20px; }
+.to-top svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.to-top__arrow { stroke-width: 2.6; transition: transform 0.35s var(--ease); }
+
+.to-top:hover { background: #0c0e0c; }
+.to-top:hover .to-top__arrow { transform: translateY(-3px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .to-top__arrow { transition: none; }
+}
