@@ -71,6 +71,14 @@ export default function Footer() {
               <a href={`tel:${PHONE_HREF}`}><FiPhone aria-hidden /><span>{PHONE}</span></a>
               <span><FiMapPin aria-hidden /><span>{OFFICE}</span></span>
             </address>
+            <div className="foot__social">
+              <a href={SOCIAL.linkedin} target="_blank" rel="noopener noreferrer" aria-label="Divlynx on LinkedIn">
+                <FiLinkedin aria-hidden />
+              </a>
+              <a href={SOCIAL.instagram} target="_blank" rel="noopener noreferrer" aria-label="Divlynx on Instagram">
+                <FiInstagram aria-hidden />
+              </a>
+            </div>
           </div>
 
           <nav className="foot__col" aria-label="Services">
@@ -98,17 +106,7 @@ export default function Footer() {
 
         <div className="foot__bar">
           <p>© {new Date().getFullYear()} Divlynx Pvt. Ltd. Islamabad, working worldwide.</p>
-          <div className="foot__bar-end">
-            <Link to="/privacy">Privacy & cookies</Link>
-            <div className="foot__social">
-              <a href={SOCIAL.linkedin} target="_blank" rel="noopener noreferrer" aria-label="Divlynx on LinkedIn">
-                <FiLinkedin aria-hidden />
-              </a>
-              <a href={SOCIAL.instagram} target="_blank" rel="noopener noreferrer" aria-label="Divlynx on Instagram">
-                <FiInstagram aria-hidden />
-              </a>
-            </div>
-          </div>
+          <Link to="/privacy">Privacy & cookies</Link>
         </div>
       </div>
     </footer>

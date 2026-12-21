@@ -106,15 +106,9 @@
   color: var(--text-dim);
 }
 
-.foot__bar-end {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-
 .foot__bar a:hover { color: var(--text); }
 
-.foot__social { display: flex; gap: 6px; }
+.foot__social { display: flex; gap: 8px; margin-top: 20px; }
 
 .foot__social a {
   display: grid;
@@ -123,6 +117,7 @@
   height: 40px;
   border: 1px solid var(--line-hi);
   border-radius: 50%;
+  color: var(--text-dim);
   transition: background-color 0.2s, color 0.2s, border-color 0.2s;
 }
 
