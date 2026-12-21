@@ -4,7 +4,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { FiArrowUpRight, FiChevronDown, FiMenu, FiX } from "../icons.jsx";
 import Logo from "./Logo";
 import Tagline from "./Tagline";
-import { CALENDLY, EMAIL, NAV, PHONE, PHONE_HREF, scrollToId } from "../site";
+import { CALENDLY, EMAIL, NAV, PHONE, PHONE_HREF, pageForHiddenSection, scrollToId } from "../site";
 import { SERVICES, servicePath } from "../data/services";
 import "../css/navbar.css";
 
@@ -130,6 +130,11 @@ export default function Navbar() {
   useEffect(() => {
     if (!onHome) {
       // Longest match first, so /blog/a-post still lights up /blog.
+      const section = NAV.find((n) => n.page && pathname.startsWith(n.page));
+      if (section) {
+        setActive(section.href);
+        return;
+      }
       const route = NAV.filter((n) => n.kind === "route")
         .sort((a, b) => b.href.length - a.href.length)
         .find((n) => pathname.startsWith(n.href));
@@ -174,6 +179,11 @@ export default function Navbar() {
     const wasOpen = open;
     setOpen(false);
 
+    const page = onHome && pageForHiddenSection(href);
+    if (page) {
+      navigate(page);
+      return;
+    }
     if (!onHome) {
       navigate(`/${href}`);
       return;

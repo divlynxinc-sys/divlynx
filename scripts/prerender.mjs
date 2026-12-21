@@ -13,9 +13,11 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const distDir = join(root, "dist");
 
 // pathToFileURL, not a bare path — Windows drive letters are not a valid ESM scheme.
-const { render, allPaths, metaForPath, jsonLdForPath, SITE_URL } = await import(
+const { ready, render, allPaths, metaForPath, jsonLdForPath, SITE_URL } = await import(
   pathToFileURL(join(root, "dist-ssr", "entry-server.js")).href
 );
+
+await ready;
 
 const template = await readFile(join(distDir, "index.html"), "utf8");
 

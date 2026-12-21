@@ -27,20 +27,29 @@ export const SOCIAL = {
 
 /**
  * `hash` entries are sections of the home page; `route` entries are real pages.
- * Navbar and Footer both read this list.
+ * Navbar and Footer both read this list. A section with a `page` is left off the
+ * home page on phones (home.css); the phone menu opens that page instead.
  */
 export const NAV = [
   { label: "Services", href: "#services", kind: "hash" },
-  { label: "Work", href: "#work", kind: "hash" },
+  { label: "Work", href: "#work", kind: "hash", page: "/work" },
   { label: "Testimonials", href: "#testimonials", kind: "hash" },
   { label: "Case studies", href: "/case-studies", kind: "route" },
   { label: "Journal", href: "/blog", kind: "route" },
   { label: "About", href: "/about", kind: "route" },
-  { label: "Team", href: "#team", kind: "hash" },
+  { label: "Team", href: "#team", kind: "hash", page: "/team" },
   { label: "Careers", href: "/careers", kind: "route" },
   { label: "FAQ", href: "/faq", kind: "route" },
   { label: "Contact", href: "#contact", kind: "hash" },
 ];
+
+/** The page to open instead of a home section, if this screen does not show it. */
+export function pageForHiddenSection(href) {
+  const page = NAV.find((n) => n.href === href)?.page;
+  if (!page) return null;
+  const section = document.querySelector(href);
+  return section && section.getClientRects().length === 0 ? page : null;
+}
 
 export { caseAnchor } from "./data/caseAnchor.js";
 

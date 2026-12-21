@@ -5,3 +5,15 @@
 }
 
 .home .hero { padding-bottom: clamp(36px, 4.5vw, 60px); }
+
+/* Phones: a shorter, faster home page. These sections have their own pages,
+   which the phone menu links to (see `page` in site.js). Hidden sections are
+   not drawn and their images are not downloaded. */
+@media (max-width: 700px) {
+  .home #work,
+  .home #team,
+  .home #journal { display: none; }
+}
+
+/* A home section shown as its own page */
+.section-page { padding-top: clamp(76px, 9vw, 120px); }

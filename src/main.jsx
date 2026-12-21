@@ -3,6 +3,7 @@ import { createRoot, hydrateRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import "./index.css";
 import App from "./App.jsx";
+import { isPostPath, preloadBlogPost } from "./routes/blogPostChunk";
 
 const root = document.getElementById("root");
 
@@ -16,42 +17,22 @@ const tree = (
 
 // Pages are prerendered at build time, so attach to the existing markup rather
 // than throwing it away. Falls back to a fresh render in dev.
-if (root.firstElementChild) {
-  hydrateRoot(root, tree);
-} else {
-  createRoot(root).render(tree);
+function start() {
+  if (root.firstElementChild) hydrateRoot(root, tree);
+  else createRoot(root).render(tree);
 }
 
-function replayHeroEntrance() {
-  const hero = document.querySelector(".hero");
-  if (!hero || !document.getAnimations) return;
-  window.dispatchEvent(new Event("hero:replay"));
-  document.getAnimations().forEach((a) => {
-    const el = a.effect && a.effect.target;
-    if (el && el.closest && el.closest(".hero")) {
-      a.currentTime = 0;
-      a.play();
-    }
-  });
-  // The highlighter is a transition: re-arm it so it sweeps again.
-  hero.querySelectorAll(".hl[data-in]").forEach((el) => {
-    el.removeAttribute("data-in");
-    requestAnimationFrame(() => requestAnimationFrame(() => { el.dataset.in = ""; }));
-  });
-}
+// A tab left open across a deploy asks for a file that no longer exists.
+// Reload once to pick up the new version.
+window.addEventListener("vite:preloadError", (event) => {
+  const last = Number(sessionStorage.getItem("chunk-reload") || 0);
+  if (Date.now() - last < 60000) return;
+  event.preventDefault();
+  sessionStorage.setItem("chunk-reload", String(Date.now()));
+  window.location.reload();
+});
 
-/* Hide the sketchbook loader (index.html) once everything has loaded. It only
-   ever became visible if loading took longer than ~0.5s. */
-const boot = document.getElementById("boot");
-if (boot) {
-  const hide = () => {
-    // If the loader actually showed (slow connection), the hero's entrance has
-    // already played underneath it. Replay it so visitors see it.
-    const wasShown = parseFloat(getComputedStyle(boot).opacity) > 0;
-    boot.classList.add("is-done");
-    window.setTimeout(() => boot.remove(), 500);
-    if (wasShown) replayHeroEntrance();
-  };
-  if (document.readyState === "complete") hide();
-  else window.addEventListener("load", hide, { once: true });
-}
+// Articles need their text before React attaches. If it cannot be loaded, the
+// prerendered article is still there to read.
+if (isPostPath(window.location.pathname)) preloadBlogPost().then(start, () => {});
+else start();

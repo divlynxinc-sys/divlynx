@@ -1,20 +1,23 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { FiArrowUpRight, FiInstagram, FiLinkedin, FiMail, FiMapPin, FiPhone } from "../icons.jsx";
 import Logo from "./Logo";
 import Tagline from "./Tagline";
-import { CALENDLY, EMAIL, NAV, OFFICE, PHONE, PHONE_HREF, SOCIAL, scrollToId } from "../site";
+import { CALENDLY, EMAIL, NAV, OFFICE, PHONE, PHONE_HREF, SOCIAL, pageForHiddenSection, scrollToId } from "../site";
 import { SERVICES, servicePath } from "../data/services";
 import "../css/footer.css";
 import Scribble from "./Scribble";
 
 export default function Footer() {
   const { pathname } = useLocation();
+  const navigate = useNavigate();
   const onHome = pathname === "/";
 
   const goHash = (e, href) => {
     if (!onHome) return;
     e.preventDefault();
-    scrollToId(href);
+    const page = pageForHiddenSection(href);
+    if (page) navigate(page);
+    else scrollToId(href);
   };
 
   const hashLink = (href, children, key) =>

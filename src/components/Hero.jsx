@@ -58,16 +58,7 @@ function usePenHandOff(heroRef) {
       );
     };
 
-    // The loader (main.jsx) replays the entrance on slow loads: put the
-    // pencil back on the headline so it can do the edit again.
-    const reset = () => {
-      if (flight) flight.cancel();
-      delete to.dataset.landed;
-      from.classList.remove("is-gone");
-    };
-
     from.addEventListener("animationend", fly);
-    window.addEventListener("hero:replay", reset);
     // Already written before this code ran (slow script): fly now.
     const running = from.getAnimations ? from.getAnimations().some((x) => x.playState !== "finished") : true;
     if (!running) fly();
@@ -77,7 +68,6 @@ function usePenHandOff(heroRef) {
     }, 7000);
     return () => {
       from.removeEventListener("animationend", fly);
-      window.removeEventListener("hero:replay", reset);
       window.clearTimeout(fallback);
       if (flight) flight.cancel();
     };

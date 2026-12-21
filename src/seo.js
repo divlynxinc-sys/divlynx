@@ -59,6 +59,26 @@ export function metaForPath(pathname) {
     };
   }
 
+  if (pathname === "/work" || pathname === "/work/") {
+    return {
+      title: "Our Work: Websites, Apps, AI & POS Projects | Divlynx",
+      description:
+        "Live projects by Divlynx: property and booking platforms, online stores, an AI resume product and restaurant POS systems, with links you can open and try.",
+      canonical: `${SITE_URL}/work`,
+      type: "website",
+    };
+  }
+
+  if (pathname === "/team" || pathname === "/team/") {
+    return {
+      title: "Our Team | Divlynx, Software Company in Islamabad",
+      description:
+        "Meet the people behind Divlynx: founders, engineers, AI, mobile and security specialists who scope your project and stay close to it until launch.",
+      canonical: `${SITE_URL}/team`,
+      type: "website",
+    };
+  }
+
   if (pathname === "/careers" || pathname === "/careers/") {
     return {
       title: "Careers at Divlynx, engineering, product and operations",
@@ -130,7 +150,7 @@ export function metaForPath(pathname) {
 }
 
 export function allPaths() {
-  return ["/", "/services", ...SERVICES.map(servicePath), "/free-automation-audit", "/about", "/careers", "/faq", "/case-studies", "/blog", "/privacy", ...POSTS.map((p) => `/blog/${p.slug}`)];
+  return ["/", "/services", ...SERVICES.map(servicePath), "/free-automation-audit", "/work", "/team", "/about", "/careers", "/faq", "/case-studies", "/blog", "/privacy", ...POSTS.map((p) => `/blog/${p.slug}`)];
 }
 
 const faqPage = (canonical, faqs) => ({

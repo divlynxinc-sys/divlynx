@@ -412,11 +412,23 @@ time {
   mask-image: radial-gradient(closest-side, #000 55%, transparent 100%);
 }
 
+/* Phones: blurring and moving these big glows delayed the first text by over a
+   second on a slow phone. The gradient alone gives nearly the same light. */
+@media (max-width: 700px) {
+  .glow {
+    filter: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+    animation: none;
+  }
+}
+
 /* ---------------------------------------------------------- scroll reveal -- */
 
-/* Default state is visible. Only when JS has booted (html.js) do elements
-   wait for the observer, and a timed fallback reveals them regardless. */
-.js .reveal:not([data-in]) {
+/* Default state is visible. useRevealOnScroll sets html[data-reveal] once it is
+   running and has marked everything already on screen, so only content further
+   down is held back. A timed fallback reveals it regardless. */
+[data-reveal] .reveal:not([data-in]) {
   opacity: 0;
   transform: translateY(18px);
   animation: reveal-fallback 0s linear 2.5s forwards;
@@ -465,7 +477,7 @@ time {
    swing or loop are removed. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .js .reveal:not([data-in]) { transform: none; }
+  [data-reveal] .reveal:not([data-in]) { transform: none; }
   .reveal { transition-property: opacity; }
   .glow { animation: none; }
 }

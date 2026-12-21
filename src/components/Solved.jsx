@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import Scribble from "./Scribble";
 import SketchFlow from "./SketchFlow";
 import "../css/solved.css";
@@ -40,6 +41,11 @@ export default function Solved() {
         </div>
 
         <SketchFlow />
+
+        <p className="solved__audit">
+          Which of your jobs could work like this?{" "}
+          <Link to="/free-automation-audit" className="tlink">Get a free written audit</Link>
+        </p>
       </div>
     </section>
   );

@@ -27,7 +27,7 @@
   transform: rotate(1.6deg);
 }
 
-.js .pv.reveal:not([data-in]) { transform: translateY(18px); }
+[data-reveal] .pv.reveal:not([data-in]) { transform: translateY(18px); }
 
 .pv__pin {
   position: absolute;
@@ -90,3 +90,12 @@
   .pv--value { max-width: 440px; }
   .pv--value { justify-self: end; }
 }
+
+.solved__audit {
+  margin-top: clamp(32px, 4vw, 48px);
+  text-align: center;
+  color: var(--text-dim);
+}
+
+/* Phones only: the wider layout has the next section and its links in view */
+@media (min-width: 701px) { .solved__audit { display: none; } }

@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { MotionConfig } from "framer-motion";
 import { Analytics } from "@vercel/analytics/react";
-import { Route, Routes, useLocation } from "react-router-dom";
+import { Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import ScrollTop from "./components/ScrollTop";
@@ -14,12 +14,15 @@ import About from "./routes/About";
 import Faq from "./routes/Faq";
 import CareersPage from "./routes/CareersPage";
 import BlogIndex from "./routes/BlogIndex";
-import BlogPost from "./routes/BlogPost";
+import BlogPostRoute from "./routes/BlogPostRoute";
 import Audit from "./routes/Audit";
 import NotFound from "./routes/NotFound";
 import Privacy from "./routes/Privacy";
+import TeamPage from "./routes/TeamPage";
+import WorkPage from "./routes/WorkPage";
 import CookieNotice from "./components/CookieNotice";
 import { metaForPath } from "./seo";
+import { pageForHiddenSection } from "./site";
 import { beforeSend, watchLeadClicks } from "./analytics";
 import useRevealOnScroll from "./hooks/useRevealOnScroll";
 import "./css/sketch.css";
@@ -31,6 +34,7 @@ import "./css/sketch.css";
  */
 function useDocumentMeta() {
   const { pathname, hash } = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const meta = metaForPath(pathname);
@@ -53,6 +57,11 @@ function useDocumentMeta() {
   // Route changes start at the top; in-page hashes scroll to their target.
   useEffect(() => {
     if (hash) {
+      const page = pathname === "/" && pageForHiddenSection(hash);
+      if (page) {
+        navigate(page, { replace: true });
+        return;
+      }
       const target = document.querySelector(hash);
       if (target) {
         target.scrollIntoView({ block: "start" });
@@ -60,7 +69,7 @@ function useDocumentMeta() {
       }
     }
     window.scrollTo(0, 0);
-  }, [pathname, hash]);
+  }, [pathname, hash, navigate]);
 }
 
 export default function App() {
@@ -95,12 +104,14 @@ export default function App() {
             <Route path="/case-studies" element={<CaseStudies />} />
             <Route path="/services" element={<ServicesIndex />} />
             <Route path="/services/:slug" element={<ServicePage />} />
+            <Route path="/work" element={<WorkPage />} />
+            <Route path="/team" element={<TeamPage />} />
             <Route path="/free-automation-audit" element={<Audit />} />
             <Route path="/about" element={<About />} />
             <Route path="/careers" element={<CareersPage />} />
             <Route path="/faq" element={<Faq />} />
             <Route path="/blog" element={<BlogIndex />} />
-            <Route path="/blog/:slug" element={<BlogPost />} />
+            <Route path="/blog/:slug" element={<BlogPostRoute />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="*" element={<NotFound />} />
           </Routes>

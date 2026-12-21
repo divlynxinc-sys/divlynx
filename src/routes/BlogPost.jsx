@@ -2,20 +2,24 @@ import { Link, useParams } from "react-router-dom";
 import { FiArrowLeft, FiArrowUpRight } from "../icons.jsx";
 import InlineCta from "../blog/InlineCta";
 import PostBody from "../blog/PostBody";
-import { POSTS_BY_DATE, findPost, formatDate } from "../blog/posts";
+import { BODIES } from "../blog/bodies";
+import { findPost, formatDate, relatedPost } from "../blog/posts";
 import { EMAIL } from "../site";
 import { serviceForPost, servicePath } from "../data/services";
+import useRevealOnScroll from "../hooks/useRevealOnScroll";
 import NotFound from "./NotFound";
 import "../css/blog.css";
 
 export default function BlogPost() {
   const { slug } = useParams();
   const post = findPost(slug);
+  // App watches for new content on navigation, which is before this page has loaded.
+  useRevealOnScroll(slug);
 
   if (!post) return <NotFound />;
 
   // One suggestion, not a wall of related posts.
-  const next = POSTS_BY_DATE.filter((p) => p.slug !== post.slug)[0];
+  const next = relatedPost(post, serviceForPost);
 
   const service = serviceForPost(post.slug);
 
@@ -35,7 +39,7 @@ export default function BlogPost() {
           <p className="lede post__excerpt">{post.excerpt}</p>
         </header>
 
-        <PostBody blocks={post.body} insert={service && <InlineCta service={service} />} />
+        <PostBody blocks={BODIES[post.slug]} insert={service && <InlineCta service={service} />} />
 
         <footer className="post__foot">
           <div className="post__cta">

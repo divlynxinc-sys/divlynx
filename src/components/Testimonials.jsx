@@ -5,9 +5,11 @@ import "../css/testimonials.css";
 /**
  * `quote` is the client's own wording and must stay word for word; `mark` is
  * the phrase highlighted in it. Clients without a quote get a `fact` note in our own voice about
- * what we shipped, with no quotation marks and no stars.
+ * what we shipped, with no quotation marks and no stars. Give a `rating` only
+ * if the client gave one.
  */
 const ITEMS = [
+  { quote: "We are 99 percent relieved now. Our business is automated, and we only look at the daily sales report at night.", mark: "we only look at the daily sales report at night", work: "Restaurant POS system", company: "Melado B17", meta: "Pakistan" },
   { quote: "Execution was swift and outcomes exceeded expectations. Strong recommendation.", mark: "outcomes exceeded expectations", work: "Subscriptions store with 197 products", company: "MetaStore", meta: "Pakistan · Nov 2023", href: "https://metastore.pk/", rating: 5 },
   { quote: "We enjoyed working with Divlynx and will likely have additional jobs for them.", mark: "will likely have additional jobs for them", work: "Store rebuilt for campaign traffic", company: "El Club", meta: "USA · Mar 2024", rating: 5 },
   { quote: "One of the best working experiences, kudos to Divlynx.", mark: "One of the best working experiences", work: "Website for a geospatial studio", company: "After Realism", meta: "Australia · Nov 2024", href: "https://afterrealism.com/", rating: 5 },
@@ -24,12 +26,13 @@ function Marked({ text, phrase }) {
 
 /* Each note gets its own paper colour, angle and pin position */
 const NOTES = [
+  { paper: "cream", tilt: 2, pin: 52, dx: -6, dy: 6, w: 98 },
   { paper: "amber", tilt: -4, pin: 50, dx: 0, dy: 10, w: 94 },
-  { paper: "cream", tilt: 3, pin: 42, dx: 18, dy: 64, w: 88 },
+  { paper: "cream", tilt: 3, pin: 42, dx: 0, dy: 28, w: 88 },
   { paper: "peach", tilt: -2, pin: 56, dx: -8, dy: 0, w: 100 },
-  { paper: "cream", tilt: 5, pin: 48, dx: 26, dy: -6, w: 90 },
-  { paper: "amber", tilt: -3, pin: 54, dx: -14, dy: 48, w: 96 },
-  { paper: "peach", tilt: 2.5, pin: 46, dx: 10, dy: -18, w: 86 },
+  { paper: "cream", tilt: 5, pin: 48, dx: 0, dy: 6, w: 90 },
+  { paper: "amber", tilt: -3, pin: 54, dx: 0, dy: 32, w: 96 },
+  { paper: "peach", tilt: 2.5, pin: 46, dx: 0, dy: 10, w: 86 },
 ];
 
 export default function Testimonials() {
@@ -67,9 +70,11 @@ export default function Testimonials() {
                     <span className="pin" aria-hidden="true" />
                     {item.quote ? (
                       <>
-                        <div className="sticky__stars" role="img" aria-label={`${item.rating} out of 5 stars`}>
-                          {Array.from({ length: item.rating }, (_, s) => <FiStar key={s} aria-hidden />)}
-                        </div>
+                        {item.rating && (
+                          <div className="sticky__stars" role="img" aria-label={`${item.rating} out of 5 stars`}>
+                            {Array.from({ length: item.rating }, (_, s) => <FiStar key={s} aria-hidden />)}
+                          </div>
+                        )}
                         <blockquote className="sticky__quote">“<Marked text={item.quote} phrase={item.mark} />”</blockquote>
                         <p className="sticky__work">We built: {item.work}</p>
                       </>

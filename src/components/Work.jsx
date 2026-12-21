@@ -154,18 +154,18 @@ function lastWordWith(text, icon) {
   );
 }
 
-export default function Work() {
+export default function Work({ heading: Heading = "h2" }) {
   return (
     <section id="work" className="band">
       <div className="shell">
         <div className="work__head">
           <div>
-            <h2 className="display h2">
+            <Heading className="display h2">
               Shipped, live, and <Scribble variant="underline">still running</Scribble>.
-            </h2>
+            </Heading>
           </div>
           <Link to="/case-studies" className="btn btn--ghost work__cta">
-            View all work <FiArrowUpRight aria-hidden />
+            {Heading === "h1" ? "Read the case studies" : "View all work"} <FiArrowUpRight aria-hidden />
           </Link>
         </div>
 

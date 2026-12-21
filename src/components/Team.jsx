@@ -122,15 +122,15 @@ function Profile({ member, index = 0 }) {
   );
 }
 
-export default function Team() {
+export default function Team({ heading: Heading = "h2" }) {
   return (
     <section id="team" className="band team">
       <TeamStrip />
       <div className="shell">
         <header className="sec-head team__head">
-          <h2 className="display h2">
+          <Heading className="display h2">
             The people behind <Scribble variant="underline">the work</Scribble>.
-          </h2>
+          </Heading>
           <p className="lede team__intro">
             Strategy, engineering, operations and security under one roof. The people who
             scope the work stay close to the people who build it.

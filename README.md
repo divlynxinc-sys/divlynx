@@ -231,10 +231,10 @@ Signature moments:
 How reveals work:
 
 - Elements with `.reveal` (fade/rise) and `.draw` (stroke) are observed by `src/hooks/useRevealOnScroll.js`, which sets a `data-in` attribute (a data attribute, not a class, so React re-renders can never strip it and re-hide content).
-- Content is **visible by default** in the prerendered HTML. CSS only holds it back once the inline script in `index.html` sets `html.js`, and a timed CSS fallback reveals everything regardless. Do not use Framer Motion `initial={{ opacity: 0 }}` for section content: it ships invisible HTML.
+- Content is **visible by default** in the prerendered HTML. The hook marks whatever is already on screen, then sets `html[data-reveal]`; only from then on does CSS hold back `.reveal` content further down, and a timed CSS fallback reveals everything regardless. Text on screen must never wait for JavaScript. Do not use Framer Motion `initial={{ opacity: 0 }}` for section content: it ships invisible HTML.
 - Stagger with the `--reveal-delay` custom property.
 - **Reduced motion means calmer, not off.** Many Windows laptops ship with "Animation effects" disabled (Settings → Accessibility → Visual effects), which Chrome reports as `prefers-reduced-motion: reduce`. In that mode fades, drawn strokes, the to-do list, the agent flow and the stat count-up still play; travel and loops are removed (rising headline words, note swings, glow drift, the team strip, smooth scrolling). Framer Motion follows the same rule through `MotionConfig reducedMotion="user"`. Never reintroduce a global "kill every animation" rule.
-- If the loader was visible (slow connection), `src/main.jsx` replays the hero entrance once it fades, so it is never spent behind the loader.
+- There is no loading screen, on purpose: pages are prerendered, so the text can be read before any script has loaded.
 - Looping visuals pause when off-screen.
 
 ### Icons and imagery
@@ -263,7 +263,9 @@ Home (`src/routes/Home.jsx`), top to bottom:
 
 Starting prices live in `src/data/prices.js` and appear on the service pages, the services index and the cost article.
 
-Other routes: `/services`, `/services/:slug`, `/free-automation-audit`, `/case-studies`, `/about`, `/careers`, `/faq`, `/blog`, `/blog/:slug`, `/privacy` and a prerendered 404.
+On phones (700px and below) the home page leaves out Work, Team and Journal (`src/css/home.css`). The phone menu opens `/work`, `/team` and `/blog` instead; the `page` field in `NAV` (`src/site.js`) sets this. Desktop shows every section.
+
+Other routes: `/work`, `/team`, `/services`, `/services/:slug`, `/free-automation-audit`, `/case-studies`, `/about`, `/careers`, `/faq`, `/blog`, `/blog/:slug`, `/privacy` and a prerendered 404.
 
 ---
 
@@ -381,7 +383,7 @@ The build prerenders `/`, `/services`, every service in `src/data/services.js`, 
 
 Each service page targets its own group of searches, listed in the `keywords` field of `src/data/services.js`. Keep one search per page so pages do not compete, and work phrases into the copy naturally: there is no meta keywords tag because Google ignores it.
 
-To add a journal post, add it to `src/blog/posts.js`; its route and sitemap entry are generated automatically.
+To add a journal post, add its title, date and tags to `src/blog/posts.js` and its text to `src/blog/bodies.js` under the same slug; its route and sitemap entry are generated automatically. Article text is loaded on article pages only (`src/routes/blogPostChunk.js`), so never import `bodies.js` elsewhere.
 
 Every public route should have a unique title and description, one canonical URL, Open Graph and X/Twitter tags, crawlable internal links, and visible copy that matches its metadata. Validate structured data with Google's Rich Results Test before deploying.
 
@@ -439,7 +441,7 @@ These are defence-in-depth controls, not a guarantee. Keep dependencies patched,
 | Team | `src/components/Team.jsx` |
 | Careers | `src/components/Careers.jsx` |
 | Case studies | `src/routes/CaseStudies.jsx` |
-| Journal | `src/blog/posts.js` |
+| Journal | `src/blog/posts.js` (titles, dates), `src/blog/bodies.js` (text) |
 | FAQ | `src/data/faqs.js` |
 | Privacy notice | `src/routes/Privacy.jsx` |
 | SEO metadata and structured data | `src/seo.js` |
