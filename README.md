@@ -369,7 +369,7 @@ VITE_DEFAULT_WEBMAIL=gmail
 
 ### Contact form
 
-The browser posts enquiries to `/api/contact`. `api/contact.js` validates the request and sends it through Resend from the verified `divlynx.com` domain to `divlynx.inc@gmail.com`. If the endpoint is unavailable, the form falls back to opening a pre-filled webmail compose window.
+Two forms post to `/api/contact`: the home page form and the tap-to-answer form on every service page (`ServiceBrief.jsx`). `api/contact.js` validates the request and sends it through Resend from the verified `divlynx.com` domain to `divlynx.inc@gmail.com`. Visitors who leave an email address also get an automatic confirmation; it never repeats text they typed, so the form cannot be used to send messages to strangers. Topics, timings and budget ranges live in `src/data/enquiry.js`, shared by the browser and the server. If sending fails, the visitor keeps their message and can send it by WhatsApp or email instead.
 
 ---
 
@@ -414,6 +414,7 @@ Every public route should have a unique title and description, one canonical URL
 **Privacy:**
 
 - `CookieNotice.jsx` stores only `divlynx_privacy_choice` in local storage.
+- Vercel Web Analytics runs without cookies (`src/analytics.js`). It must be enabled in the Vercel dashboard. Page views work on every plan; the lead events (WhatsApp, booking, email, phone and form) need Pro. Choosing "Only necessary" in the cookie notice stops all of it.
 - No analytics or advertising cookies are used. If you add either, update `src/routes/Privacy.jsx`, the cookie notice and the CSP together.
 - `public/.well-known/security.txt` gives the responsible-disclosure contact.
 
@@ -441,7 +442,7 @@ These are defence-in-depth controls, not a guarantee. Keep dependencies patched,
 | Privacy notice | `src/routes/Privacy.jsx` |
 | SEO metadata and structured data | `src/seo.js` |
 
-The hero to-do list and the pain → value flow are illustrative examples. Keep project claims qualitative unless a client has approved publishing exact numbers, and only show real client quotes as testimonials.
+The hero to-do list and the pain → value flow are illustrative examples. Numbers on case studies describe what was built and can be checked on the live products; publish business results only when a client has approved them. Only show real client quotes as testimonials, word for word.
 
 ---
 

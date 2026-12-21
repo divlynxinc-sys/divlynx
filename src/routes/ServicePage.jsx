@@ -1,11 +1,12 @@
 import { Link, useParams } from "react-router-dom";
 import { FiArrowUpRight, FiCalendar } from "../icons.jsx";
 import FaqList from "../components/FaqList";
+import ServiceBrief from "../components/ServiceBrief";
 import Scribble from "../components/Scribble";
 import { LeafNum, LeafSection, LeafTick } from "../components/Leaf";
 import { findPost } from "../blog/posts";
 import { SERVICES, findService, servicePath } from "../data/services";
-import { CALENDLY, caseAnchor } from "../site";
+import { CALENDLY, caseAnchor, scrollToId } from "../site";
 import NotFound from "./NotFound";
 import "../css/service-page.css";
 
@@ -39,9 +40,15 @@ export default function ServicePage() {
             <p className="lede">{service.intro}</p>
           </div>
           <div className="leaf__actions">
-            <Link to="/#contact" className="btn btn--primary">
+            <a
+              href="#brief"
+              className="btn btn--primary"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToId("#brief");
+              }}>
               Start a project <FiArrowUpRight aria-hidden />
-            </Link>
+            </a>
             <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="btn btn--ghost">
               <FiCalendar aria-hidden /> Book a 30-min call
             </a>
@@ -72,6 +79,8 @@ export default function ServicePage() {
             ))}
           </ul>
         </LeafSection>
+
+        <ServiceBrief key={slug} service={service} />
 
         <LeafSection id="questions" label="good to know" title={`${service.name}: common questions`}>
           <FaqList key={slug} items={service.faqs} headingLevel={3} />

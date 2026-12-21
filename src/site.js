@@ -16,6 +16,10 @@ export const CALENDLY =
   import.meta.env.VITE_CALENDLY_URL ||
   "https://calendly.com/divlynx-inc/book-a-call-30-mins";
 
+/** WhatsApp chat link with the opening message already typed. */
+export const whatsappUrl = (message = "Hi Divlynx, I would like to discuss a project.") =>
+  `https://wa.me/${PHONE_HREF.replace("+", "")}?text=${encodeURIComponent(message)}`;
+
 export const SOCIAL = {
   linkedin: "https://www.linkedin.com/company/divlynx/",
   instagram: "https://www.instagram.com/divlynxinc?igsh=bmN1Z2o1eDJvbDZh",
@@ -38,9 +42,7 @@ export const NAV = [
   { label: "Contact", href: "#contact", kind: "hash" },
 ];
 
-/** Anchor id of a client on /case-studies. */
-export const caseAnchor = (client) =>
-  `case-${client.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}`;
+export { caseAnchor } from "./data/caseAnchor.js";
 
 /** Opens the visitor's webmail compose window pre-addressed to us. */
 export function composeUrl(subject = "Project enquiry", body = "") {

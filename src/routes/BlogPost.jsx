@@ -1,5 +1,6 @@
 import { Link, useParams } from "react-router-dom";
 import { FiArrowLeft, FiArrowUpRight } from "../icons.jsx";
+import InlineCta from "../blog/InlineCta";
 import PostBody from "../blog/PostBody";
 import { POSTS_BY_DATE, findPost, formatDate } from "../blog/posts";
 import { EMAIL } from "../site";
@@ -34,7 +35,7 @@ export default function BlogPost() {
           <p className="lede post__excerpt">{post.excerpt}</p>
         </header>
 
-        <PostBody blocks={post.body} />
+        <PostBody blocks={post.body} insert={service && <InlineCta service={service} />} />
 
         <footer className="post__foot">
           <div className="post__cta">
@@ -49,7 +50,7 @@ export default function BlogPost() {
               </p>
             )}
             <div className="post__cta-actions">
-              <Link to="/#contact" className="btn btn--primary">
+              <Link to={service ? `${servicePath(service)}#brief` : "/#contact"} className="btn btn--primary">
                 Start a project <FiArrowUpRight aria-hidden />
               </Link>
               <p className="post__cta-mail">

@@ -6,17 +6,22 @@ const SECTIONS = [
   {
     id: "collect",
     title: "What we collect",
-    body: "When you send an enquiry, we receive the name, email address, project topic and message you provide. Our hosting provider also processes basic request information needed to deliver and protect the site, such as an IP address and technical logs.",
+    body: "When you send an enquiry, we receive the details you provide: your email address or WhatsApp number, what you need, and any name, timing, budget or message you add. Our hosting provider also processes basic request information needed to deliver and protect the site, such as an IP address and technical logs.",
   },
   {
     id: "why",
     title: "Why we use it",
-    body: "We use enquiry information only to respond, assess a potential engagement, prevent abuse and maintain the reliability of our website. We do not sell personal information.",
+    body: "We use enquiry information only to respond (including one automatic confirmation email), assess a potential engagement, prevent abuse and maintain the reliability of our website. We do not sell personal information.",
   },
   {
     id: "cookies",
     title: "Cookies and browser storage",
-    body: "This site currently sets no advertising or analytics cookies. It uses necessary local browser storage only to remember whether you dismissed the privacy notice. You can clear that value at any time through your browser settings.",
+    body: "This site sets no advertising or analytics cookies. It uses local browser storage only to remember your choice on the privacy notice. Clear that value in your browser settings and the notice will ask again.",
+  },
+  {
+    id: "analytics",
+    title: "Visitor analytics",
+    body: "We use Vercel Web Analytics to see which pages are visited and which contact options are used, such as WhatsApp, email, booking links and the enquiry form. It records details such as the page, referring site, approximate location, browser and device type. It does not use cookies and identifies visits with a hash that resets daily. We do not send it your name, email address or message. Choose \"Only necessary\" on the privacy notice to switch it off in this browser.",
   },
   {
     id: "services",
@@ -48,7 +53,7 @@ export default function Privacy() {
         <h1 className="display">
           Clear about the <Scribble variant="circle">data</Scribble> we use.
         </h1>
-        <p className="privacy__date">last updated 30 October 2026</p>
+        <p className="privacy__date">last updated 21 December 2026</p>
 
         {/* The short version, as a note stuck beside the title. Every line restates the sections below. */}
         <aside className="privacy__note" aria-label="Summary">
@@ -56,6 +61,7 @@ export default function Privacy() {
           <p className="privacy__note-title">the short version</p>
           <ul>
             <li>No advertising or analytics cookies</li>
+            <li>Visits are counted without cookies, and you can opt out</li>
             <li>Enquiries are used only to reply to you</li>
             <li>We do not sell personal information</li>
           </ul>

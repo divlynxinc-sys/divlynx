@@ -1,7 +1,7 @@
 .to-top {
   position: fixed;
-  right: max(16px, env(safe-area-inset-right));
-  bottom: max(16px, env(safe-area-inset-bottom));
+  right: calc(max(16px, env(safe-area-inset-right)) + 3px);
+  bottom: calc(max(16px, env(safe-area-inset-bottom)) + 66px); /* clears the WhatsApp button */
   z-index: 80;
   display: grid;
   place-items: center;

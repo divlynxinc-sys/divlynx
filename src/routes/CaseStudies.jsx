@@ -5,12 +5,16 @@ import Scribble from "../components/Scribble";
 import { caseAnchor } from "../site";
 
 /** Live client projects only. Outcomes remain qualitative until a client has
- * approved measurable commercial results for publication. */
+ * approved measurable commercial results for publication.
+ * `numbers` describe what was built, never business results. They were counted
+ * on the live products on 21 December 2026 (El Club and Melado B17: from the
+ * delivered scope). Recount them when a product changes. */
 const CASES = [
   {
     featured: true,
     service: "Web design & development",
     client: "Sincere Capital",
+    numbers: [{ value: "61", label: "homes in the online collection" }, { value: "12", label: "Dutch cities covered" }, { value: "2", label: "site languages" }],
     region: "Netherlands",
     title: "A live property platform built around the listing",
     challenge:
@@ -32,6 +36,7 @@ const CASES = [
   {
     service: "AI product development",
     client: "JobSynk AI",
+    numbers: [{ value: "7", label: "tools sharing one profile" }, { value: "10", label: "checks in the free ATS scan" }, { value: "5", label: "ATS-safe resume templates" }],
     region: "Global",
     title: "A job application workspace built around the role",
     challenge:
@@ -53,6 +58,7 @@ const CASES = [
   {
     service: "Restaurant product development",
     client: "Mise",
+    numbers: [{ value: "3", label: "order types in one kitchen queue" }, { value: "6", label: "steps to open a storefront" }, { value: "2", label: "languages, switched in one tap" }],
     region: "Pakistan",
     title: "Restaurant orders, kitchen tickets, and delivery in one flow",
     challenge:
@@ -75,6 +81,7 @@ const CASES = [
   {
     service: "Booking & operations platform",
     client: "Divlynx Pilates",
+    numbers: [{ value: "7", label: "class formats to book" }, { value: "35", label: "classes on the weekly timetable" }, { value: "3", label: "classes in the starter programme" }],
     region: "Global",
     title: "A Pilates booking journey connected to studio operations",
     challenge:
@@ -97,6 +104,7 @@ const CASES = [
   {
     service: "Marketplace development",
     client: "JeeUstaad",
+    numbers: [{ value: "12", label: "categories of work" }, { value: "4", label: "cities live" }, { value: "3", label: "payout methods for workers" }],
     region: "Pakistan",
     title: "A safer way to hire local skilled workers",
     challenge:
@@ -119,6 +127,7 @@ const CASES = [
   {
     service: "Web design & development",
     client: "After Realism",
+    numbers: [{ value: "6", label: "fixed-price packages laid out" }, { value: "2", label: "live products presented" }],
     region: "Australia",
     title: "A geospatial consultancy presented with product clarity",
     challenge:
@@ -139,6 +148,7 @@ const CASES = [
   {
     service: "Full-stack product development",
     client: "Range Fit Gym",
+    numbers: [{ value: "4", label: "plans to compare, from day pass up" }, { value: "3", label: "trainer profiles" }],
     region: "Pakistan",
     title: "Memberships, trainers, and gym access in one platform",
     challenge:
@@ -160,6 +170,7 @@ const CASES = [
   {
     service: "Full-stack development",
     client: "El Club",
+    numbers: [{ value: "3", label: "core flows rebuilt: catalogue, cart and checkout" }],
     region: "USA",
     title: "A storefront built for campaign spikes",
     challenge:
@@ -179,6 +190,7 @@ const CASES = [
   {
     service: "Product & subscriptions",
     client: "MetaStore",
+    numbers: [{ value: "197", label: "products in the catalogue" }, { value: "50", label: "currencies to shop in" }, { value: "14", label: "product categories" }],
     region: "Pakistan",
     title: "Digital subscriptions and services in one storefront",
     challenge:
@@ -199,6 +211,7 @@ const CASES = [
   {
     service: "Point-of-sale product development",
     client: "Melado B17",
+    numbers: [{ value: "2", label: "kinds of counter hardware connected" }, { value: "0", label: "manual steps to run a backup" }],
     region: "Pakistan",
     image: "/assets/projects/2.png",
     imageWidth: 1363,
@@ -307,6 +320,15 @@ function CaseCard({ item, index }) {
       </header>
 
       <div className="case__body">
+        <dl className="case__numbers" aria-label="The build in numbers">
+          {item.numbers.map((n) => (
+            <div key={n.label}>
+              <dt>{n.label}</dt>
+              <dd>{n.value}</dd>
+            </div>
+          ))}
+        </dl>
+
         <div className="case__block">
           <h3 className="case__label">the problem</h3>
           <p className="case__challenge">{item.challenge}</p>
@@ -361,6 +383,7 @@ export default function CaseStudies() {
               Real client projects: the problem, what we delivered, and the product now running in
               production.
             </p>
+            <p className="cases__counted">Numbers describe what we built, as of December 2026.</p>
           </div>
 
           <nav className="cases__contents" aria-label="Case studies on this page">

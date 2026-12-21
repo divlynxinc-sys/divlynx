@@ -1,0 +1,36 @@
+/* Floating WhatsApp link, bottom right. "Back to top" stacks above it. */
+.wa-float {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 80;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 54px;
+  padding: 0 20px 0 16px;
+  border-radius: 27px;
+  background: #25d366; /* WhatsApp green: recognised faster than brand amber */
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1;
+  box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.7);
+  transition: background-color 0.25s, transform 0.35s var(--ease), opacity 0.25s, visibility 0.25s;
+}
+
+.wa-float:hover { background: #4be083; transform: translateY(-2px); }
+.wa-float svg { flex: 0 0 auto; width: 28px; height: 28px; }
+
+.wa-float.is-hidden {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+@media (max-width: 700px) {
+  .wa-float { width: 54px; padding: 0; }
+  .wa-float__label { display: none; }
+}

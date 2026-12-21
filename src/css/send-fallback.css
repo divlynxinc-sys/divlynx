@@ -1,0 +1,7 @@
+/* WhatsApp and email links shown when either enquiry form cannot send. */
+.form__fallback {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 14px;
+}

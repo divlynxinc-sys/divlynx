@@ -76,6 +76,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  white-space: nowrap;
   padding: 6px 12px;
   border-radius: 10px 14px 9px 13px / 13px 9px 14px 10px;
   font-family: var(--font-hand);
@@ -256,6 +257,19 @@
   gap: 10px;
 }
 
+.nav__cta.btn {
+  min-height: 40px;
+  padding-inline: 16px;
+  font-size: 0.95rem;
+}
+
+.nav__cta.btn::after { transform: translate(3px, 3px) rotate(-0.8deg); }
+
+/* phones: the menu has its own call to action */
+@media (max-width: 480px) {
+  .nav__cta.btn { display: none; }
+}
+
 .nav__burger {
   display: none;
   align-items: center;
@@ -390,9 +404,14 @@
 
 /* ------------------------------------------------------------ responsive -- */
 
-/* Seven links plus the logo and CTA run out of room before the drawer takes
-   over at 940px, so tighten the links rather than let them wrap. */
-@media (max-width: 1180px) {
+/* Ten links plus the logo and "Book a call" fill the bar until the shell widens
+   at 1800px, so tighten the links in two steps. Below 1140px they no longer fit
+   on one line and the drawer takes over. */
+@media (max-width: 1799px) {
+  .nav__link { padding-inline: 8px; }
+}
+
+@media (max-width: 1260px) {
   /* the wide services page would run off the left edge here */
   .nav-mega--services { left: calc(50% + 60px); }
   .nav__links {
@@ -405,7 +424,7 @@
   }
 }
 
-@media (max-width: 940px) {
+@media (max-width: 1140px) {
   .nav__links {
     display: none;
   }
@@ -425,7 +444,7 @@
   .nav__brand-tagline.tagline { font-size: 0.76rem; }
 }
 
-@media (min-width: 941px) {
+@media (min-width: 1141px) {
   .drawer {
     display: none;
   }

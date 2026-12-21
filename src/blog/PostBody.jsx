@@ -1,14 +1,27 @@
-/** Renders the structured blocks defined in posts.js. */
-export default function PostBody({ blocks }) {
+import { Fragment } from "react";
+
+/** The heading nearest the middle of a post, so an insert never splits a section. */
+function middleHeading(blocks) {
+  const headings = blocks.flatMap((b, i) => (b.type === "h2" ? [i] : []));
+  if (headings.length < 2) return -1;
+  const middle = blocks.length / 2;
+  return headings.slice(1).reduce((best, i) => (Math.abs(i - middle) < Math.abs(best - middle) ? i : best));
+}
+
+/** Renders the structured blocks defined in posts.js, with `insert` placed mid-article. */
+export default function PostBody({ blocks, insert }) {
+  const insertAt = insert ? middleHeading(blocks) : -1;
+
   return (
     <div className="prose">
       {blocks.map((block, i) => {
         switch (block.type) {
           case "h2":
             return (
-              <h2 key={i} className="prose__h2">
-                {block.text}
-              </h2>
+              <Fragment key={i}>
+                {i === insertAt && insert}
+                <h2 className="prose__h2">{block.text}</h2>
+              </Fragment>
             );
           case "h3":
             return (

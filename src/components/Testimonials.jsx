@@ -2,14 +2,25 @@ import { FiArrowUpRight, FiStar } from "../icons.jsx";
 import Scribble from "./Scribble";
 import "../css/testimonials.css";
 
+/**
+ * `quote` is the client's own wording and must stay word for word; `mark` is
+ * the phrase highlighted in it. Clients without a quote get a `fact` note in our own voice about
+ * what we shipped, with no quotation marks and no stars.
+ */
 const ITEMS = [
-  { quote: "One of the best working experiences, kudos to Divlynx.", company: "After Realism", meta: "Australia · Nov 2024", href: "https://afterrealism.com/", rating: 5 },
-  { quote: "We enjoyed working with Divlynx and will likely have additional jobs for them.", company: "El Club", meta: "USA · Mar 2024", rating: 5 },
-  { quote: "Execution was swift and outcomes exceeded expectations. Strong recommendation.", company: "MetaStore", meta: "Pakistan · Nov 2023", href: "https://metastore.pk/", rating: 5 },
-  { quote: "A live property platform bringing listings, services and enquiries together.", company: "Sincere Capital", meta: "Netherlands", href: "https://www.sincere-estate.nl/", rating: 5 },
-  { quote: "A complete fitness platform for memberships, trainer discovery, and member access.", company: "Range Fit Gym", meta: "Pakistan", href: "https://range-fit-gym.vercel.app/", rating: 5 },
-  { quote: "Divlynx gave us a clear, responsive web solution that presents our studio and work with confidence.", company: "Cave Clan Studios", meta: "Web solutions", rating: 5 },
+  { quote: "Execution was swift and outcomes exceeded expectations. Strong recommendation.", mark: "outcomes exceeded expectations", work: "Subscriptions store with 197 products", company: "MetaStore", meta: "Pakistan · Nov 2023", href: "https://metastore.pk/", rating: 5 },
+  { quote: "We enjoyed working with Divlynx and will likely have additional jobs for them.", mark: "will likely have additional jobs for them", work: "Store rebuilt for campaign traffic", company: "El Club", meta: "USA · Mar 2024", rating: 5 },
+  { quote: "One of the best working experiences, kudos to Divlynx.", mark: "One of the best working experiences", work: "Website for a geospatial studio", company: "After Realism", meta: "Australia · Nov 2024", href: "https://afterrealism.com/", rating: 5 },
+  { label: "Our real estate work", fact: "We turn property listings into enquiries: 61 homes across 12 Dutch cities, each one a tap from WhatsApp.", mark: "property listings into enquiries", company: "Sincere Capital", meta: "Netherlands", href: "https://www.sincere-estate.nl/" },
+  { quote: "Divlynx gave us a clear, responsive web solution that presents our studio and work with confidence.", mark: "presents our studio and work with confidence", work: "Studio website", company: "Cave Clan Studios", meta: "Pakistan", rating: 5 },
+  { label: "Our fitness work", fact: "We build gym sites that answer questions before the first visit: plans, prices and trainers in one place.", mark: "answer questions before the first visit", company: "Range Fit Gym", meta: "Pakistan", href: "https://range-fit-gym.vercel.app/" },
 ];
+
+/** The text with one phrase marked, as if someone ran a pen over it. */
+function Marked({ text, phrase }) {
+  const [before, after] = text.split(phrase);
+  return <>{before}<mark>{phrase}</mark>{after}</>;
+}
 
 /* Each note gets its own paper colour, angle and pin position */
 const NOTES = [
@@ -27,10 +38,10 @@ export default function Testimonials() {
       <div className="shell">
         <header className="sec-head">
           <h2 id="testimonials-title" className="display h2 reveal">
-            What clients say once it is <Scribble variant="circle">live</Scribble>.
+            Kind words and <Scribble variant="circle">real work</Scribble>.
           </h2>
           <p className="lede reveal" style={{ "--reveal-delay": "80ms" }}>
-            Notes from the teams we built for, pinned up around the studio.
+            What clients told us, and what we built for them.
           </p>
         </header>
 
@@ -54,10 +65,20 @@ export default function Testimonials() {
                     style={{ "--tilt": `${n.tilt}deg`, "--pin-x": `${n.pin}%` }}
                     {...(item.href ? { href: item.href, target: "_blank", rel: "noopener noreferrer" } : {})}>
                     <span className="pin" aria-hidden="true" />
-                    <div className="sticky__stars" role="img" aria-label={`${item.rating} out of 5 stars`}>
-                      {Array.from({ length: item.rating }, (_, s) => <FiStar key={s} aria-hidden />)}
-                    </div>
-                    <blockquote className="sticky__quote">“{item.quote}”</blockquote>
+                    {item.quote ? (
+                      <>
+                        <div className="sticky__stars" role="img" aria-label={`${item.rating} out of 5 stars`}>
+                          {Array.from({ length: item.rating }, (_, s) => <FiStar key={s} aria-hidden />)}
+                        </div>
+                        <blockquote className="sticky__quote">“<Marked text={item.quote} phrase={item.mark} />”</blockquote>
+                        <p className="sticky__work">We built: {item.work}</p>
+                      </>
+                    ) : (
+                      <>
+                        <p className="sticky__work">{item.label}</p>
+                        <p className="sticky__quote"><Marked text={item.fact} phrase={item.mark} /></p>
+                      </>
+                    )}
                     <footer className="sticky__foot">
                       <span>
                         <strong>{item.company}</strong>

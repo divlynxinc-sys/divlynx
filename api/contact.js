@@ -1,4 +1,7 @@
 import { Resend } from "resend";
+import { caseAnchor } from "../src/data/caseAnchor.js";
+import { BUDGETS, EMAIL_RE, TIMINGS, TOPICS, needsFor, whatsappDigits } from "../src/data/enquiry.js";
+import { findService } from "../src/data/services.js";
 
 /**
  * Contact form endpoint, Vercel serverless function.
@@ -15,15 +18,8 @@ import { Resend } from "resend";
 const FROM = "Divlynx Website <noreply@divlynx.com>";
 const TO = "divlynx.inc@gmail.com";
 
-const TOPICS = new Set([
-  "AI automation",
-  "AI voice agents",
-  "n8n / integrations",
-  "Web design & development",
-  "Mobile app",
-  "Full-stack product",
-  "Something else",
-]);
+const SITE = "https://divlynx.com";
+const CALENDLY = process.env.VITE_CALENDLY_URL || "https://calendly.com/divlynx-inc/book-a-call-30-mins";
 
 /**
  * Best-effort throttle. Serverless instances are recycled and requests spread
@@ -96,7 +92,117 @@ const escapeHtml = (s) =>
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
+/** Home page form: name, email, topic and a written message. */
+function readMessage(body) {
+  const name = clean(body.name, 80);
+  const email = clean(body.email, 160);
+  const message = cleanMultiline(body.message, 4000);
+  const topic = TOPICS.find((t) => t.label === body.topic) ?? TOPICS.at(-1);
+
+  const problems = [];
+  if (name.length < 2) problems.push("name");
+  if (!EMAIL_RE.test(email)) problems.push("email");
+  if (message.length < 10) problems.push("message");
+  if (problems.length) return { error: `Check these fields: ${problems.join(", ")}.` };
+
+  return {
+    email,
+    message,
+    subject: `New enquiry, ${topic.label}, ${name}`,
+    rows: [["Name", name], ["Email", email], ["Needs", topic.label]],
+    service: findService(topic.service),
+  };
+}
+
+/** Service page form: circled answers, checked against the options we offer. */
+function readBrief(body) {
+  const service = findService(body.service);
+  if (!service) return { error: "Unknown service." };
+
+  const contact = clean(body.contact, 160);
+  const byWhatsApp = body.via === "whatsapp";
+  const digits = byWhatsApp ? whatsappDigits(contact) : "";
+  if (byWhatsApp && !digits) return { error: "Enter your number with its country code, like +44 7700 900123." };
+  if (!byWhatsApp && !EMAIL_RE.test(contact)) return { error: "Enter an email we can reply to." };
+
+  const needs = Array.isArray(body.needs) ? needsFor(service.slug).filter((n) => body.needs.includes(n)) : [];
+
+  return {
+    email: byWhatsApp ? "" : contact,
+    message: cleanMultiline(body.note, 1000),
+    subject: `New enquiry, ${service.name}, ${contact}`,
+    rows: [
+      byWhatsApp ? ["WhatsApp", `https://wa.me/${digits}`] : ["Email", contact],
+      ["Service", service.name],
+      ["Needs", needs.join(", ") || "Not specified"],
+      ["Start", TIMINGS.includes(body.timing) ? body.timing : "Not specified"],
+      ["Budget", BUDGETS.includes(body.budget) ? body.budget : "Not specified"],
+    ],
+    service,
+  };
+}
+
+/** One confirmation per address every ten minutes, per instance. */
+const REPLY_WINDOW_MS = 600_000;
+const replied = new Map();
+
+function mayConfirm(email) {
+  const now = Date.now();
+  for (const [key, time] of replied) if (now - time > REPLY_WINDOW_MS) replied.delete(key);
+  const key = email.toLowerCase();
+  if (replied.has(key)) return false;
+  replied.set(key, now);
+  return true;
+}
+
+/**
+ * Automatic confirmation. The address is unverified, so this must never repeat
+ * anything the visitor typed: otherwise the form could mail text to strangers.
+ */
+function confirmation(service) {
+  const example = service?.cases[0];
+  const work = example
+    ? { label: example.label, url: `${SITE}/case-studies#${caseAnchor(example.client)}` }
+    : { label: "Our case studies", url: `${SITE}/case-studies` };
+  const about = service ? ` about ${service.name}` : "";
+
+  return {
+    subject: "We got your enquiry",
+    text: [
+      "Hi,",
+      "",
+      `Thanks for getting in touch${about}. Someone on our team will read it and reply within one working day.`,
+      "",
+      `Prefer to talk sooner? Book a free 30-minute call: ${CALENDLY}`,
+      "",
+      `Related work: ${work.label}`,
+      work.url,
+      "",
+      "Want to add something? Just reply to this email.",
+      "",
+      "Divlynx",
+      SITE,
+      "",
+      "Did not contact us? Someone may have typed your address by mistake. You can ignore this email.",
+    ].join("\n"),
+    html: `
+      <div style="font-family:ui-sans-serif,system-ui,sans-serif;font-size:15px;line-height:1.6;color:#111;max-width:520px">
+        <p>Hi,</p>
+        <p>Thanks for getting in touch${escapeHtml(about)}. Someone on our team will read it and reply within one working day.</p>
+        <p style="margin:24px 0"><a href="${escapeHtml(CALENDLY)}" style="background:#f78400;color:#0a0a09;padding:12px 20px;border-radius:10px;font-weight:600;text-decoration:none">Book a free 30-minute call</a></p>
+        <p>Related work: <a href="${escapeHtml(work.url)}">${escapeHtml(work.label)}</a></p>
+        <p>Want to add something? Just reply to this email.</p>
+        <p>Divlynx<br /><a href="${SITE}">divlynx.com</a></p>
+        <p style="font-size:12px;color:#666">Did not contact us? Someone may have typed your address by mistake. You can ignore this email.</p>
+      </div>`,
+  };
+}
+
+const linked = (value) => {
+  const safe = escapeHtml(value);
+  if (value.startsWith("https://wa.me/")) return `<a href="${safe}">${safe}</a>`;
+  return EMAIL_RE.test(value) ? `<a href="mailto:${safe}">${safe}</a>` : safe;
+};
 
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
@@ -149,18 +255,9 @@ export default async function handler(req, res) {
   // tell they were caught.
   if (clean(body.company, 100)) return res.status(200).json({ ok: true });
 
-  const name = clean(body.name, 80);
-  const email = clean(body.email, 160);
-  const message = cleanMultiline(body.message, 4000);
-  const topic = TOPICS.has(body.topic) ? body.topic : "Something else";
-
-  const problems = [];
-  if (name.length < 2) problems.push("name");
-  if (!EMAIL_RE.test(email)) problems.push("email");
-  if (message.length < 10) problems.push("message");
-  if (problems.length) {
-    return res.status(400).json({ error: `Check these fields: ${problems.join(", ")}.` });
-  }
+  const enquiry = body.kind === "service" ? readBrief(body) : readMessage(body);
+  if (enquiry.error) return res.status(400).json({ error: enquiry.error });
+  const { email, message, subject, rows, service } = enquiry;
 
   if (!process.env.RESEND_API_KEY) {
     console.error("RESEND_API_KEY is not set on this deployment");
@@ -175,27 +272,23 @@ export default async function handler(req, res) {
       to: [TO],
       // Sending *from* the visitor's address would fail SPF/DKIM and land in
       // spam. Their address goes here so Reply just works.
-      replyTo: email,
-      subject: `New enquiry, ${topic}, ${name}`,
+      ...(email && { replyTo: email }),
+      subject,
       text: [
-        `Name:  ${name}`,
-        `Email: ${email}`,
-        `Needs: ${topic}`,
+        ...rows.map(([label, value]) => `${label}: ${value}`),
         "",
-        message,
+        message || "No note added.",
         "",
-        `, sent from the divlynx.com contact form (${ip})`,
+        `Sent from the divlynx.com ${body.kind === "service" ? "service page" : "contact"} form (${ip})`,
       ].join("\n"),
       html: `
         <div style="font-family:ui-sans-serif,system-ui,sans-serif;line-height:1.6;color:#111">
           <h2 style="margin:0 0 16px;font-size:18px">New enquiry from divlynx.com</h2>
           <table style="border-collapse:collapse;font-size:14px">
-            <tr><td style="padding:4px 16px 4px 0;color:#666">Name</td><td>${escapeHtml(name)}</td></tr>
-            <tr><td style="padding:4px 16px 4px 0;color:#666">Email</td><td><a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></td></tr>
-            <tr><td style="padding:4px 16px 4px 0;color:#666">Needs</td><td>${escapeHtml(topic)}</td></tr>
+            ${rows.map(([label, value]) => `<tr><td style="padding:4px 16px 4px 0;color:#666">${label}</td><td>${linked(value)}</td></tr>`).join("")}
           </table>
           <hr style="border:none;border-top:1px solid #e5e5e5;margin:18px 0" />
-          <p style="white-space:pre-wrap;font-size:14px;margin:0">${escapeHtml(message)}</p>
+          <p style="white-space:pre-wrap;font-size:14px;margin:0">${escapeHtml(message || "No note added.")}</p>
         </div>
       `,
     });
@@ -208,6 +301,22 @@ export default async function handler(req, res) {
     }
 
     console.log("contact email sent", data?.id);
+
+    // The enquiry has arrived, so a failed confirmation must not look like a failed send.
+    if (email && mayConfirm(email)) {
+      try {
+        const reply = await resend.emails.send({
+          from: "Divlynx <noreply@divlynx.com>",
+          to: [email],
+          replyTo: TO,
+          ...confirmation(service),
+        });
+        if (reply.error) console.error("confirmation rejected", reply.error);
+      } catch (err) {
+        console.error("confirmation failed", err);
+      }
+    }
+
     return res.status(200).json({ ok: true });
   } catch (err) {
     console.error("contact endpoint failed", err);

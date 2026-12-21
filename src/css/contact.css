@@ -308,6 +308,13 @@
 .form__note.is-ok { background: rgba(46, 184, 108, 0.14); color: #7fe0a8; }
 .form__note.is-bad { background: rgba(255, 106, 77, 0.14); color: #ff9f8c; }
 
+.band--amber .form__fallback .btn--ghost {
+  --btn-fg: var(--text);
+  --btn-line: rgba(239, 236, 229, 0.35);
+  min-height: 44px;
+  box-shadow: inset 0 0 0 1.5px rgba(239, 236, 229, 0.7);
+}
+
 .honeypot {
   position: absolute;
   left: -10000px;

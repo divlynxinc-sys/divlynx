@@ -1,18 +1,16 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { getPrivacyChoice, setPrivacyChoice } from "../analytics";
 import "../css/cookie-notice.css";
-
-const STORAGE_KEY = "divlynx_privacy_choice";
 
 export default function CookieNotice() {
   const [visible, setVisible] = useState(false);
   useEffect(() => {
-    try { setVisible(!window.localStorage.getItem(STORAGE_KEY)); }
-    catch { setVisible(true); }
+    setVisible(!getPrivacyChoice());
   }, []);
 
   const remember = (choice) => {
-    try { window.localStorage.setItem(STORAGE_KEY, choice); } catch { /* Storage may be disabled. */ }
+    setPrivacyChoice(choice);
     setVisible(false);
   };
 
@@ -22,7 +20,7 @@ export default function CookieNotice() {
       <span className="cookie-notice__pin" aria-hidden="true" />
       <div>
         <p className="cookie-notice__title">your privacy, plainly stated</p>
-        <p>We currently use only necessary browser storage to remember this choice. We do not set advertising or analytics cookies. <Link to="/privacy">Privacy & cookie notice</Link></p>
+        <p>We count visits and contact clicks without cookies, to see which pages are useful. Choose "Only necessary" to switch that off. We never use advertising cookies. <Link to="/privacy">Privacy & cookie notice</Link></p>
       </div>
       <div className="cookie-notice__actions">
         <button type="button" className="btn btn--ghost" onClick={() => remember("necessary")}>Only necessary</button>

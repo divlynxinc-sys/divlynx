@@ -4,7 +4,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { FiArrowUpRight, FiChevronDown, FiMenu, FiX } from "../icons.jsx";
 import Logo from "./Logo";
 import Tagline from "./Tagline";
-import { EMAIL, NAV, PHONE, PHONE_HREF, scrollToId } from "../site";
+import { CALENDLY, EMAIL, NAV, PHONE, PHONE_HREF, scrollToId } from "../site";
 import { SERVICES, servicePath } from "../data/services";
 import "../css/navbar.css";
 
@@ -231,6 +231,9 @@ export default function Navbar() {
           </nav>
 
           <div className="nav__end">
+            <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="btn btn--primary nav__cta">
+              Book a call
+            </a>
             <button
               type="button"
               className="nav__burger"

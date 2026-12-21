@@ -123,6 +123,17 @@ div.sticky:hover {
   color: #1d150c;
 }
 
+.sticky__quote mark {
+  padding: 0 0.1em;
+  margin: 0 -0.1em;
+  background: linear-gradient(100deg, rgba(138, 58, 0, 0.1), rgba(138, 58, 0, 0.26) 6%, rgba(138, 58, 0, 0.2)) 0 70% / 100% 62% no-repeat;
+  color: inherit;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.sticky__work { font-size: 0.88rem; font-weight: 600; line-height: 1.4; color: #4a3010; }
+
 .sticky__foot {
   display: flex;
   align-items: flex-end;

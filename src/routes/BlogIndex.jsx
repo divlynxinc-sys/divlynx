@@ -58,17 +58,6 @@ export default function BlogIndex() {
             </li>
           ))}
         </ul>
-
-        <aside className="blog-cta">
-          <span className="blog-pin" aria-hidden="true" />
-          <h2 className="display blog-cta__title">Got a process that should run itself?</h2>
-          <p className="blog-cta__sub">
-            Tell us what is breaking and we will tell you honestly whether it is worth building.
-          </p>
-          <Link to="/#contact" className="btn btn--primary">
-            Start a project <FiArrowUpRight aria-hidden />
-          </Link>
-        </aside>
       </div>
     </section>
   );

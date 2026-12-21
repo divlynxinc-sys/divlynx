@@ -1,41 +1,28 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { FiArrowUpRight, FiCalendar, FiLinkedin, FiInstagram, FiMail, FaWhatsapp } from "../icons.jsx";
-import { CALENDLY, EMAIL, PHONE, PHONE_HREF, SOCIAL, composeUrl } from "../site";
+import { CALENDLY, EMAIL, PHONE, SOCIAL, whatsappUrl } from "../site";
+import { trackLead } from "../analytics";
+import { EMAIL_RE, TOPICS } from "../data/enquiry";
+import { FAILED_NOTE, cleanInput as clean, sendEnquiry } from "../enquiry";
+import SendFallback from "./SendFallback";
 import Scribble from "./Scribble";
 import "../css/contact.css";
 
 
-const ENDPOINT = "/api/contact";
-const WHATSAPP_URL = `https://wa.me/${PHONE_HREF.replace("+", "")}?text=${encodeURIComponent("Hi Divlynx, I would like to discuss a project.")}`;
-
-const TOPICS = [
-  "AI automation",
-  "AI voice agents",
-  "n8n / integrations",
-  "Web design & development",
-  "Mobile app",
-  "Full-stack product",
-  "Something else",
-];
-
 // `company` is the honeypot, hidden from people, irresistible to bots.
-const EMPTY = { name: "", email: "", topic: TOPICS[0], message: "", company: "" };
+const EMPTY = { name: "", email: "", topic: TOPICS[0].label, message: "", company: "" };
 
 export default function Contact() {
   const [form, setForm] = useState(EMPTY);
   const [errors, setErrors] = useState({});
   const [touched, setTouched] = useState({});
-  const [status, setStatus] = useState({ sending: false, note: null, tone: null });
-
-  const emailRegex = useMemo(() => /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i, []);
-
-  // Strip the characters that make a message dangerous to render elsewhere.
-  const clean = (s) => s.replace(/[<>]/g, "").trim();
+  // `fallback` offers other ways to send the message when the form cannot.
+  const [status, setStatus] = useState({ sending: false, note: null, tone: null, fallback: false });
 
   const validate = (field, value) => {
     const v = clean(value);
     if (field === "name") return v.length < 2 ? "Enter your name." : "";
-    if (field === "email") return emailRegex.test(v) ? "" : "Enter an email we can reply to.";
+    if (field === "email") return EMAIL_RE.test(v) ? "" : "Enter an email we can reply to.";
     if (field === "message")
       return v.length < 10 ? "Tell us a little more, 10 characters minimum." : "";
     return "";
@@ -71,65 +58,37 @@ export default function Contact() {
       return;
     }
 
-    setStatus({ sending: true, note: null, tone: null });
+    setStatus({ sending: true, note: null, tone: null, fallback: false });
 
-    try {
-      const res = await fetch(ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: clean(form.name),
-          email: clean(form.email),
-          topic: form.topic,
-          message: clean(form.message),
-          company: form.company,
-        }),
-      });
+    const result = await sendEnquiry({
+      name: clean(form.name),
+      email: clean(form.email),
+      topic: form.topic,
+      message: clean(form.message),
+      company: form.company,
+    });
 
-      // No endpoint means we are running `vite dev` or the function is not
-      // deployed yet, fall back to the visitor's own mail client.
-      if (res.status === 404) return openWebmail();
-
-      const data = await res.json().catch(() => ({}));
-
-      if (!res.ok) {
-        setStatus({
-          sending: false,
-          tone: "bad",
-          note: data.error || "That did not send. Please email us directly.",
-        });
-        return;
-      }
-
+    if (result.ok) {
+      trackLead("Form sent", form.topic);
       setForm(EMPTY);
       setErrors({});
       setTouched({});
       setStatus({
         sending: false,
         tone: "ok",
-        note: "Message sent. We reply within one working day.",
+        note: "Message sent. Check your inbox for a confirmation. We reply within one working day.",
+        fallback: false,
       });
-    } catch {
-      openWebmail();
+    } else if (result.fix) {
+      setStatus({ sending: false, tone: "bad", note: result.fix, fallback: false });
+    } else {
+      // The typed message stays in the form and is offered through other channels.
+      trackLead("Form failed", result.reason);
+      setStatus({ sending: false, tone: "bad", note: FAILED_NOTE, fallback: true });
     }
   };
 
-  /** Last resort so a visitor is never left with no way to reach us. */
-  const openWebmail = () => {
-    window.open(
-      composeUrl(
-        `${form.topic}, ${clean(form.name)}`,
-        `${clean(form.message)}\n\nReply to: ${clean(form.email)}`
-      ),
-      "_blank",
-      "noopener,noreferrer"
-    );
-    setStatus({
-      sending: false,
-      tone: "ok",
-      note: "Your mail app is open with the message ready to send.",
-    });
-  };
+  const fallbackBody = `${clean(form.message)}\n\nName: ${clean(form.name)}\nEmail: ${clean(form.email)}`;
 
   const field = (name) => (errors[name] && touched[name] ? "field is-invalid" : "field");
 
@@ -155,7 +114,7 @@ export default function Contact() {
               </a>
             </li>
             <li>
-              <a className="channel" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+              <a className="channel" href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
                 <FaWhatsapp className="channel__icon" aria-hidden />
                 <span className="channel__text">
                   <span className="channel__label">WhatsApp</span>
@@ -239,7 +198,7 @@ export default function Contact() {
           <fieldset className="field field--topics">
             <legend className="field__label">What do you need?</legend>
             <div className="topics">
-              {TOPICS.map((t) => (
+              {TOPICS.map(({ label: t }) => (
                 <label key={t} className={`topic${form.topic === t ? " is-on" : ""}`}>
                   <input
                     type="radio"
@@ -294,9 +253,10 @@ export default function Contact() {
           </div>
 
           {status.note && (
-            <p className={`form__note is-${status.tone}`} role="status">
-              {status.note}
-            </p>
+            <div className={`form__note is-${status.tone}`} role="status">
+              <p>{status.note}</p>
+              {status.fallback && <SendFallback subject={form.topic} body={fallbackBody} />}
+            </div>
           )}
         </form>
       </div>

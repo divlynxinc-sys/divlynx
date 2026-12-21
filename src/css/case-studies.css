@@ -211,6 +211,40 @@
   min-width: 0;
 }
 
+/* the build in numbers, written large by hand */
+.case__numbers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px clamp(28px, 4vw, 52px);
+  margin: 0;
+  padding-bottom: clamp(22px, 3vw, 30px);
+  border-bottom: 1.5px dashed rgba(239, 236, 229, 0.16);
+}
+
+.case__numbers > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+
+.case__numbers dd {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: clamp(2.9rem, 5vw, 4rem);
+  line-height: 0.95;
+  color: var(--amber);
+}
+
+.case__numbers dt {
+  max-width: 19ch;
+  margin-top: 6px;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.cases__counted { margin-top: 14px; font-size: 0.9rem; color: var(--muted); }
+
 .case__label {
   margin-bottom: 10px;
   font-family: var(--font-hand);

@@ -1,9 +1,11 @@
 import { useEffect } from "react";
 import { MotionConfig } from "framer-motion";
+import { Analytics } from "@vercel/analytics/react";
 import { Route, Routes, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import ScrollTop from "./components/ScrollTop";
+import WhatsAppButton from "./components/WhatsAppButton";
 import Home from "./routes/Home";
 import CaseStudies from "./routes/CaseStudies";
 import ServicesIndex from "./routes/ServicesIndex";
@@ -17,6 +19,7 @@ import NotFound from "./routes/NotFound";
 import Privacy from "./routes/Privacy";
 import CookieNotice from "./components/CookieNotice";
 import { metaForPath } from "./seo";
+import { beforeSend, watchLeadClicks } from "./analytics";
 import useRevealOnScroll from "./hooks/useRevealOnScroll";
 import "./css/sketch.css";
 
@@ -63,6 +66,7 @@ export default function App() {
   useDocumentMeta();
   const { pathname } = useLocation();
   useRevealOnScroll(pathname);
+  useEffect(watchLeadClicks, []);
 
   return (
     /* MotionConfig honours prefers-reduced-motion for every framer-motion
@@ -102,8 +106,10 @@ export default function App() {
 
         <Footer />
         <ScrollTop />
+        <WhatsAppButton />
         <CookieNotice />
       </div>
+      {import.meta.env.PROD && <Analytics beforeSend={beforeSend} />}
     </MotionConfig>
   );
 }
