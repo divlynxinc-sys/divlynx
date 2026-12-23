@@ -1,10 +1,12 @@
 import Stat from "./Stat";
+import { placeName, useI18n } from "../i18n/index.js";
 import "../css/trust.css";
 
 /* `contain` marks are transparent artwork; the rest are full-bleed images. */
 const CLIENTS = [
   { src: "/assets/clients/after-realism.webp", alt: "After Realism", place: "Australia", contain: true },
   { src: "/assets/clients/metastore-logo.webp", alt: "MetaStore", place: "Pakistan", contain: true },
+  { src: "/assets/clients/profile.webp", alt: "Profile", place: "Pakistan", contain: true },
   { src: "/assets/clients/el-club.webp", alt: "El Club", place: "USA" },
   { src: "/assets/clients/sincere-capital.webp", alt: "Sincere Capital", place: "Netherlands", contain: true, dark: true },
   { src: "/assets/clients/range-fit-gym.webp", alt: "Range Fit Gym", place: "Pakistan" },
@@ -12,25 +14,27 @@ const CLIENTS = [
   { src: "/assets/clients/melado-logo.jpeg", alt: "Melado B17", place: "Pakistan" },
 ];
 
-const TILTS = [-5, 4, -3, 6, -4, 3, -2];
+const TILTS = [-5, 4, -3, 6, -4, 3, -2, 5];
 
 export default function TrustStrip() {
+  const { t } = useI18n();
+  const s = t.home.trust;
   return (
-    <section className="trust" aria-label="Clients">
+    <section className="trust" aria-label={s.label}>
       <div className="shell trust__head">
-        <p className="trust__label">trusted by teams globally</p>
+        <p className="trust__label">{s.title}</p>
         {/* label sits after the value visually (column-reverse) but first in the DOM, as dt/dd require */}
         <dl className="trust__stats">
-          <Stat value={30} suffix="+" label="projects shipped" mark="underline" />
-          <Stat value={20} suffix="+" label="clients worldwide" mark="circle" />
-          <Stat value={4} prefix="~" unit="wks" label="to first release" mark="squiggle" />
+          <Stat value={30} suffix="+" label={s.projects} mark="underline" />
+          <Stat value={20} suffix="+" label={s.clients} mark="circle" />
+          <Stat value={4} prefix="~" unit={s.weeks} label={s.release} mark="squiggle" />
         </dl>
       </div>
 
       {/* Client logos as stickers on the page. The row keeps moving; it is decorative,
           and every client is also listed by name for assistive tech below. */}
       <ul className="sr-only">
-        {CLIENTS.map((c) => <li key={c.alt}>{c.alt}, {c.place}</li>)}
+        {CLIENTS.map((c) => <li key={c.alt}>{c.alt}, {placeName(t, c.place)}</li>)}
       </ul>
 
       <div className="trust__marquee" aria-hidden="true">
@@ -44,7 +48,7 @@ export default function TrustStrip() {
                   </span>
                   <span className="sticker__text">
                     <span className="sticker__name">{c.alt}</span>
-                    <span className="sticker__place">{c.place}</span>
+                    <span className="sticker__place">{placeName(t, c.place)}</span>
                   </span>
                 </li>
               ))}

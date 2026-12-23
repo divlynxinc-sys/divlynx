@@ -1,8 +1,9 @@
 import { Link } from "react-router-dom";
 import { FiArrowUpRight } from "../icons.jsx";
-import { servicePath } from "../data/services";
+import { findService, servicePath } from "../data/services";
+import { fill, useI18n } from "../i18n/index.js";
 
-/** A question for readers of posts tied to each service. */
+/** A question for readers of posts tied to each service (translated as services[slug].prompt). */
 const PROMPTS = {
   "ai-automation-services": "Which of these would help your team most?",
   "ai-voice-agents": "What should happen when your phone rings?",
@@ -18,26 +19,30 @@ const PROMPTS = {
 
 /**
  * Mid-article call to action. Each answer opens the service page form with
- * that answer already circled.
+ * that answer already circled. `service` is translated; the answer passed on
+ * is the English one, which is what the form sends.
  */
 export default function InlineCta({ service }) {
+  const { t } = useI18n();
+  const b = t.blog;
+  const english = findService(service.slug)?.includes ?? [];
   return (
-    <aside className="inline-cta" aria-label={`Get help with ${service.name}`}>
-      <p className="inline-cta__label">quick question</p>
-      <p className="inline-cta__title">{PROMPTS[service.slug] ?? "What do you need help with?"}</p>
+    <aside className="inline-cta" aria-label={fill(b.help, { name: service.name })}>
+      <p className="inline-cta__label">{b.quick}</p>
+      <p className="inline-cta__title">{service.prompt ?? PROMPTS[service.slug] ?? b.helpDefault}</p>
       <ul>
-        {service.includes.slice(0, 4).map(({ title }) => (
+        {service.includes.slice(0, 4).map(({ title }, i) => (
           <li key={title}>
-            <Link to={`${servicePath(service)}#brief`} state={{ need: title }}>
+            <Link to={`${servicePath(service)}#brief`} state={{ need: english[i]?.title ?? title }}>
               {title} <FiArrowUpRight aria-hidden />
             </Link>
           </li>
         ))}
       </ul>
       <p className="inline-cta__foot">
-        Pick one. It takes a few taps, and we reply within one working day.
+        {b.pick}
         {service.group === "Automate" && (
-          <> Not sure? <Link to="/free-automation-audit">Get a free written audit</Link>.</>
+          <>{b.notSure}<Link to="/free-automation-audit">{b.auditLink}</Link>.</>
         )}
       </p>
     </aside>

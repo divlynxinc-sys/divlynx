@@ -1,18 +1,20 @@
 import { useEffect, useRef, useState } from "react";
 import { FiBrain, FiCalendar, FiChat, FiDatabase, FiPhoneIncoming } from "../icons.jsx";
 import "../css/sketch-flow.css";
+import { useI18n } from "../i18n/index.js";
 
 /**
  * The hero's focal moment: a flow we build, sketched by hand and "run" live.
  * The pen draws each arrow as the call reaches the next step, then the page
  * wipes and the sketch starts again. Illustrative, labelled as an example.
  */
+/* Titles and details are in the message files (home.flow.steps), in this order. */
 const STEPS = [
-  { icon: FiPhoneIncoming, title: "Call comes in", detail: "Agent answers on the first ring", t: "0:01" },
-  { icon: FiBrain, title: "Agent listens", detail: "New booking, party of 4, Thursday", t: "0:38" },
-  { icon: FiDatabase, title: "CRM updated", detail: "Contact and call notes saved", t: "0:41" },
-  { icon: FiCalendar, title: "Slot booked", detail: "Thu 15:00 held, invite sent", t: "0:43" },
-  { icon: FiChat, title: "Team pinged", detail: "Summary posted to #sales", t: "0:44" },
+  { icon: FiPhoneIncoming, t: "0:01" },
+  { icon: FiBrain, t: "0:38" },
+  { icon: FiDatabase, t: "0:41" },
+  { icon: FiCalendar, t: "0:43" },
+  { icon: FiChat, t: "0:44" },
 ];
 
 const STEP_MS = 1300;
@@ -38,6 +40,8 @@ function Arrow({ drawn, vertical }) {
 }
 
 export default function SketchFlow() {
+  const { t } = useI18n();
+  const f = t.home.flow;
   const ref = useRef(null);
   // -1: blank page. 0..n-1: step being worked. n: finished, held before the wipe.
   const [step, setStep] = useState(STEPS.length);
@@ -68,25 +72,26 @@ export default function SketchFlow() {
     <figure
       ref={ref}
       className={`flow${wiping ? " is-wiping" : ""}${reduced ? " is-calm" : ""}`}
-      aria-label="Example flow: a call comes in, the agent listens, the CRM is updated, a slot is booked and the team is notified, all within 44 seconds.">
+      aria-label={f.label}>
       <figcaption className="flow__cap">
-        <span className="flow__cap-main">how the agent does it</span>
-        <span className="flow__cap-side">example flow, 44 seconds end to end</span>
+        <span className="flow__cap-main">{f.cap}</span>
+        <span className="flow__cap-side">{f.side}</span>
       </figcaption>
 
       <ol className="flow__steps" aria-hidden="true">
         {STEPS.map((s, i) => {
           const Icon = s.icon;
+          const text = f.steps[i];
           const state = step > i ? "done" : step === i ? "live" : "wait";
           return (
-            <li key={s.title} className="flow__cell">
+            <li key={s.t} className="flow__cell">
               <div className={`flow__node is-${state}`}>
                 <svg className="flow__box" viewBox="0 0 200 120" preserveAspectRatio="none" focusable="false">
                   <path d={BOX} pathLength="1" />
                 </svg>
                 <Icon className="flow__icon" />
-                <span className="flow__title">{s.title}</span>
-                <span className="flow__detail">{s.detail}</span>
+                <span className="flow__title">{text.title}</span>
+                <span className="flow__detail">{text.detail}</span>
                 <span className="flow__time">{s.t}</span>
               </div>
               {i < STEPS.length - 1 && (

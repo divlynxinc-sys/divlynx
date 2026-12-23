@@ -2,6 +2,8 @@ import { POSTS } from "./blog/posts";
 import { FAQS } from "./data/faqs";
 import { SERVICES, findService, servicePath } from "./data/services";
 import { TAGLINE } from "./site";
+import { isTranslated, localPost, localService, messagesFor } from "./i18n/index.js";
+import { DEFAULT_LOCALE, LOCALES, localePath, splitLocale } from "./i18n/locales";
 
 /** Change this once if the production domain ever moves. */
 export const SITE_URL = "https://divlynx.com";
@@ -11,8 +13,50 @@ const HOME_TITLE = "AI Automation & Software Development Company | Divlynx";
 const HOME_DESC =
   "AI automation and software development company in Islamabad, working worldwide. AI agents, voice agents, n8n workflows, websites, mobile apps, POS and SEO.";
 
-/** Head tags for a given path. Used by the prerenderer and by client routing. */
-export function metaForPath(pathname) {
+/** "/blog/" and "/blog" are the same page. */
+const pageKey = (path) => path.replace(/(.)\/$/, "$1") || "/";
+
+/**
+ * Head tags for a page. Called with a full address ("/es/services"), or with
+ * the address inside the app plus its language, as client routing does.
+ *
+ * A language's copy of a page is indexable only once the page is translated
+ * (it has `meta` in that language's messages). Until then it is noindex, so
+ * search engines never list a half-translated page.
+ */
+export function metaForPath(pathname, locale) {
+  const split = locale ? { locale, path: pathname } : splitLocale(pathname);
+  const key = pageKey(split.path);
+  const meta = { ...englishMeta(key), locale: split.locale };
+  if (split.locale === DEFAULT_LOCALE) return meta;
+
+  const canonical = `${SITE_URL}${localePath(split.locale, key)}`;
+  if (!isTranslated(split.locale, key)) return { ...meta, canonical, noindex: true };
+  const t = messagesFor(split.locale);
+  // Structured data follows the page: its service, post and questions in this language.
+  return {
+    ...meta,
+    ...t.meta[key],
+    canonical,
+    service: meta.service && localService(meta.service, t),
+    post: meta.post && localPost(meta.post, t),
+    faqs: t.faqs,
+    crumbs: [t.servicePage.home, t.servicePage.services],
+  };
+}
+
+/** Every language a page is translated into, for hreflang links. Empty if only English. */
+export function alternatesFor(path) {
+  const key = pageKey(splitLocale(path).path);
+  const langs = LOCALES.filter((l) => isTranslated(l.code, key));
+  if (langs.length < 2) return [];
+  return [
+    ...langs.map((l) => ({ hreflang: l.code, href: `${SITE_URL}${localePath(l.code, key)}` })),
+    { hreflang: "x-default", href: `${SITE_URL}${key === "/" ? "/" : key}` },
+  ];
+}
+
+function englishMeta(pathname) {
   if (pathname === "/" || pathname === "") {
     return { title: HOME_TITLE, description: HOME_DESC, canonical: `${SITE_URL}/`, type: "website" };
   }
@@ -75,6 +119,16 @@ export function metaForPath(pathname) {
       description:
         "Meet the people behind Divlynx: founders, engineers, AI, mobile and security specialists who scope your project and stay close to it until launch.",
       canonical: `${SITE_URL}/team`,
+      type: "website",
+    };
+  }
+
+  if (pathname === "/how-we-work" || pathname === "/how-we-work/") {
+    return {
+      title: "How We Work: From Pain Point to Automation | Divlynx",
+      description:
+        "How Divlynx takes one business pain point from first call to a live automation: a written plan, a working first release in about four weeks, and no black boxes.",
+      canonical: `${SITE_URL}/how-we-work`,
       type: "website",
     };
   }
@@ -149,8 +203,13 @@ export function metaForPath(pathname) {
   };
 }
 
+/** Every page in every language. English first. */
 export function allPaths() {
-  return ["/", "/services", ...SERVICES.map(servicePath), "/free-automation-audit", "/work", "/team", "/about", "/careers", "/faq", "/case-studies", "/blog", "/privacy", ...POSTS.map((p) => `/blog/${p.slug}`)];
+  return LOCALES.flatMap((l) => englishPaths().map((p) => localePath(l.code, p)));
+}
+
+function englishPaths() {
+  return ["/", "/services", ...SERVICES.map(servicePath), "/free-automation-audit", "/work", "/team", "/how-we-work", "/about", "/careers", "/faq", "/case-studies", "/blog", "/privacy", ...POSTS.map((p) => `/blog/${p.slug}`)];
 }
 
 const faqPage = (canonical, faqs) => ({
@@ -176,6 +235,9 @@ const breadcrumbs = (trail) => ({
 /** Schema.org JSON-LD for a path, helps search engines show rich results. */
 export function jsonLdForPath(pathname) {
   const meta = metaForPath(pathname);
+  const { locale, path } = splitLocale(pathname);
+  const key = pageKey(path);
+  const at = (p) => localePath(locale, p);
 
   const organisation = {
     "@type": "Organization",
@@ -232,7 +294,7 @@ export function jsonLdForPath(pathname) {
     url: meta.canonical,
     name: meta.title,
     description: meta.description,
-    inLanguage: "en",
+    inLanguage: locale,
     isPartOf: { "@id": `${SITE_URL}/#website` },
     about: { "@id": `${SITE_URL}/#organization` },
     // Points image-picking search results at the brand share image.
@@ -259,7 +321,7 @@ export function jsonLdForPath(pathname) {
         author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
         publisher: { "@id": `${SITE_URL}/#organization` },
         mainEntityOfPage: { "@id": `${meta.canonical}#webpage` },
-        inLanguage: "en",
+        inLanguage: locale,
         keywords: meta.post.tags.join(", "),
       },
     ];
@@ -289,12 +351,12 @@ export function jsonLdForPath(pathname) {
           })),
         },
       },
-      breadcrumbs([["Home", "/"], ["Services", "/services"], [service.name, servicePath(service)]]),
+      breadcrumbs([[meta.crumbs?.[0] ?? "Home", at("/")], [meta.crumbs?.[1] ?? "Services", at("/services")], [service.name, at(servicePath(service))]]),
       faqPage(meta.canonical, service.faqs),
     ];
   }
 
-  if (meta.canonical === `${SITE_URL}/services`) {
+  if (key === "/services") {
     return [
       organisation,
       website,
@@ -305,19 +367,19 @@ export function jsonLdForPath(pathname) {
         itemListElement: SERVICES.map((s, i) => ({
           "@type": "ListItem",
           position: i + 1,
-          name: s.name,
-          url: `${SITE_URL}${servicePath(s)}`,
+          name: localService(s, messagesFor(locale)).name,
+          url: `${SITE_URL}${at(servicePath(s))}`,
         })),
       },
     ];
   }
 
-  if (meta.canonical === `${SITE_URL}/faq`) {
+  if (key === "/faq") {
     return [
       organisation,
       website,
       webpage,
-      faqPage(meta.canonical, FAQS),
+      faqPage(meta.canonical, meta.faqs ?? FAQS),
     ];
   }
 

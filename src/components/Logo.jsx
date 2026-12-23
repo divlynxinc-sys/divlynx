@@ -10,7 +10,7 @@ import "../css/logo.css";
  */
 const LOGOS = {
   horizontal: { src: "/assets/brand/divlynx-logo-horizontal.webp", width: 486, height: 96 },
-  stacked: { src: "/assets/brand/divlynx-logo-stacked.webp", width: 480, height: 552 },
+  stacked: { src: "/assets/brand/divlynx-logo-stacked-sm.webp", width: 240, height: 276 },
 };
 
 export default function Logo({ variant = "horizontal", className = "", title = "Divlynx" }) {
@@ -24,6 +24,7 @@ export default function Logo({ variant = "horizontal", className = "", title = "
         height={logo.height}
         alt={title}
         decoding="async"
+        loading={variant === "horizontal" ? undefined : "lazy"}
         fetchPriority={variant === "horizontal" ? "high" : undefined}
       />
     </span>

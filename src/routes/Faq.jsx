@@ -2,49 +2,49 @@ import { FiArrowUpRight } from "../icons.jsx";
 import { FAQS } from "../data/faqs";
 import { CALENDLY, EMAIL } from "../site";
 import FaqList from "../components/FaqList";
-import Scribble from "../components/Scribble";
+import { useI18n } from "../i18n/index.js";
+import Rich from "../i18n/Rich";
 import "../css/leaf.css";
 import "../css/faq-page.css";
 
 export default function Faq() {
+  const { t } = useI18n();
+  const f = t.faqPage;
+  // A language's own questions and answers (faqs), else the English ones.
+  const items = t.faqs ?? FAQS;
   return (
     <div className="leaf faq-page">
       <div className="shell">
         <header className="leaf__intro">
-          <p className="leaf__label">frequently asked</p>
+          <p className="leaf__label">{f.label}</p>
           <h1 className="display leaf__title">
-            Clear answers before <Scribble variant="underline">we start</Scribble>.
+            <Rich text={f.title} />
           </h1>
           <div className="leaf__intro-foot">
-            <p className="lede">
-              Practical details about fit, pricing, ownership, security and delivery. If your
-              question is not covered, send it directly and we will answer without a sales script.
-            </p>
+            <p className="lede">{f.lede}</p>
           </div>
         </header>
 
-        <section className="leaf-section faq" aria-label="Questions and answers">
+        <section className="leaf-section faq" aria-label={f.region}>
           <div className="leaf-section__aside faq__aside">
-            <p className="leaf__label">still unsure?</p>
-            <p className="leaf-section__title faq__aside-title">Ask us directly.</p>
-            <p className="leaf-section__note">
-              Send it over and a member of the delivery team will reply.
-            </p>
+            <p className="leaf__label">{f.asideLabel}</p>
+            <p className="leaf-section__title faq__aside-title">{f.asideTitle}</p>
+            <p className="leaf-section__note">{f.asideNote}</p>
             <ul className="faq__contact">
               <li>
                 <a className="tlink" href={`mailto:${EMAIL}?subject=${encodeURIComponent("A question for Divlynx")}`}>
-                  Email your question <FiArrowUpRight aria-hidden />
+                  {f.email} <FiArrowUpRight aria-hidden />
                 </a>
               </li>
               <li>
                 <a className="tlink" href={CALENDLY} target="_blank" rel="noopener noreferrer">
-                  Book a 30-minute call <FiArrowUpRight aria-hidden />
+                  {f.call} <FiArrowUpRight aria-hidden />
                 </a>
               </li>
             </ul>
           </div>
 
-          <FaqList items={FAQS} className="leaf-section__content" />
+          <FaqList items={items} className="leaf-section__content" />
         </section>
       </div>
     </div>

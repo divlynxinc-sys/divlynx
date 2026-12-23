@@ -1,18 +1,24 @@
 /* Landing page: a tighter vertical rhythm than the inner pages, so the
    sections read as one continuous story rather than separate islands. */
 .home {
-  --section-y: clamp(40px, 5vw, 64px);
+  --section-y: clamp(32px, 4vw, 52px);
 }
 
-.home .hero { padding-bottom: clamp(36px, 4.5vw, 60px); }
+.home .hero { padding-bottom: clamp(28px, 3.5vw, 48px); }
 
 /* Phones: a shorter, faster home page. These sections have their own pages,
    which the phone menu links to (see `page` in site.js). Hidden sections are
    not drawn and their images are not downloaded. */
 @media (max-width: 700px) {
+  .home #how,
+  .home #process,
   .home #work,
   .home #team,
   .home #journal { display: none; }
+
+  /* The hero keeps its promise and the two actions; the notebook demo is desktop only. */
+  .home .hero__visual,
+  .home .hero__note { display: none; }
 }
 
 /* A home section shown as its own page */

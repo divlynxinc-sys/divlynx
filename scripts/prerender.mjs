@@ -13,7 +13,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const distDir = join(root, "dist");
 
 // pathToFileURL, not a bare path — Windows drive letters are not a valid ESM scheme.
-const { ready, render, allPaths, metaForPath, jsonLdForPath, SITE_URL } = await import(
+const { ready, render, allPaths, alternatesFor, findLocale, metaForPath, jsonLdForPath, SITE_URL } = await import(
   pathToFileURL(join(root, "dist-ssr", "entry-server.js")).href
 );
 
@@ -43,6 +43,16 @@ function buildHead(path) {
     `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, "\\u003c")}</script>`,
   ];
 
+  // Other languages of this page, once it is translated.
+  if (!meta.noindex) {
+    for (const alt of alternatesFor(path)) extra.push(`<link rel="alternate" hreflang="${alt.hreflang}" href="${alt.href}" />`);
+  }
+
+  // Arabic needs its own face (self-hosted in src/css/fonts.css): load the body weight first.
+  if (meta.locale === "ar") {
+    extra.push('<link rel="preload" href="/fonts/ibm-plex-sans-arabic-400.woff2" as="font" type="font/woff2" crossorigin />');
+  }
+
   if (meta.type === "article" && meta.post) {
     extra.push(
       `<meta property="article:published_time" content="${meta.post.date}" />`,
@@ -59,7 +69,11 @@ for (const path of allPaths()) {
   const appHtml = render(path);
   const { meta, extra } = buildHead(path);
 
+  const lang = findLocale(meta.locale);
   let html = template;
+  html = setTag(html, /<html lang="en">/, `<html lang="${lang.code}" dir="${lang.dir}">`);
+  const OG_LOCALE = { en: "en_US", ar: "ar_AE", nl: "nl_NL", es: "es_ES", de: "de_DE" };
+  html = setTag(html, /<meta property="og:locale"[^>]*\/>/, `<meta property="og:locale" content="${OG_LOCALE[lang.code] ?? "en_US"}" />`);
   html = setTag(html, /<title>[\s\S]*?<\/title>/, `<title>${escapeAttr(meta.title)}</title>`);
   html = setTag(
     html,
@@ -134,6 +148,7 @@ for (const path of allPaths()) {
 // lastmod only where the real date is known. Stamping every page with the
 // build date teaches search engines to ignore the field.
 const urls = allPaths()
+  .filter((p) => !metaForPath(p).noindex)
   .map((p) => {
     const meta = metaForPath(p);
     const lastmod = meta.post ? `\n    <lastmod>${meta.post.date}</lastmod>` : "";

@@ -7,6 +7,7 @@ import { LeafNum, LeafSection, LeafTick } from "../components/Leaf";
 import { findPost } from "../blog/posts";
 import { PRICES } from "../data/prices";
 import { SERVICES, findService, servicePath } from "../data/services";
+import { fill, localPost, localService, localized, useI18n } from "../i18n/index.js";
 import { CALENDLY, caseAnchor, scrollToId } from "../site";
 import NotFound from "./NotFound";
 import "../css/service-page.css";
@@ -15,22 +16,24 @@ const MAX_POSTS = 4;
 
 export default function ServicePage() {
   const { slug } = useParams();
-  const service = findService(slug);
+  const { t } = useI18n();
+  const p = t.servicePage;
+  const service = localService(findService(slug), t);
   if (!service) return <NotFound />;
 
   const [before, marked, after] = service.h1;
-  const posts = service.posts.slice(0, MAX_POSTS).map(findPost).filter(Boolean);
-  const price = PRICES[slug];
-  const siblings = SERVICES.filter((s) => s.slug !== slug && s.group === service.group);
+  const posts = service.posts.slice(0, MAX_POSTS).map(findPost).filter(Boolean).map((post) => localPost(post, t));
+  const price = localized(PRICES[slug], t.prices?.[slug]);
+  const siblings = SERVICES.filter((s) => s.slug !== slug && s.group === service.group).map((s) => localService(s, t));
 
   return (
     <div className="leaf service-page">
       <div className="shell">
         <header className="leaf__intro">
-          <nav className="service-page__crumbs" aria-label="Breadcrumb">
+          <nav className="service-page__crumbs" aria-label={p.crumbs}>
             <ol>
-              <li><Link to="/">Home</Link></li>
-              <li><Link to="/services">Services</Link></li>
+              <li><Link to="/">{p.home}</Link></li>
+              <li><Link to="/services">{p.services}</Link></li>
               <li aria-current="page">{service.name}</li>
             </ol>
           </nav>
@@ -42,8 +45,8 @@ export default function ServicePage() {
             <p className="lede">{service.intro}</p>
           </div>
           <p className="service-page__price">
-            <strong>From {price.from}</strong>
-            <span>{price.covers}. You get a fixed quote before any work starts.</span>
+            <strong>{fill(p.from, { price: price.from })}</strong>
+            <span>{fill(p.fixedQuote, { covers: price.covers })}</span>
           </p>
           <div className="leaf__actions">
             <a
@@ -53,18 +56,18 @@ export default function ServicePage() {
                 e.preventDefault();
                 scrollToId("#brief");
               }}>
-              Start a project <FiArrowUpRight aria-hidden />
+              {p.start} <FiArrowUpRight aria-hidden />
             </a>
             <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="btn btn--ghost">
-              <FiCalendar aria-hidden /> Book a 30-min call
+              <FiCalendar aria-hidden /> {p.call}
             </a>
             {service.group === "Automate" && (
-              <Link to="/free-automation-audit" className="tlink">Or get a free written audit</Link>
+              <Link to="/free-automation-audit" className="tlink">{p.audit}</Link>
             )}
           </div>
         </header>
 
-        <LeafSection id="included" label="what you get" title={service.includesTitle}>
+        <LeafSection id="included" label={p.includedLabel} title={service.includesTitle}>
           <ol className="leaf-list">
             {service.includes.map((item, i) => (
               <li key={item.title}>
@@ -78,7 +81,7 @@ export default function ServicePage() {
           </ol>
         </LeafSection>
 
-        <LeafSection id="fit" label="is it a fit?" title={service.fitTitle} note={service.fitNote}>
+        <LeafSection id="fit" label={p.fitLabel} title={service.fitTitle} note={service.fitNote}>
           <ul className="leaf-ticks service-page__fit">
             {service.fit.map((item) => (
               <li key={item}>
@@ -91,15 +94,15 @@ export default function ServicePage() {
 
         <ServiceBrief key={slug} service={service} />
 
-        <LeafSection id="questions" label="good to know" title={`${service.name}: common questions`}>
+        <LeafSection id="questions" label={p.faqLabel} title={fill(p.faqTitle, { name: service.name })}>
           <FaqList key={slug} items={service.faqs} headingLevel={3} />
         </LeafSection>
 
-        <LeafSection id="related" label="keep reading" title="Related work and services">
+        <LeafSection id="related" label={p.relatedLabel} title={p.relatedTitle}>
           <div className="service-page__related">
             {service.cases.length > 0 && (
               <div>
-                <h3>Case studies</h3>
+                <h3>{p.cases}</h3>
                 <ul>
                   {service.cases.map((c) => (
                     <li key={c.client}><Link to={`/case-studies#${caseAnchor(c.client)}`}>{c.label}</Link></li>
@@ -109,21 +112,21 @@ export default function ServicePage() {
             )}
             {posts.length > 0 && (
               <div>
-                <h3>From the journal</h3>
+                <h3>{p.journal}</h3>
                 <ul>
-                  {posts.map((p) => (
-                    <li key={p.slug}><Link to={`/blog/${p.slug}`}>{p.title}</Link></li>
+                  {posts.map((post) => (
+                    <li key={post.slug}><Link to={`/blog/${post.slug}`}>{post.title}</Link></li>
                   ))}
                 </ul>
               </div>
             )}
             <div>
-              <h3>Other services</h3>
+              <h3>{p.others}</h3>
               <ul>
                 {siblings.map((s) => (
                   <li key={s.slug}><Link to={servicePath(s)}>{s.name}</Link></li>
                 ))}
-                <li><Link to="/services">All services</Link></li>
+                <li><Link to="/services">{p.all}</Link></li>
               </ul>
             </div>
           </div>

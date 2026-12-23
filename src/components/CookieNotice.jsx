@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { getPrivacyChoice, setPrivacyChoice } from "../analytics";
+import { useI18n } from "../i18n/index.js";
 import "../css/cookie-notice.css";
 
 export default function CookieNotice() {
+  const { t } = useI18n();
   const [visible, setVisible] = useState(false);
   useEffect(() => {
     setVisible(!getPrivacyChoice());
@@ -16,16 +18,16 @@ export default function CookieNotice() {
 
   if (!visible) return null;
   return (
-    <aside className="cookie-notice" aria-label="Privacy preferences" role="dialog" aria-live="polite">
+    <aside className="cookie-notice" aria-label={t.cookie.label} role="dialog" aria-live="polite">
       <span className="cookie-notice__pin" aria-hidden="true" />
       <div>
-        <p className="cookie-notice__title">your privacy, plainly stated</p>
-        <p className="cookie-notice__full">We count visits and contact clicks without cookies, to see which pages are useful. Choose "Only necessary" to switch that off. We never use advertising cookies. <Link to="/privacy">Privacy & cookie notice</Link></p>
-        <p className="cookie-notice__short">We count visits without cookies. <Link to="/privacy">Details</Link></p>
+        <p className="cookie-notice__title">{t.cookie.title}</p>
+        <p className="cookie-notice__full">{t.cookie.full} <Link to="/privacy">{t.cookie.link}</Link></p>
+        <p className="cookie-notice__short">{t.cookie.short} <Link to="/privacy">{t.cookie.details}</Link></p>
       </div>
       <div className="cookie-notice__actions">
-        <button type="button" className="btn btn--ghost" onClick={() => remember("necessary")}>Only necessary</button>
-        <button type="button" className="btn btn--primary" onClick={() => remember("accepted")}>Accept</button>
+        <button type="button" className="btn btn--ghost" onClick={() => remember("necessary")}>{t.cookie.necessary}</button>
+        <button type="button" className="btn btn--primary" onClick={() => remember("accepted")}>{t.cookie.accept}</button>
       </div>
     </aside>
   );

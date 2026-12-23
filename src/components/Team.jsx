@@ -1,10 +1,11 @@
-import Scribble from "./Scribble";
+import Rich from "../i18n/Rich";
+import { localized, useI18n } from "../i18n/index.js";
 import "../css/team.css";
-
-const DISCIPLINES = ["Strategy", "Engineering", "AI & automation", "Mobile", "Security", "Operations", "Design", "DevOps"];
 
 /* Scrolling amber strip of what the team covers, set at a slight angle */
 function TeamStrip() {
+  const { t } = useI18n();
+  const DISCIPLINES = t.home.team.disciplines;
   return (
     <div className="team-strip" aria-hidden="true">
       <div className="team-strip__track">
@@ -107,7 +108,10 @@ const TEAM = [...EXECUTIVES, ...ENGINEERING];
 
 /* Details reveal on mouse hover. Mobile keeps the portrait unobstructed and
    places the name and role beneath it. */
-function Profile({ member, index = 0 }) {
+function Profile({ member: base, index = 0 }) {
+  const { t } = useI18n();
+  // Roles and descriptions are translated by name (people); names never are.
+  const member = localized(base, t.people?.[base.name]);
   return (
     <article className="team-card reveal" style={{ "--reveal-delay": `${index * 80}ms` }}>
       <div className="team-card__portrait">
@@ -123,22 +127,23 @@ function Profile({ member, index = 0 }) {
 }
 
 export default function Team({ heading: Heading = "h2" }) {
+  const { t } = useI18n();
+  const tm = t.home.team;
   return (
     <section id="team" className="band team">
       <TeamStrip />
       <div className="shell">
         <header className="sec-head team__head">
           <Heading className="display h2">
-            The people behind <Scribble variant="underline">the work</Scribble>.
+            <Rich text={tm.title} />
           </Heading>
           <p className="lede team__intro">
-            Strategy, engineering, operations and security under one roof. The people who
-            scope the work stay close to the people who build it.
+            {tm.intro}
           </p>
         </header>
 
         <div className="team__group team__group--first">
-          <p className="team__group-label">Team</p>
+          <p className="team__group-label">{tm.label}</p>
           <div className="team__grid team__grid--engineering">
             {TEAM.map((member, index) => <Profile key={member.name} member={member} index={index} />)}
           </div>

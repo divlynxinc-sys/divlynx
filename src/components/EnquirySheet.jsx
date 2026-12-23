@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { FaWhatsapp, FiArrowUpRight, FiCalendar, FiMail } from "../icons.jsx";
 import { trackLead } from "../analytics";
 import { EMAIL_RE, whatsappDigits } from "../data/enquiry";
-import { FAILED_NOTE, cleanInput, sendEnquiry } from "../enquiry";
+import { cleanInput, sendEnquiry } from "../enquiry";
+import { useI18n } from "../i18n/index.js";
 import { CALENDLY } from "../site";
 import SendFallback from "./SendFallback";
 import "../css/enquiry-sheet.css";
@@ -10,7 +11,7 @@ import "../css/enquiry-sheet.css";
 const RING = "M158 12 C 118 1, 42 3, 15 24 C -7 43, 22 72, 92 75 C 162 78, 197 58, 193 34 C 189 13, 148 5, 96 9";
 
 /** One answer on the sheet. Choosing it draws a pencil ring around the words. */
-function Option({ type, name, value, checked, onToggle }) {
+function Option({ type, name, value, label, checked, onToggle }) {
   return (
     <label className={`ring${checked ? " is-on" : ""}`}>
       {/* A radio fires no change event when it is already on, so a click clears it. */}
@@ -22,7 +23,7 @@ function Option({ type, name, value, checked, onToggle }) {
         onChange={() => onToggle(value)}
         onClick={() => type === "radio" && checked && onToggle(value)}
       />
-      <span className="ring__text">{value}</span>
+      <span className="ring__text">{label}</span>
       <svg className="ring__mark" viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <path d={RING} pathLength="1" />
       </svg>
@@ -35,6 +36,11 @@ export function Written({ children }) {
   return <b key={String(children)}>{children}</b>;
 }
 
+/** A sentence from the message files with its {parts} filled in and underlined. */
+export function Slip({ text, values }) {
+  return text.split(/\{(\w+)\}/).map((part, i) => (i % 2 ? <Written key={i}>{values[part]}</Written> : part));
+}
+
 /**
  * An enquiry you answer by circling words, with a paper slip that writes the
  * request as you go. The only thing to type is where we should reply.
@@ -43,8 +49,12 @@ export function Written({ children }) {
  * the option that contradicts the others in a multi-choice question.
  * `write` turns the answers into the slip's sentence.
  * `preset`: { name, value } circles one answer on arrival.
+ * `title` is what we receive, in English; `label` is shown, in the page's
+ * language. Options too are sent in English and shown through `display`.
  */
-export default function EnquirySheet({ label, title, questions, write, kind, extra, subject, foot, preset }) {
+export default function EnquirySheet({ label, title, questions, write, kind, extra, subject, foot, preset, display = (o) => o }) {
+  const { t } = useI18n();
+  const s = t.sheet;
   const [answers, setAnswers] = useState(() => Object.fromEntries(questions.map((q) => [q.name, q.multi ? [] : ""])));
   const [via, setVia] = useState("email");
   const [contact, setContact] = useState("");
@@ -71,8 +81,8 @@ export default function EnquirySheet({ label, title, questions, write, kind, ext
     });
 
   const problemWith = (value) => {
-    if (via === "email") return EMAIL_RE.test(value.trim()) ? "" : "Enter an email we can reply to.";
-    return whatsappDigits(value) ? "" : "Enter your number with its country code, like +44 7700 900123.";
+    if (via === "email") return EMAIL_RE.test(value.trim()) ? "" : s.errEmail;
+    return whatsappDigits(value) ? "" : s.errPhone;
   };
 
   const summary = [
@@ -121,7 +131,7 @@ export default function EnquirySheet({ label, title, questions, write, kind, ext
           {questions.map((q, i) => (
             <fieldset key={q.name} className="brief__q">
               <legend>
-                <span className="brief__n" aria-hidden="true">{i + 1}.</span> {q.title}
+                <span className="brief__n" aria-hidden="true">{i + 1}.</span> {q.label ?? q.title}
                 {q.hint && <span className="brief__hint"> {q.hint}</span>}
               </legend>
               <div className="brief__options">
@@ -131,6 +141,7 @@ export default function EnquirySheet({ label, title, questions, write, kind, ext
                     type={q.multi ? "checkbox" : "radio"}
                     name={q.name}
                     value={o}
+                    label={display(o)}
                     checked={q.multi ? answers[q.name].includes(o) : answers[q.name] === o}
                     onToggle={(value) => toggle(q, value)}
                   />
@@ -145,14 +156,12 @@ export default function EnquirySheet({ label, title, questions, write, kind, ext
 
           {sent ? (
             <div className="slip__done" role="status">
-              <p className="slip__stamp">Sent!</p>
+              <p className="slip__stamp">{s.sent}</p>
               <p>
-                {via === "email"
-                  ? "Check your inbox for a confirmation. We reply within one working day."
-                  : "We will message you on WhatsApp within one working day."}
+                {via === "email" ? s.sentEmail : s.sentWhatsapp}
               </p>
               <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="btn btn--primary">
-                <FiCalendar aria-hidden /> Book a call now
+                <FiCalendar aria-hidden /> {s.bookNow}
               </a>
             </div>
           ) : (
@@ -160,10 +169,10 @@ export default function EnquirySheet({ label, title, questions, write, kind, ext
               <p className="slip__text">{write(answers)}</p>
 
               <fieldset className="slip__via">
-                <legend>Reply to me by</legend>
+                <legend>{s.replyBy}</legend>
                 {[
-                  ["email", "Email", FiMail],
-                  ["whatsapp", "WhatsApp", FaWhatsapp],
+                  ["email", s.email, FiMail],
+                  ["whatsapp", s.whatsapp, FaWhatsapp],
                 ].map(([value, name, Icon]) => (
                   <label key={value} className={via === value ? "is-on" : undefined}>
                     <input
@@ -188,8 +197,8 @@ export default function EnquirySheet({ label, title, questions, write, kind, ext
                 name="contact"
                 type={via === "email" ? "email" : "tel"}
                 autoComplete={via === "email" ? "email" : "tel"}
-                aria-label={via === "email" ? "Your email address" : "Your WhatsApp number with country code"}
-                placeholder={via === "email" ? "you@company.com" : "+44 7700 900123"}
+                aria-label={via === "email" ? s.emailLabel : s.whatsappLabel}
+                placeholder={via === "email" ? s.emailPlaceholder : "+44 7700 900123"}
                 maxLength={160}
                 value={contact}
                 onChange={(e) => {
@@ -207,15 +216,15 @@ export default function EnquirySheet({ label, title, questions, write, kind, ext
                   name="note"
                   rows={3}
                   maxLength={1000}
-                  aria-label="Your name or a note (optional)"
-                  placeholder="Your name, a link, anything useful"
+                  aria-label={s.noteLabel}
+                  placeholder={s.notePlaceholder}
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
                   autoFocus
                 />
               ) : (
                 <button type="button" className="slip__add" onClick={() => setNoteOpen(true)}>
-                  + add your name or a note
+                  {s.addNote}
                 </button>
               )}
 
@@ -225,13 +234,13 @@ export default function EnquirySheet({ label, title, questions, write, kind, ext
               </div>
 
               <button type="submit" className="btn btn--primary slip__send" disabled={status === "sending"}>
-                {status === "sending" ? "Sending…" : <>Send request <FiArrowUpRight aria-hidden /></>}
+                {status === "sending" ? s.sending : <>{s.send} <FiArrowUpRight aria-hidden /></>}
               </button>
               <p className="slip__foot">{foot}</p>
 
               {status === "failed" && (
                 <div className="slip__failed" role="alert">
-                  <p>{FAILED_NOTE}</p>
+                  <p>{s.failed}</p>
                   <SendFallback subject={subject} body={summary} />
                 </div>
               )}

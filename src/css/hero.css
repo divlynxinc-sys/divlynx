@@ -1,7 +1,7 @@
 .hero {
   position: relative;
   overflow-x: clip;
-  padding-top: calc(var(--nav-h) + clamp(48px, 7vw, 96px));
+  padding-top: calc(var(--nav-h) + clamp(24px, 4vw, 56px));
   padding-bottom: clamp(56px, 7vw, 96px);
 }
 

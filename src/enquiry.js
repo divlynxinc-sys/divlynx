@@ -24,8 +24,5 @@ export async function sendEnquiry(payload) {
   }
 }
 
-export const FAILED_NOTE =
-  "We could not confirm that your message was sent. It is still here, so you can try again or send it another way:";
-
 /** Strips the characters that make a message dangerous to render elsewhere. */
 export const cleanInput = (s) => s.replace(/[<>]/g, "").trim();

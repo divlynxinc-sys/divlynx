@@ -4,7 +4,7 @@
    the body face at full contrast.
    ========================================================================== */
 
-.cases { padding-top: clamp(124px, 13vw, 170px); }
+.cases { padding-top: clamp(100px, 10.5vw, 136px); }
 
 /* ---- header: title + contents page ---- */
 

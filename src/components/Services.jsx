@@ -19,7 +19,8 @@ import {
 } from "../icons.jsx";
 import { isAutoScrolling } from "../site";
 import "../css/services.css";
-import Scribble from "./Scribble";
+import Rich from "../i18n/Rich";
+import { fill, localized, useI18n } from "../i18n/index.js";
 
 const GROUPS = [
   {
@@ -128,16 +129,25 @@ const GROUPS = [
   },
 ];
 
-const ALL = GROUPS.flatMap((g) => g.items.map((item) => ({ ...item, group: g.name })));
+/* The English above is overlaid with home.services.groups (by position) and
+   home.services.items (by slug) from the page's language. */
+function groupsFor(t) {
+  const s = t.home.services;
+  return GROUPS.map((g, gi) => {
+    const group = localized(g, s.groups?.[gi]);
+    return { ...group, items: g.items.map((item) => ({ ...localized(item, s.items?.[item.slug]), group: group.name })) };
+  });
+}
 
 const TICK = "M3 12.5 C 5 14.5, 7 16.5, 8.5 19 C 11.5 12, 15.5 6.5, 21 2.5";
 const CIRCLE = "M30 6 C 16 4, 5 13, 6 28 C 7 42, 20 52, 33 50 C 46 48, 54 37, 51 23 C 49 12, 40 5, 26 7";
 const UNDERLINE = "M3 9 C 50 4, 120 3, 197 8";
 
 function MoreLink({ item }) {
+  const { t } = useI18n();
   return (
     <Link to={`/services/${item.slug}`} className="tlink svc__more">
-      More about {item.title} <FiArrowUpRight aria-hidden />
+      {fill(t.home.services.more, { name: item.title })} <FiArrowUpRight aria-hidden />
     </Link>
   );
 }
@@ -189,8 +199,11 @@ function Binding() {
 }
 
 export default function Services() {
-  const [active, setActive] = useState(ALL[0].title);
-  const current = ALL.find((s) => s.title === active) ?? ALL[0];
+  const { t } = useI18n();
+  const groups = groupsFor(t);
+  const all = groups.flatMap((g) => g.items);
+  const [active, setActive] = useState(all[0].slug);
+  const current = all.find((s) => s.slug === active) ?? all[0];
 
   return (
     <section id="services" className="band svc">
@@ -198,18 +211,16 @@ export default function Services() {
       <div className="shell">
         <header className="sec-head">
           <h2 className="display h2 reveal">
-            One studio for the <Scribble variant="underline">automation</Scribble> and the software it runs on.
+            <Rich text={t.home.services.title} />
           </h2>
           <p className="lede reveal" style={{ "--reveal-delay": "80ms" }}>
-            Divlynx is an AI automation and software development company. Most teams end up with an
-            AI vendor, a web agency and an app shop that never talk to each other. We do all three,
-            so the pieces fit.
+            {t.home.services.lede}
           </p>
         </header>
 
         <div className="svc__layout">
           <div className="svc__index">
-            {GROUPS.map((group) => (
+            {groups.map((group) => (
               <div key={group.name} className="svc__group reveal">
                 <div className="svc__group-head">
                   <h3 className="svc__group-name">{group.name}</h3>
@@ -217,16 +228,16 @@ export default function Services() {
                 </div>
                 <ul className="svc__list">
                   {group.items.map((item) => {
-                    const isActive = item.title === active;
-                    const panelId = `svc-panel-${item.title.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}`;
+                    const isActive = item.slug === active;
+                    const panelId = `svc-panel-${item.slug}`;
                     return (
-                      <li key={item.title} className={`svc__row${isActive ? " is-active" : ""}`}>
+                      <li key={item.slug} className={`svc__row${isActive ? " is-active" : ""}`}>
                         <button
                           type="button"
                           className="svc__btn"
                           aria-expanded={isActive}
                           aria-controls={panelId}
-                          onClick={() => setActive(item.title)}
+                          onClick={() => setActive(item.slug)}
                           onPointerEnter={(e) => {
                             // Hover previews on mouse only; touch relies on the tap. Skipped while a
                             // nav link is scrolling the page, so the passing cursor does not
@@ -236,7 +247,7 @@ export default function Services() {
                               !isAutoScrolling() &&
                               window.matchMedia("(min-width: 901px)").matches
                             ) {
-                              setActive(item.title);
+                              setActive(item.slug);
                             }
                           }}>
                           {isActive && (
@@ -284,7 +295,7 @@ export default function Services() {
             <Binding />
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
-                key={current.title}
+                key={current.slug}
                 className="svc-detail__inner"
                 initial={{ opacity: 0, y: 12, filter: "blur(6px)" }}
                 animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}

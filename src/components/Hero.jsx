@@ -4,6 +4,8 @@ import { FiArrowUpRight, FiNote } from "../icons.jsx";
 import PainList from "./PainList";
 import Pen from "./Pen";
 import { scrollToId } from "../site";
+import { useI18n } from "../i18n/index.js";
+import Rich from "../i18n/Rich";
 import "../css/hero.css";
 
 /* Each word rises out of its own mask. Plain CSS so it runs on first paint of
@@ -33,7 +35,9 @@ function usePenHandOff(heroRef) {
     if (!from || !to) return undefined;
 
     const land = () => { to.dataset.landed = ""; };
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !to.animate) {
+    // Right-to-left pages hide the headline pencils (index.css): just place it.
+    const rtl = document.documentElement.dir === "rtl";
+    if (rtl || window.matchMedia("(prefers-reduced-motion: reduce)").matches || !to.animate) {
       land();
       return undefined;
     }
@@ -78,11 +82,14 @@ function usePenHandOff(heroRef) {
 export default function Hero() {
   const ref = useRef(null);
   usePenHandOff(ref);
+  const { t } = useI18n();
+  const h = t.home.hero;
+  const lineOne = h.line1.split(" ").length;
 
   return (
     <section id="hero" ref={ref} className="hero" aria-labelledby="hero-title">
       <span className="glow" style={{ "--size": "760px", right: "-220px", top: "20%", "--dx": "-80px", "--dy": "40px" }} aria-hidden="true" />
-      <span className="glow glow--warm glow--soft" style={{ "--size": "520px", left: "-200px", top: "-120px", "--drift": "22s" }} aria-hidden="true" />
+      <span className="glow glow--soft" style={{ "--size": "520px", left: "-200px", top: "-120px", "--drift": "22s" }} aria-hidden="true" />
 
       <div className="shell hero__grid">
         <div className="hero__copy">
@@ -90,14 +97,14 @@ export default function Hero() {
               out "you into the ground" and writes "on autopilot." in under it.
               Read as one plain sentence. */}
           <h1 id="hero-title" className="display hero__title">
-            <span className="sr-only">Your business runs on autopilot.</span>
+            <span className="sr-only">{h.sr}</span>
             <span aria-hidden="true">
               <span className="hero__line">
-                <Words text="Your business runs" />
+                <Words text={h.line1} />
               </span>
               <span className="hero__line">
                 <span className="hero__struck">
-                  <Words text="you into the ground" start={3} />
+                  <Words text={h.struck} start={lineOne} />
                   <Pen className="hero__pen hero__pen--strike" />
                 </span>
               </span>
@@ -107,7 +114,7 @@ export default function Hero() {
                     <svg className="hero__caret" viewBox="0 0 30 22" focusable="false">
                       <path d="M3 20 L 15 4 L 27 20" pathLength="1" />
                     </svg>
-                    on autopilot.
+                    {h.fix}
                   </span>
                   <svg className="hero__spark" viewBox="0 0 40 40" focusable="false">
                     <path d="M8 22 L 2 25" pathLength="1" />
@@ -121,9 +128,7 @@ export default function Hero() {
           </h1>
 
           <p className="lede hero__lede">
-            We find the tasks <mark className="hl">draining your team</mark> and hand them to AI
-            agents that run them <strong>24/7</strong>. <strong>30+ projects</strong> shipped,
-            with the first release live in <strong>about 4 weeks</strong>.
+            <Rich text={h.lede} />
           </p>
 
           <div className="hero__actions">
@@ -134,26 +139,24 @@ export default function Hero() {
                 e.preventDefault();
                 scrollToId("#contact");
               }}>
-              Find what to automate <FiArrowUpRight aria-hidden />
+              {h.cta} <FiArrowUpRight aria-hidden />
             </a>
             <Link to="/free-automation-audit" className="btn btn--ghost">
-              <FiNote aria-hidden /> Get a free audit
+              <FiNote aria-hidden /> {h.audit}
             </Link>
             <p className="hero__note" aria-hidden="true">
               <svg viewBox="0 0 60 30" focusable="false">
                 <path d="M57 20 C 44 8, 24 27, 5 15" pathLength="1" />
                 <path d="M13 8.5 L 4.5 15 L 13 20.5" pathLength="1" />
               </svg>
-              no call needed,
+              {h.note1}
               <br />
-              just a written plan
+              {h.note2}
             </p>
           </div>
 
-          <ul className="hero__values" aria-label="What you get">
-            <li>Fewer manual hours</li>
-            <li>No missed leads</li>
-            <li>You own every workflow</li>
+          <ul className="hero__values" aria-label={h.valuesLabel}>
+            {h.values.map((v) => <li key={v}>{v}</li>)}
           </ul>
         </div>
 

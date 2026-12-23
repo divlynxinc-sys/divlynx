@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useI18n } from "../i18n/index.js";
 import "../css/scrolltop.css";
 
 export default function ScrollTop() {
+  const { t } = useI18n();
   const [show, setShow] = useState(false);
 
   useEffect(() => {
@@ -23,7 +25,7 @@ export default function ScrollTop() {
         <motion.button
           type="button"
           className="to-top"
-          aria-label="Back to top"
+          aria-label={t.toTop}
           onClick={toTop}
           initial={{ opacity: 0, y: 14, scale: 0.9 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}

@@ -1,5 +1,6 @@
 import { FiArrowUpRight, FiStar } from "../icons.jsx";
-import Scribble from "./Scribble";
+import Rich from "../i18n/Rich";
+import { fill, localized, useI18n } from "../i18n/index.js";
 import "../css/testimonials.css";
 
 /**
@@ -20,6 +21,7 @@ const ITEMS = [
 
 /** The text with one phrase marked, as if someone ran a pen over it. */
 function Marked({ text, phrase }) {
+  if (!phrase || !text.includes(phrase)) return text;
   const [before, after] = text.split(phrase);
   return <>{before}<mark>{phrase}</mark>{after}</>;
 }
@@ -36,21 +38,30 @@ const NOTES = [
 ];
 
 export default function Testimonials() {
+  const { t } = useI18n();
+  const q = t.home.quotes;
+  /* A client's quote is shown in their own words, in English, on every
+     language's page. Our own notes, labels and places are translated
+     (quotes.items, keyed by company). */
+  const items = ITEMS.map((item) => {
+    const own = localized(item, t.testimonials?.[item.company]);
+    return item.quote ? { ...own, quote: item.quote, mark: item.mark } : own;
+  });
   return (
     <section id="testimonials" className="band quotes" aria-labelledby="testimonials-title">
       <div className="shell">
         <header className="sec-head">
           <h2 id="testimonials-title" className="display h2 reveal">
-            Kind words and <Scribble variant="circle">real work</Scribble>.
+            <Rich text={q.title} variant="circle" />
           </h2>
           <p className="lede reveal" style={{ "--reveal-delay": "80ms" }}>
-            What clients told us, and what we built for them.
+            {q.lede}
           </p>
         </header>
 
         <div className="pinboard">
           <ul className="pinboard__notes">
-            {ITEMS.map((item, i) => {
+            {items.map((item, i) => {
               const n = NOTES[i % NOTES.length];
               const Tag = item.href ? "a" : "div";
               return (
@@ -71,12 +82,12 @@ export default function Testimonials() {
                     {item.quote ? (
                       <>
                         {item.rating && (
-                          <div className="sticky__stars" role="img" aria-label={`${item.rating} out of 5 stars`}>
+                          <div className="sticky__stars" role="img" aria-label={fill(q.stars, { n: item.rating })}>
                             {Array.from({ length: item.rating }, (_, s) => <FiStar key={s} aria-hidden />)}
                           </div>
                         )}
-                        <blockquote className="sticky__quote">“<Marked text={item.quote} phrase={item.mark} />”</blockquote>
-                        <p className="sticky__work">We built: {item.work}</p>
+                        <blockquote className="sticky__quote" lang="en" dir="ltr">“<Marked text={item.quote} phrase={item.mark} />”</blockquote>
+                        <p className="sticky__work">{fill(q.built, { work: item.work })}</p>
                       </>
                     ) : (
                       <>

@@ -31,21 +31,39 @@ export const SOCIAL = {
  * home page on phones (home.css); the phone menu opens that page instead.
  */
 export const NAV = [
-  { label: "Services", href: "#services", kind: "hash" },
-  { label: "Work", href: "#work", kind: "hash", page: "/work" },
-  { label: "Testimonials", href: "#testimonials", kind: "hash" },
-  { label: "Case studies", href: "/case-studies", kind: "route" },
-  { label: "Journal", href: "/blog", kind: "route" },
-  { label: "About", href: "/about", kind: "route" },
-  { label: "Team", href: "#team", kind: "hash", page: "/team" },
-  { label: "Careers", href: "/careers", kind: "route" },
-  { label: "FAQ", href: "/faq", kind: "route" },
-  { label: "Contact", href: "#contact", kind: "hash" },
+  { key: "services", label: "Services", href: "#services", kind: "hash" },
+  { key: "work", label: "Work", href: "#work", kind: "hash", page: "/work" },
+  { key: "testimonials", label: "Testimonials", href: "#testimonials", kind: "hash" },
+  { key: "team", label: "Team", href: "#team", kind: "hash", page: "/team" },
+  {
+    key: "resources",
+    label: "Resources",
+    kind: "group",
+    children: [
+      { key: "caseStudies", label: "Case studies", href: "/case-studies", kind: "route" },
+      { key: "journal", label: "Journal", href: "/blog", kind: "route" },
+    ],
+  },
+  {
+    key: "company",
+    label: "Company",
+    kind: "group",
+    children: [
+      { key: "about", label: "About", href: "/about", kind: "route" },
+      { key: "howWeWork", label: "How we work", href: "/how-we-work", kind: "route" },
+      { key: "careers", label: "Careers", href: "/careers", kind: "route" },
+      { key: "faq", label: "FAQ", href: "/faq", kind: "route" },
+    ],
+  },
+  { key: "contact", label: "Contact", href: "#contact", kind: "hash" },
 ];
+
+/** Every link in NAV with the groups opened up, for the footer and scroll-spy. */
+export const NAV_LINKS = NAV.flatMap((n) => n.children ?? [n]);
 
 /** The page to open instead of a home section, if this screen does not show it. */
 export function pageForHiddenSection(href) {
-  const page = NAV.find((n) => n.href === href)?.page;
+  const page = NAV_LINKS.find((n) => n.href === href)?.page;
   if (!page) return null;
   const section = document.querySelector(href);
   return section && section.getClientRects().length === 0 ? page : null;

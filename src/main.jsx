@@ -1,17 +1,25 @@
 import { StrictMode } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
+import "./css/fonts.css";
 import "./index.css";
 import App from "./App.jsx";
 import { isPostPath, preloadBlogPost } from "./routes/blogPostChunk";
+import { LocaleProvider, loadMessages } from "./i18n/index.js";
+import { basenameFor, splitLocale } from "./i18n/locales";
 
 const root = document.getElementById("root");
 
+// The language comes from the address and stays fixed: switching it loads a new page.
+const { locale, path } = splitLocale(window.location.pathname);
+
 const tree = (
   <StrictMode>
-    <BrowserRouter>
-      <App />
-    </BrowserRouter>
+    <LocaleProvider locale={locale}>
+      <BrowserRouter basename={basenameFor(locale) || undefined}>
+        <App />
+      </BrowserRouter>
+    </LocaleProvider>
   </StrictMode>
 );
 
@@ -32,7 +40,6 @@ window.addEventListener("vite:preloadError", (event) => {
   window.location.reload();
 });
 
-// Articles need their text before React attaches. If it cannot be loaded, the
-// prerendered article is still there to read.
-if (isPostPath(window.location.pathname)) preloadBlogPost().then(start, () => {});
-else start();
+// The page's language, and an article's text, must be here before React
+// attaches. If either cannot be loaded, the prerendered page is still there to read.
+Promise.all([loadMessages(locale), isPostPath(path) && preloadBlogPost()]).then(start, () => {});

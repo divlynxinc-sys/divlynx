@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { FiArrowUpRight } from "../icons.jsx";
-import Scribble from "./Scribble";
+import Rich from "../i18n/Rich";
+import { fill, localized, placeName, useI18n } from "../i18n/index.js";
 import "../css/work.css";
 
 /* Descriptions stay factual, swap in real numbers once you have them signed off. */
@@ -155,24 +156,28 @@ function lastWordWith(text, icon) {
 }
 
 export default function Work({ heading: Heading = "h2" }) {
+  const { t } = useI18n();
+  const w = t.home.work;
+  // Translations are keyed by client name (work.projects).
+  const projects = SHOWCASE_PROJECTS.map((p) => ({ ...localized(p, t.projects?.[p.client]), key: p.title }));
   return (
     <section id="work" className="band">
       <div className="shell">
         <div className="work__head">
           <div>
             <Heading className="display h2">
-              Shipped, live, and <Scribble variant="underline">still running</Scribble>.
+              <Rich text={w.title} />
             </Heading>
           </div>
           <Link to="/case-studies" className="btn btn--ghost work__cta">
-            {Heading === "h1" ? "Read the case studies" : "View all work"} <FiArrowUpRight aria-hidden />
+            {Heading === "h1" ? w.cases : w.all} <FiArrowUpRight aria-hidden />
           </Link>
         </div>
 
         <ul className="work__list">
-          {SHOWCASE_PROJECTS.map((p, i) => (
+          {projects.map((p, i) => (
             <li
-              key={p.title}
+              key={p.key}
               className="work__row reveal"
               style={{ "--reveal-delay": `${(i % 2) * 80}ms` }}>
               {p.href ? (
@@ -181,14 +186,14 @@ export default function Work({ heading: Heading = "h2" }) {
                   href={p.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`Open ${p.client} live website`}>
+                  aria-label={fill(w.open, { client: p.client })}>
                   <img
                     src={`${p.image}.webp`}
                     srcSet={`${p.image}-760.webp 760w, ${p.image}.webp 1400w`}
                     sizes="(max-width: 900px) 100vw, 680px"
                     width="1400"
                     height={p.imageHeight}
-                    alt={`${p.client} live product interface`}
+                    alt={fill(w.alt, { client: p.client })}
                     loading="lazy"
                     decoding="async"
                   />
@@ -200,7 +205,7 @@ export default function Work({ heading: Heading = "h2" }) {
                     sizes="(max-width: 900px) 100vw, 680px"
                     width="1363"
                     height={p.imageHeight}
-                    alt={`${p.client} point-of-sale interface`}
+                    alt={fill(w.altPos, { client: p.client })}
                     loading="lazy"
                     decoding="async"
                   />
@@ -221,15 +226,15 @@ export default function Work({ heading: Heading = "h2" }) {
                   {p.client}
                   <span>
                     {" "}
-                    · {p.kind}, {p.region}
+                    · {p.kind}{t.comma}{placeName(t, p.region)}
                   </span>
                 </p>
                 <p className="work__note">{p.note}</p>
                 <div className="work__scope">
-                  <span className="work__scope-label">Scope</span>
+                  <span className="work__scope-label">{w.scope}</span>
                   <ul className="work__tech">
-                    {p.tech.map((t) => (
-                      <li key={t}>{t}</li>
+                    {p.tech.map((tag) => (
+                      <li key={tag}>{tag}</li>
                     ))}
                   </ul>
                 </div>

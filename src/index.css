@@ -53,7 +53,7 @@
   /* Rhythm */
   --shell: 1240px;
   --gutter: clamp(16px, 4.5vw, 40px);
-  --section-y: clamp(72px, 9vw, 132px);
+  --section-y: clamp(60px, 7.5vw, 108px);
   --radius-sm: 6px;
   --radius: 10px;
   --radius-lg: 16px;
@@ -499,3 +499,60 @@ time {
 @media (min-width: 2400px) {
   :root { --shell: 1680px; }
 }
+
+/* ---------------------------------------------------------------- Arabic --
+   The site's faces have no Arabic letters, so Arabic pages use IBM Plex Sans
+   Arabic (loaded only there, see scripts/prerender.mjs). Arabic letters join,
+   so the tight tracking used on English headings would pull words apart. */
+html[lang="ar"] {
+  --font-display: "IBM Plex Sans Arabic", "Funnel Display", Arial, sans-serif;
+  --font-body: "IBM Plex Sans Arabic", "Funnel Sans", Arial, sans-serif;
+  --font-hand: "IBM Plex Sans Arabic", "Gochi Hand", sans-serif;
+}
+
+html[lang="ar"] body * { letter-spacing: 0 !important; }
+
+/* the navbar keeps its own face in English; Arabic needs the Arabic one there too */
+html[lang="ar"] .nav,
+html[lang="ar"] .drawer {
+  --font-display: "IBM Plex Sans Arabic", "Space Grotesk", sans-serif;
+}
+
+/* ------------------------------------------------------------------ RTL --
+   Arabic reads right to left. Things that point or travel along the line
+   (arrows, progress, handwriting being written in) are mirrored so they run
+   with the text. */
+html[dir="rtl"] svg.arrow,
+html[dir="rtl"] svg.arrow-back { scale: -1 1; }
+html[dir="rtl"] .btn:hover svg.arrow { transform: translate(-2px, -2px) rotate(-8deg); }
+html[dir="rtl"] .nav__progress,
+html[dir="rtl"] .solved__arrow svg,
+html[dir="rtl"] .flow__arrow:not([viewBox="0 0 40 46"]) { transform: scaleX(-1); }
+html[dir="rtl"] .proc__line-fill { transform-origin: 100% 0; }
+html[dir="rtl"] .flow__cap-main,
+html[dir="rtl"] .pains__fix { transform-origin: right; }
+
+/* handwriting is revealed from the right */
+html[dir="rtl"] .pains__strike { left: auto; right: -2%; transform: scaleX(-1); }
+html[dir="rtl"] .pains__fix { clip-path: inset(-30% 0 -30% 100%); }
+html[dir="rtl"] .pains__item.is-fixed .pains__fix { clip-path: inset(-30% -2% -30% -4%); }
+html[dir="rtl"] .js .hero__struck::after { animation-name: hero-wipe-rtl; }
+html[dir="rtl"] .js .hero__insert { animation-name: hero-write-rtl; }
+html[dir="rtl"] .hero__caret { scale: -1 1; }
+html[dir="rtl"] .hero__spark { left: auto; right: 100%; scale: -1 1; }
+@keyframes hero-wipe-rtl {
+  from { clip-path: inset(0 0 0 100%); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes hero-write-rtl {
+  from { opacity: 0; clip-path: inset(-20% 0 -20% 100%); }
+  1% { opacity: 1; }
+  to { opacity: 1; clip-path: inset(-20% 0 -20% -5%); }
+}
+/* the headline pencils write left to right, so in Arabic the pencil is simply
+   already lying on the notebook page (see usePenHandOff) */
+html[dir="rtl"] .hero__pen { display: none; }
+
+/* the side note by the hero buttons sits on the other side */
+html[dir="rtl"] .hero__note { left: auto; right: calc(100% + 76px); transform: rotate(4deg); }
+html[dir="rtl"] .hero__note svg { left: auto; right: -66px; transform: scaleX(-1); }

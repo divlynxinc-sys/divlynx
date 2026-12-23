@@ -267,8 +267,10 @@ export function findPost(slug) {
   return POSTS.find((p) => p.slug === slug) || null;
 }
 
-export function formatDate(iso) {
-  return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", {
+/** Date in the reader's language, with Western digits in Arabic too. */
+export function formatDate(iso, locale = "en") {
+  const tag = { en: "en-GB", ar: "ar-u-nu-latn" }[locale] ?? locale;
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString(tag, {
     day: "numeric",
     month: "long",
     year: "numeric",

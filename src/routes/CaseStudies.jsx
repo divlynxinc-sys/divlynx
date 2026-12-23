@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
 import { FiArrowUpRight } from "../icons.jsx";
 import "../css/case-studies.css";
-import Scribble from "../components/Scribble";
+import { fill, localized, placeName, useI18n } from "../i18n/index.js";
+import Rich from "../i18n/Rich";
 import { caseAnchor } from "../site";
 
 /** Live client projects only. Outcomes remain qualitative until a client has
@@ -261,6 +262,8 @@ function Mark({ d }) {
 }
 
 function CaseCard({ item, index }) {
+  const { t } = useI18n();
+  const c = t.casesPage;
   const shot = SHOTS[item.client];
   const hasImage = Boolean(item.image || shot);
   const image = item.image || `/assets/projects/${shot}-760.webp`;
@@ -279,7 +282,7 @@ function CaseCard({ item, index }) {
         </div>
         <h2 className="case__title">{item.title}</h2>
         <p className="case__client">
-          {item.client} · {item.region}
+          {item.client} · {placeName(t, item.region)}
         </p>
 
         {hasImage && item.href && (
@@ -305,7 +308,7 @@ function CaseCard({ item, index }) {
               sizes="(max-width: 900px) 100vw, 460px"
               width={item.imageWidth || 760}
               height={item.imageHeight || 480}
-              alt={`${item.client} point-of-sale interface`}
+              alt={fill(c.posAlt, { client: item.client })}
               loading="lazy"
               decoding="async"
             />
@@ -314,15 +317,15 @@ function CaseCard({ item, index }) {
 
         {item.href && (
           <a className="btn btn--ghost case__live" href={item.href} target="_blank" rel="noopener noreferrer">
-            Visit live website <FiArrowUpRight aria-hidden />
+            {c.live} <FiArrowUpRight aria-hidden />
           </a>
         )}
       </header>
 
       <div className="case__body">
-        <dl className="case__numbers" aria-label="The build in numbers">
-          {item.numbers.map((n) => (
-            <div key={n.label}>
+        <dl className="case__numbers" aria-label={c.numbers}>
+          {item.numbers.map((n, i) => (
+            <div key={i}>
               <dt>{n.label}</dt>
               <dd>{n.value}</dd>
             </div>
@@ -330,13 +333,13 @@ function CaseCard({ item, index }) {
         </dl>
 
         <div className="case__block">
-          <h3 className="case__label">the problem</h3>
+          <h3 className="case__label">{c.problem}</h3>
           <p className="case__challenge">{item.challenge}</p>
         </div>
 
         <div className="case__blocks">
           <div className="case__block">
-            <h3 className="case__label">what we built</h3>
+            <h3 className="case__label">{c.built}</h3>
             <ul className="case__list">
               {item.built.map((b) => (
                 <li key={b}><Mark d={TICK} />{b}</li>
@@ -345,7 +348,7 @@ function CaseCard({ item, index }) {
           </div>
 
           <div className="case__block">
-            <h3 className="case__label">the outcome</h3>
+            <h3 className="case__label">{c.outcome}</h3>
             <ul className="case__list case__list--out">
               {item.outcome.map((o) => (
                 <li key={o}><Mark d={ARROW} />{o}</li>
@@ -354,14 +357,14 @@ function CaseCard({ item, index }) {
           </div>
         </div>
 
-        <ul className="case__stack" aria-label="Scope">
+        <ul className="case__stack" aria-label={c.scope}>
           {item.stack.map((t) => <li key={t}>{t}</li>)}
         </ul>
 
         {item.quote && (
           <figure className="case__quote">
             <span className="case__pin" aria-hidden="true" />
-            <blockquote>“{item.quote}”</blockquote>
+            <blockquote lang="en" dir="ltr">“{item.quote}”</blockquote>
             <figcaption>{item.client}</figcaption>
           </figure>
         )}
@@ -371,30 +374,38 @@ function CaseCard({ item, index }) {
 }
 
 export default function CaseStudies() {
+  const { t } = useI18n();
+  const c = t.casesPage;
+  /* Translations (cases, keyed by client) replace the text; a client's
+     quote is always shown in their own words. `numbers` are translated as
+     labels only, the values stay. */
+  const cases = CASES.map((item) => {
+    const over = t.cases?.[item.client];
+    const own = localized(item, over && { ...over, numbers: undefined });
+    const labels = over?.numbers ?? [];
+    return { ...own, quote: item.quote, numbers: item.numbers.map((n, i) => ({ ...n, label: labels[i] ?? n.label })) };
+  });
   return (
     <section className="band cases">
       <div className="shell">
         <header className="cases__head">
           <div>
             <h1 className="display h1">
-              What the work <Scribble variant="underline">actually</Scribble> looked like.
+              <Rich text={c.title} />
             </h1>
-            <p className="lede cases__lede">
-              Real client projects: the problem, what we delivered, and the product now running in
-              production.
-            </p>
-            <p className="cases__counted">Numbers describe what we built, as of December 2026.</p>
+            <p className="lede cases__lede">{c.lede}</p>
+            <p className="cases__counted">{c.counted}</p>
           </div>
 
-          <nav className="cases__contents" aria-label="Case studies on this page">
-            <p className="cases__contents-title">contents</p>
+          <nav className="cases__contents" aria-label={c.contents}>
+            <p className="cases__contents-title">{c.contentsTitle}</p>
             <ol>
-              {CASES.map((c, i) => (
-                <li key={c.client}>
-                  <a href={`#${caseAnchor(c.client)}`}>
+              {cases.map((item, i) => (
+                <li key={item.client}>
+                  <a href={`#${caseAnchor(item.client)}`}>
                     <span className="cases__contents-n">{i + 1}.</span>
-                    <span className="cases__contents-name">{c.client}</span>
-                    <span className="cases__contents-kind">{c.service}</span>
+                    <span className="cases__contents-name">{item.client}</span>
+                    <span className="cases__contents-kind">{item.service}</span>
                   </a>
                 </li>
               ))}
@@ -403,19 +414,17 @@ export default function CaseStudies() {
         </header>
 
         <div className="cases__grid">
-          {CASES.map((item, i) => (
-            <CaseCard key={item.title} item={item} index={i} />
+          {cases.map((item, i) => (
+            <CaseCard key={item.client} item={item} index={i} />
           ))}
         </div>
 
         <aside className="cases__cta">
           <span className="case__pin" aria-hidden="true" />
-          <h2 className="display cases__cta-title">Recognise your own problem in one of these?</h2>
-          <p className="cases__cta-sub">
-            Tell us what is breaking and we will tell you honestly whether it is worth building.
-          </p>
+          <h2 className="display cases__cta-title">{c.ctaTitle}</h2>
+          <p className="cases__cta-sub">{c.ctaSub}</p>
           <Link to="/#contact" className="btn btn--primary">
-            Start a project <FiArrowUpRight aria-hidden />
+            {c.cta} <FiArrowUpRight aria-hidden />
           </Link>
         </aside>
       </div>

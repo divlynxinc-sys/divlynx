@@ -104,6 +104,13 @@
   background: rgba(255, 255, 255, 0.045);
 }
 
+/* group triggers are buttons, styled exactly like the links */
+.nav__link--group {
+  border: 0;
+  background: none;
+  cursor: default;
+}
+
 /* current page: orange text (the progress line already draws under the bar) */
 .nav__link.is-active {
   color: var(--amber-ink);
@@ -182,6 +189,10 @@
 .nav-mega--services .nav-mega__columns { column-gap: 62px; }
 
 .nav-mega__column { min-width: 0; }
+
+/* a group's menu: a short single-column list */
+.nav-mega--compact { width: 230px; padding-bottom: 14px; }
+.nav-mega--compact .nav-mega__columns { grid-template-columns: 1fr; }
 
 .nav-mega__column ul { display: grid; }
 
@@ -361,6 +372,17 @@
 }
 
 .drawer__link:active { transform: translateX(4px); }
+
+/* grouped links (resources, company) under a small handwritten heading */
+.drawer__group { margin-top: 14px; }
+
+.drawer__group-label {
+  margin: 0 0 2px;
+  font-family: var(--font-hand);
+  font-size: 1.1rem;
+  line-height: 1;
+  color: var(--muted);
+}
 
 /* handwritten number sitting in the margin */
 .drawer__index {

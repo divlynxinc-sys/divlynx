@@ -7,7 +7,7 @@
 
 .leaf {
   position: relative;
-  padding-top: clamp(124px, 12vw, 168px);
+  padding-top: clamp(100px, 10vw, 136px);
   padding-bottom: clamp(56px, 7vw, 96px);
 }
 

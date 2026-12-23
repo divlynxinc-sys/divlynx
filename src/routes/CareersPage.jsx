@@ -1,77 +1,43 @@
 import { FiArrowUpRight } from "../icons.jsx";
 import { EMAIL } from "../site";
-import Scribble from "../components/Scribble";
 import { LeafNum, LeafSection, LeafTick } from "../components/Leaf";
+import { useI18n } from "../i18n/index.js";
+import Rich from "../i18n/Rich";
 import "../css/careers-page.css";
 
-const PATHS = [
-  {
-    title: "Engineering",
-    text: "Frontend, backend, mobile, cloud, automation, AI, and quality engineering.",
-  },
-  {
-    title: "Design & product",
-    text: "Product thinking, research, user experience, interface design, and content systems.",
-  },
-  {
-    title: "Growth & operations",
-    text: "Client partnerships, sales, marketing, SEO, paid media, and studio operations.",
-  },
-];
-
-const VALUES = [
-  ["Ownership", "You understand the problem and stay involved through delivery."],
-  ["Craft", "You care about clarity, reliability, and details customers actually notice."],
-  ["Curiosity", "You learn quickly, ask useful questions, and share what you discover."],
-  ["AI judgment", "You prompt with clear intent, verify every important output, and use AI where it adds value without outsourcing responsibility."],
-  ["Learn by building", "You can adopt a new stack or tool while implementing real work, then document the lessons for the rest of the team."],
-  ["Honesty", "You communicate early, give context, and do not hide difficult news."],
-];
-
-const PROCESS = [
-  ["Introduce yourself", "Send your CV, portfolio, GitHub, or examples of work that show how you think."],
-  ["Meet the team", "A focused conversation about your experience, interests, and the kind of work you want to do."],
-  ["Practical review", "A role-relevant discussion or compact exercise. No unpaid production work and no trick questions."],
-  ["Clear decision", "You receive a direct answer, useful feedback where possible, and next steps in writing."],
-];
-
+/* The email is written to us, so it stays in English. */
 const subject = encodeURIComponent("Careers at Divlynx");
 const body = encodeURIComponent("Hi Divlynx team,\n\nI would like to introduce myself for future opportunities.\n\nRole area:\nPortfolio / LinkedIn / GitHub:\nA short note about me:\n");
 const APPLY_HREF = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
 
 export default function CareersPage() {
+  const { t } = useI18n();
+  const c = t.careers;
   return (
     <div className="leaf careers-page">
       <div className="shell">
         <header className="leaf__intro">
-          <p className="leaf__label">careers at divlynx</p>
+          <p className="leaf__label">{c.label}</p>
           <h1 className="display leaf__title">
-            Do work you can <Scribble variant="underline">point to</Scribble>.
+            <Rich text={c.title} />
           </h1>
           <div className="leaf__intro-foot">
             <div>
-              <p className="lede">
-                We are building a small, senior team that cares about useful software, direct
-                communication, and taking responsibility from first idea through launch.
-              </p>
+              <p className="lede">{c.lede}</p>
               <div className="leaf__actions">
                 <a className="btn btn--primary" href={APPLY_HREF}>
-                  Introduce yourself <FiArrowUpRight aria-hidden />
+                  {c.introduce} <FiArrowUpRight aria-hidden />
                 </a>
-                <a className="tlink" href="#hiring">How hiring works</a>
+                <a className="tlink" href="#hiring">{c.how}</a>
               </div>
             </div>
           </div>
         </header>
 
-        <LeafSection
-          id="disciplines"
-          label="where you could fit"
-          title="Different disciplines. One delivery team."
-          note="Everyone works close to the client and the product, whatever their speciality.">
+        <LeafSection id="disciplines" label={c.pathsLabel} title={c.pathsTitle} note={c.pathsNote}>
           <ol className="leaf-list">
-            {PATHS.map((path, index) => (
-              <li key={path.title}>
+            {c.paths.map((path, index) => (
+              <li key={index}>
                 <LeafNum>{index + 1}</LeafNum>
                 <div>
                   <h3>{path.title}</h3>
@@ -82,13 +48,9 @@ export default function CareersPage() {
           </ol>
         </LeafSection>
 
-        <LeafSection
-          id="values"
-          className="leaf-section--stacked"
-          label="what matters here"
-          title="How we show up for the work.">
+        <LeafSection id="values" className="leaf-section--stacked" label={c.valuesLabel} title={c.valuesTitle}>
           <ul className="leaf-ticks leaf-ticks--3">
-            {VALUES.map(([title, text]) => (
+            {c.values.map(([title, text]) => (
               <li key={title}>
                 <LeafTick />
                 <div>
@@ -100,13 +62,9 @@ export default function CareersPage() {
           </ul>
         </LeafSection>
 
-        <LeafSection
-          id="hiring"
-          label="how hiring works"
-          title="A straightforward process, with no theatre."
-          note="Four steps, each one with a clear outcome. You will always know where you stand.">
+        <LeafSection id="hiring" label={c.hiringLabel} title={c.hiringTitle} note={c.hiringNote}>
           <ol className="leaf-list leaf-steps">
-            {PROCESS.map(([title, text], index) => (
+            {c.process.map(([title, text], index) => (
               <li key={title}>
                 <LeafNum>{index + 1}</LeafNum>
                 <div>
@@ -121,24 +79,21 @@ export default function CareersPage() {
         <LeafSection
           id="apply"
           className="careers-apply"
-          label="open applications"
-          title="Do not see a listed role?"
-          note="Show us the work you are proud of and where you could add value. We read every introduction."
+          label={c.applyLabel}
+          title={c.applyTitle}
+          note={c.applyNote}
           aside={
             <div className="leaf__actions">
               <a className="btn btn--primary" href={APPLY_HREF}>
-                Introduce yourself <FiArrowUpRight aria-hidden />
+                {c.introduce} <FiArrowUpRight aria-hidden />
               </a>
             </div>
           }>
-          <aside className="leaf-note careers-apply__note" aria-label="What to include">
+          <aside className="leaf-note careers-apply__note" aria-label={c.sendLabel}>
             <span className="leaf-note__pin" aria-hidden="true" />
-            <p className="leaf-note__title">what to send</p>
+            <p className="leaf-note__title">{c.sendTitle}</p>
             <ul>
-              <li>The kind of role you are looking for</li>
-              <li>Your CV or LinkedIn profile</li>
-              <li>Portfolio, GitHub, or work you are proud of</li>
-              <li>A short note about how you like to work</li>
+              {c.send.map((item) => <li key={item}>{item}</li>)}
             </ul>
           </aside>
         </LeafSection>

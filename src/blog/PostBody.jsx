@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import { useI18n } from "../i18n/index.js";
 
 /** The heading nearest the middle of a post, so an insert never splits a section. */
 function middleHeading(blocks) {
@@ -10,6 +11,7 @@ function middleHeading(blocks) {
 
 /** Renders the structured blocks defined in posts.js, with `insert` placed mid-article. */
 export default function PostBody({ blocks, insert }) {
+  const { t } = useI18n();
   const insertAt = insert ? middleHeading(blocks) : -1;
 
   return (
@@ -54,14 +56,14 @@ export default function PostBody({ blocks, insert }) {
           case "note":
             return (
               <aside key={i} className="prose__note">
-                <span className="prose__note-label" aria-hidden="true">note</span>
+                <span className="prose__note-label" aria-hidden="true">{t.blog.note}</span>
                 {block.text}
               </aside>
             );
           case "sources":
             return (
               <section key={i} className="prose__sources" aria-labelledby={`sources-${i}`}>
-                <h2 id={`sources-${i}`}>Sources and further reading</h2>
+                <h2 id={`sources-${i}`}>{t.blog.sources}</h2>
                 <ul>
                   {block.items.map((source) => (
                     <li key={source.href}>

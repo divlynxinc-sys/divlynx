@@ -1,56 +1,48 @@
 import { FiArrowUpRight } from "../icons.jsx";
-import EnquirySheet, { Written } from "../components/EnquirySheet";
+import EnquirySheet, { Slip } from "../components/EnquirySheet";
 import FaqList from "../components/FaqList";
-import Scribble from "../components/Scribble";
 import { LeafNum, LeafSection } from "../components/Leaf";
 import { AUDIT_HOURS, AUDIT_TASKS, AUDIT_TOOLS } from "../data/enquiry";
+import { useI18n } from "../i18n/index.js";
+import Rich from "../i18n/Rich";
 import { scrollToId } from "../site";
 import "../css/service-page.css";
 
-const QUESTIONS = [
-  { name: "tasks", title: "Which jobs eat your week?", hint: "circle any", options: AUDIT_TASKS, multi: true },
-  { name: "hours", title: "How many hours a week do they take, all together?", options: AUDIT_HOURS.map((h) => h.label) },
-  { name: "tools", title: "What do you use today?", hint: "circle any", options: AUDIT_TOOLS, multi: true },
-];
-
-const PLAN = [
-  { title: "What to automate first", body: "The jobs worth starting with, in order, and why." },
-  { title: "How it could work", body: "The steps for each one, and how it would fit the tools you already use." },
-  { title: "A rough cost", body: "A price range for building it, and any running costs to expect." },
-  { title: "What to leave alone", body: "Jobs that are better kept with a person, or that a simple setting could fix." },
-];
-
-const FAQS = [
-  { q: "Is the audit really free?", a: "Yes. There is no charge and no obligation. If you want us to build something afterwards, we agree a written scope and price first." },
-  { q: "Do I have to join a call?", a: "No. We can do it all by email or WhatsApp. We may send a question or two if something is unclear." },
-  { q: "Do you need access to our systems?", a: "No. Your answers are enough for the audit. Please do not send passwords or customer records." },
-];
-
-const write = ({ tasks, hours, tools }) => {
-  const yearly = AUDIT_HOURS.find((h) => h.label === hours)?.yearly;
-  return (
-    <>
-      Hi Divlynx, please audit <Written>{tasks.join(", ").toLowerCase() || "our repeat work"}</Written>.
-      {yearly && <> It takes us {hours.toLowerCase()} a week. That is <Written>{yearly}</Written> hours a year!</>}
-      {tools.length > 0 && <> We use <Written>{tools.join(", ")}</Written>.</>}
-    </>
-  );
-};
-
 export default function Audit() {
+  const { locale, t } = useI18n();
+  const a = t.audit;
+  // Answers are sent in English (the server checks them) and shown translated.
+  const show = (o) => t.options[o] ?? o;
+  // German nouns keep their capital letter inside a sentence.
+  const inSentence = (o) => (locale === "de" ? show(o) : show(o).toLocaleLowerCase(locale));
+
+  const questions = [
+    { name: "tasks", title: "Which jobs eat your week?", label: a.qTasks, hint: a.circleAny, options: AUDIT_TASKS, multi: true },
+    { name: "hours", title: "How many hours a week do they take, all together?", label: a.qHours, options: AUDIT_HOURS.map((h) => h.label) },
+    { name: "tools", title: "What do you use today?", label: a.qTools, hint: a.circleAny, options: AUDIT_TOOLS, multi: true },
+  ];
+
+  const write = ({ tasks, hours, tools }) => {
+    const yearly = AUDIT_HOURS.find((h) => h.label === hours)?.yearly;
+    return (
+      <>
+        <Slip text={a.write} values={{ tasks: tasks.map(inSentence).join(t.comma) || a.ourWork }} />
+        {yearly && <Slip text={a.writeHours} values={{ hours: inSentence(hours), yearly: a.yearly[yearly] ?? yearly }} />}
+        {tools.length > 0 && <Slip text={a.writeTools} values={{ tools: tools.map(show).join(t.comma) }} />}
+      </>
+    );
+  };
+
   return (
     <div className="leaf service-page">
       <div className="shell">
         <header className="leaf__intro">
-          <p className="leaf__label">free, no call needed</p>
+          <p className="leaf__label">{a.label}</p>
           <h1 className="display leaf__title">
-            A free automation audit, <Scribble variant="underline">in writing</Scribble>.
+            <Rich text={a.title} />
           </h1>
           <div className="leaf__intro-foot">
-            <p className="lede">
-              Not ready for a call? Tell us where the hours go. We will write back with what to
-              automate first, what it could cost and what to leave alone.
-            </p>
+            <p className="lede">{a.lede}</p>
           </div>
           <div className="leaf__actions">
             <a
@@ -60,25 +52,26 @@ export default function Audit() {
                 e.preventDefault();
                 scrollToId("#brief");
               }}>
-              Get my free audit <FiArrowUpRight aria-hidden />
+              {a.cta} <FiArrowUpRight aria-hidden />
             </a>
           </div>
         </header>
 
         <EnquirySheet
-          label="takes about a minute"
-          title="Circle where the hours go."
-          questions={QUESTIONS}
+          label={a.sheetLabel}
+          title={a.sheetTitle}
+          questions={questions}
           write={write}
+          display={show}
           kind="audit"
           subject="Free automation audit"
-          foot="Free, no call needed. Yearly hours assume 50 working weeks."
+          foot={a.foot}
         />
 
-        <LeafSection id="plan" label="what you get" title="A short plan you can use with or without us">
+        <LeafSection id="plan" label={a.planLabel} title={a.planTitle}>
           <ol className="leaf-list">
-            {PLAN.map((item, i) => (
-              <li key={item.title}>
+            {a.plan.map((item, i) => (
+              <li key={i}>
                 <LeafNum>{i + 1}</LeafNum>
                 <div>
                   <h3>{item.title}</h3>
@@ -89,8 +82,8 @@ export default function Audit() {
           </ol>
         </LeafSection>
 
-        <LeafSection id="questions" label="good to know" title="Common questions">
-          <FaqList items={FAQS} headingLevel={3} />
+        <LeafSection id="questions" label={a.faqLabel} title={a.faqTitle}>
+          <FaqList items={a.faqs} headingLevel={3} />
         </LeafSection>
       </div>
     </div>

@@ -8,7 +8,7 @@
 .post,
 .not-found {
   --prose: #d6d2ca; /* 13:1 on the page, softer than pure --text for long reading */
-  padding-top: clamp(124px, 13vw, 170px);
+  padding-top: clamp(100px, 10.5vw, 136px);
 }
 
 /* shared pin for paper notes */

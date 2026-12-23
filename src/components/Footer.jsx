@@ -1,13 +1,16 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { FiArrowUpRight, FiInstagram, FiLinkedin, FiMail, FiMapPin, FiPhone } from "../icons.jsx";
+import { FiArrowUpRight, FiMail, FiMapPin, FiPhone } from "../icons.jsx";
+import { InstagramLogo, LinkedInLogo } from "./BrandIcons";
 import Logo from "./Logo";
 import Tagline from "./Tagline";
-import { CALENDLY, EMAIL, NAV, OFFICE, PHONE, PHONE_HREF, SOCIAL, pageForHiddenSection, scrollToId } from "../site";
+import { CALENDLY, EMAIL, NAV_LINKS, PHONE, PHONE_HREF, SOCIAL, pageForHiddenSection, scrollToId } from "../site";
 import { SERVICES, servicePath } from "../data/services";
 import "../css/footer.css";
-import Scribble from "./Scribble";
+import { useI18n } from "../i18n/index.js";
+import Rich from "../i18n/Rich";
 
 export default function Footer() {
+  const { t } = useI18n();
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const onHome = pathname === "/";
@@ -38,20 +41,20 @@ export default function Footer() {
         {!onHome && (
           <div className="foot__cta">
             <h2 className="display foot__headline">
-              Got a process that should <Scribble variant="underline">run itself</Scribble>?
+              <Rich text={t.footer.headline} />
             </h2>
             <div className="foot__cta-side">
-              <p className="foot__sub">One call. We will tell you honestly whether it is worth building.</p>
+              <p className="foot__sub">{t.footer.sub}</p>
               <div className="foot__cta-actions">
                 <Link to="/#contact" className="btn btn--primary">
-                  Start a project <FiArrowUpRight aria-hidden />
+                  {t.nav.startProject} <FiArrowUpRight aria-hidden />
                 </Link>
                 <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="btn btn--ghost">
-                  Book a call
+                  {t.nav.bookCall}
                 </a>
                 {!pathname.startsWith("/free-automation-audit") && (
                   <Link to="/free-automation-audit" className="tlink foot__audit">
-                    Not ready for a call? Get a free audit
+                    {t.footer.audit}
                   </Link>
                 )}
               </div>
@@ -64,49 +67,51 @@ export default function Footer() {
             <Logo variant="stacked" className="foot__logo" />
             <Tagline className="foot__tagline" />
             <p className="foot__blurb">
-              An AI automation and software development company in Islamabad, building for clients worldwide.
+              {t.footer.blurb}
             </p>
             <address className="foot__contact">
               <a href={`mailto:${EMAIL}`}><FiMail aria-hidden /><span>{EMAIL}</span></a>
               <a href={`tel:${PHONE_HREF}`}><FiPhone aria-hidden /><span>{PHONE}</span></a>
-              <span><FiMapPin aria-hidden /><span>{OFFICE}</span></span>
+              <span><FiMapPin aria-hidden /><span>{t.office}</span></span>
             </address>
             <div className="foot__social">
-              <a href={SOCIAL.linkedin} target="_blank" rel="noopener noreferrer" aria-label="Divlynx on LinkedIn">
-                <FiLinkedin aria-hidden />
+              <a href={SOCIAL.linkedin} target="_blank" rel="noopener noreferrer" aria-label={t.footer.linkedin}>
+                <LinkedInLogo aria-hidden />
               </a>
-              <a href={SOCIAL.instagram} target="_blank" rel="noopener noreferrer" aria-label="Divlynx on Instagram">
-                <FiInstagram aria-hidden />
+              <a href={SOCIAL.instagram} target="_blank" rel="noopener noreferrer" aria-label={t.footer.instagram}>
+                <InstagramLogo aria-hidden />
               </a>
             </div>
           </div>
 
-          <nav className="foot__col" aria-label="Services">
-            <h3 className="foot__col-title">Services</h3>
+          <nav className="foot__col" aria-label={t.footer.servicesTitle}>
+            <h3 className="foot__col-title">{t.footer.servicesTitle}</h3>
             <ul>
               {SERVICES.map((s) => (
-                <li key={s.slug}><Link to={servicePath(s)}>{s.name}</Link></li>
+                <li key={s.slug}><Link to={servicePath(s)}>{t.serviceNames[s.slug] ?? s.name}</Link></li>
               ))}
-              <li><Link to="/services">All services</Link></li>
-              <li><Link to="/free-automation-audit">Free automation audit</Link></li>
+              <li><Link to="/services">{t.footer.allServices}</Link></li>
+              <li><Link to="/free-automation-audit">{t.footer.freeAudit}</Link></li>
             </ul>
           </nav>
 
-          <nav className="foot__col" aria-label="Company">
-            <h3 className="foot__col-title">Company</h3>
+          <nav className="foot__col" aria-label={t.footer.companyTitle}>
+            <h3 className="foot__col-title">{t.footer.companyTitle}</h3>
             <ul>
-              {NAV.map((n) => (
+              {NAV_LINKS.map((n) => (
                 <li key={n.href}>
-                  {n.kind === "route" ? <Link to={n.href}>{n.label}</Link> : hashLink(n.href, n.label, n.href)}
+                  {n.kind === "route" ? <Link to={n.href}>{t.nav[n.key]}</Link> : hashLink(n.href, t.nav[n.key], n.href)}
                 </li>
               ))}
             </ul>
           </nav>
         </div>
 
+        <div className="foot__wordmark" aria-hidden="true" />
+
         <div className="foot__bar">
-          <p>© {new Date().getFullYear()} Divlynx Pvt. Ltd. Islamabad, working worldwide.</p>
-          <Link to="/privacy">Privacy & cookies</Link>
+          <p>© {new Date().getFullYear()} Divlynx Pvt. Ltd. {t.footer.bar}</p>
+          <Link to="/privacy">{t.footer.privacy}</Link>
         </div>
       </div>
     </footer>

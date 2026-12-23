@@ -25,8 +25,6 @@ export {
   PiCalendarBlank as FiCalendar,
   PiNotePencil as FiNote,
   PiWhatsappLogo as FaWhatsapp,
-  PiInstagramLogo as FiInstagram,
-  PiLinkedinLogo as FiLinkedin,
   PiPhone as FiPhone,
   PiMapPin as FiMapPin,
   PiStarFill as FiStar,

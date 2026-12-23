@@ -4,69 +4,42 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { FiArrowUpRight, FiCalendar, FiChevronDown, FiMenu, FiX } from "../icons.jsx";
 import Logo from "./Logo";
 import Tagline from "./Tagline";
-import { CALENDLY, EMAIL, NAV, PHONE, PHONE_HREF, pageForHiddenSection, scrollToId } from "../site";
+import { CALENDLY, EMAIL, NAV, NAV_LINKS, PHONE, PHONE_HREF, pageForHiddenSection, scrollToId } from "../site";
 import { SERVICES, servicePath } from "../data/services";
+import LangSwitch from "./LangSwitch";
+import { useI18n } from "../i18n/index.js";
 import "../css/navbar.css";
 
-const serviceLinks = (services) => services.map((s) => ({ label: s.name, href: servicePath(s) }));
 const SERVICES_SPLIT = Math.ceil(SERVICES.length / 2);
 
-const NAV_DRAWERS = {
-  "#services": {
-    label: "Services",
-    viewAll: "/services",
-    columns: [
-      { title: "Services", links: serviceLinks(SERVICES.slice(0, SERVICES_SPLIT)) },
-      { title: "More services", links: serviceLinks(SERVICES.slice(SERVICES_SPLIT)) },
-    ],
-  },
-  "/case-studies": {
-    label: "Selected case studies",
-    columns: [
-      {
-        title: "Products & platforms",
-        links: [
-          { label: "Sincere Capital", note: "Property platform", href: "/case-studies#case-sincere-capital" },
-          { label: "JobSynk AI", note: "AI career product", href: "/case-studies#case-jobsynk-ai" },
-          { label: "JeeUstaad", note: "Services marketplace", href: "/case-studies#case-jeeustaad" },
-        ],
-      },
-      {
-        title: "Web & commerce",
-        links: [
-          { label: "After Realism", note: "Geospatial consultancy", href: "/case-studies#case-after-realism" },
-          { label: "Range Fit Gym", note: "Membership platform", href: "/case-studies#case-range-fit-gym" },
-          { label: "MetaStore", note: "Subscriptions marketplace", href: "/case-studies#case-metastore" },
-        ],
-      },
-    ],
-  },
-  "/blog": {
-    label: "Journal topics",
-    columns: [
-      {
-        title: "Latest",
-        links: [
-          { label: "Website cost in Pakistan", href: "/blog/website-cost-in-pakistan" },
-          { label: "Automate WhatsApp messages", href: "/blog/how-to-automate-whatsapp-messages" },
-          { label: "Not showing up on Google?", href: "/blog/why-is-my-website-not-showing-on-google" },
-        ],
-      },
-      {
-        title: "Popular",
-        links: [
-          { label: "Claude AI in production", href: "/blog/claude-ai-in-production" },
-          { label: "What makes an AI agent", href: "/blog/what-makes-an-ai-agent" },
-          { label: "n8n vs Zapier vs Make", href: "/blog/n8n-vs-zapier-vs-make" },
-        ],
-      },
-    ],
-  },
-};
+/** The menu under each top-level item, in the reader's language. */
+function drawersFor(t) {
+  const serviceLinks = (list) => list.map((s) => ({ label: t.serviceNames[s.slug] ?? s.name, href: servicePath(s) }));
+  const drawers = {
+    services: {
+      viewAll: "/services",
+      viewAllLabel: t.nav.viewAllServices,
+      columns: [
+        { title: "services", links: serviceLinks(SERVICES.slice(0, SERVICES_SPLIT)) },
+        { title: "more-services", links: serviceLinks(SERVICES.slice(SERVICES_SPLIT)) },
+      ],
+    },
+  };
+  // A group has no page of its own: its menu is just its links.
+  for (const group of NAV.filter((n) => n.kind === "group")) {
+    drawers[group.key] = {
+      compact: true,
+      columns: [{ title: group.key, links: group.children.map((c) => ({ label: t.nav[c.key], href: c.href })) }],
+    };
+  }
+  return drawers;
+}
+
+const navKey = (item) => item.key;
 
 function NavMega({ item, drawer, onHash, onClose }) {
   return (
-    <div className={`nav-mega nav-mega--${item.label.toLowerCase().replaceAll(" ", "-")}`}>
+    <div className={`nav-mega nav-mega--${item.key}${drawer.compact ? " nav-mega--compact" : ""}`}>
       <div className="nav-mega__columns">
         {drawer.columns.map((column) => (
           <div key={column.title} className="nav-mega__column">
@@ -91,18 +64,18 @@ function NavMega({ item, drawer, onHash, onClose }) {
           </div>
         ))}
       </div>
-      <div className="nav-mega__foot">
-        {item.kind === "hash" && !drawer.viewAll ? (
-          <a href={item.href} onClick={(event) => onHash(event, item.href)}>View all {item.label.toLowerCase()} <FiArrowUpRight /></a>
-        ) : (
-          <Link to={drawer.viewAll ?? item.href} onClick={onClose}>View all {item.label.toLowerCase()} <FiArrowUpRight /></Link>
-        )}
-      </div>
+      {drawer.viewAll && (
+        <div className="nav-mega__foot">
+          <Link to={drawer.viewAll} onClick={onClose}>{drawer.viewAllLabel} <FiArrowUpRight /></Link>
+        </div>
+      )}
     </div>
   );
 }
 
 export default function Navbar() {
+  const { t } = useI18n();
+  const drawers = drawersFor(t);
   const [open, setOpen] = useState(false);
   const [lifted, setLifted] = useState(false);
   const [active, setActive] = useState("");
@@ -130,19 +103,21 @@ export default function Navbar() {
   useEffect(() => {
     if (!onHome) {
       // Longest match first, so /blog/a-post still lights up /blog.
-      const section = NAV.find((n) => n.page && pathname.startsWith(n.page));
+      const section = NAV_LINKS.find((n) => n.page && pathname.startsWith(n.page));
       if (section) {
         setActive(section.href);
         return;
       }
-      const route = NAV.filter((n) => n.kind === "route")
+      const route = NAV_LINKS.filter((n) => n.kind === "route")
         .sort((a, b) => b.href.length - a.href.length)
         .find((n) => pathname.startsWith(n.href));
       setActive(route ? route.href : pathname.startsWith("/services") ? "#services" : "");
       return;
     }
 
-    const sections = NAV.filter((n) => n.kind === "hash")
+    // Coming back from another page: forget its link until a section scrolls into view.
+    setActive("");
+    const sections = NAV_LINKS.filter((n) => n.kind === "hash")
       .map((n) => document.querySelector(n.href))
       .filter(Boolean);
     if (!sections.length) return;
@@ -191,7 +166,7 @@ export default function Navbar() {
     setTimeout(() => scrollToId(href), wasOpen ? 240 : 0);
   };
 
-  const isActive = (item) => (item.kind === "route" ? active === item.href : active === item.href);
+  const isActive = (item) => (item.children ? item.children.some((c) => c.href === active) : active === item.href);
 
   return (
     <>
@@ -204,24 +179,32 @@ export default function Navbar() {
           <a
             href={onHome ? "#hero" : "/#hero"}
             className="nav__brand"
-            aria-label="Divlynx — think, build, automate — home"
+            aria-label={t.nav.home}
             onClick={(event) => goHash(event, "#hero")}>
             <Logo />
             <Tagline as="span" className="nav__brand-tagline" />
           </a>
 
-          <nav className="nav__links" aria-label="Primary">
+          <nav className="nav__links" aria-label={t.nav.primary}>
             {NAV.map((item) => {
-              const drawer = NAV_DRAWERS[item.href];
+              const drawer = drawers[navKey(item)];
               return (
-                <div key={item.href} className={`nav__item${drawer ? " has-drawer" : ""}`}>
-                  {item.kind === "route" ? (
+                <div key={navKey(item)} className={`nav__item${drawer ? " has-drawer" : ""}`}>
+                  {item.kind === "group" ? (
+                <button
+                  type="button"
+                  className={`nav__link nav__link--group${isActive(item) ? " is-active" : ""}`}
+                  aria-haspopup="true">
+                  {t.nav[item.key]}
+                  <FiChevronDown className="nav__link-chevron" aria-hidden />
+                </button>
+              ) : item.kind === "route" ? (
                 <Link
                   to={item.href}
                   className={`nav__link${isActive(item) ? " is-active" : ""}`}
                   aria-haspopup={drawer ? "true" : undefined}
                   onClick={() => setOpen(false)}>
-                  {item.label}
+                  {t.nav[item.key]}
                   {drawer && <FiChevronDown className="nav__link-chevron" aria-hidden />}
                 </Link>
               ) : (
@@ -230,7 +213,7 @@ export default function Navbar() {
                   className={`nav__link${isActive(item) ? " is-active" : ""}`}
                   aria-haspopup={drawer ? "true" : undefined}
                   onClick={(e) => goHash(e, item.href)}>
-                  {item.label}
+                  {t.nav[item.key]}
                   {drawer && <FiChevronDown className="nav__link-chevron" aria-hidden />}
                 </a>
                   )}
@@ -241,13 +224,14 @@ export default function Navbar() {
           </nav>
 
           <div className="nav__end">
+            <LangSwitch />
             <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="btn btn--primary nav__cta">
-              Book a call
+              {t.nav.bookCall}
             </a>
             <button
               type="button"
               className="nav__burger"
-              aria-label={open ? "Close menu" : "Open menu"}
+              aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
               aria-expanded={open}
               onClick={() => setOpen((v) => !v)}>
               {open ? <FiX /> : <FiMenu />}
@@ -281,44 +265,52 @@ export default function Navbar() {
               className="drawer__panel"
               role="dialog"
               aria-modal="true"
-              aria-label="Menu"
+              aria-label={t.nav.menu}
               initial={{ y: -18, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: -18, opacity: 0 }}
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}>
-              {NAV.map((item, i) => {
-                const inner = (
-                  <>
-                    <span className="drawer__index">{i + 1}.</span>
-                    <span className="drawer__label">{item.label}</span>
-                  </>
-                );
-                return item.kind === "route" ? (
-                  <motion.div
-                    key={item.href}
-                    initial={{ opacity: 0, x: -14 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.06 + i * 0.05, duration: 0.35 }}>
-                    <Link
-                      to={item.href}
-                      className={`drawer__link${isActive(item) ? " is-active" : ""}`}
-                      aria-current={isActive(item) ? "page" : undefined}
-                      onClick={() => setOpen(false)}>
-                      {inner}
-                    </Link>
-                  </motion.div>
-                ) : (
-                  <motion.a
-                    key={item.href}
-                    href={onHome ? item.href : `/${item.href}`}
-                    className={`drawer__link${isActive(item) ? " is-active" : ""}`}
-                    onClick={(e) => goHash(e, item.href)}
-                    initial={{ opacity: 0, x: -14 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.06 + i * 0.05, duration: 0.35 }}>
-                    {inner}
-                  </motion.a>
+              {NAV.map((item) => {
+                const links = item.children ?? [item];
+                return (
+                  <div key={navKey(item)} className={item.children ? "drawer__group" : undefined}>
+                    {item.children && <p className="drawer__group-label">{t.nav[item.key].toLowerCase()}</p>}
+                    {links.map((link) => {
+                      const n = NAV_LINKS.indexOf(link);
+                      const motionProps = {
+                        initial: { opacity: 0, x: -14 },
+                        animate: { opacity: 1, x: 0 },
+                        transition: { delay: 0.06 + n * 0.05, duration: 0.35 },
+                      };
+                      const inner = (
+                        <>
+                          <span className="drawer__index">{n + 1}.</span>
+                          <span className="drawer__label">{t.nav[link.key]}</span>
+                        </>
+                      );
+                      return link.kind === "route" ? (
+                        <motion.div key={link.href} {...motionProps}>
+                          <Link
+                            to={link.href}
+                            className={`drawer__link${isActive(link) ? " is-active" : ""}`}
+                            aria-current={isActive(link) ? "page" : undefined}
+                            onClick={() => setOpen(false)}>
+                            {inner}
+                          </Link>
+                        </motion.div>
+                      ) : (
+                        <motion.a
+                          key={link.href}
+                          href={onHome ? link.href : `/${link.href}`}
+                          className={`drawer__link${isActive(link) ? " is-active" : ""}`}
+                          onClick={(e) => goHash(e, link.href)}
+                          {...motionProps}>
+                          {inner}
+                        </motion.a>
+                      );
+                    })}
+                  </div>
                 );
               })}
 
@@ -326,17 +318,17 @@ export default function Navbar() {
                 className="drawer__foot"
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.12 + NAV.length * 0.05, duration: 0.4 }}>
+                transition={{ delay: 0.12 + NAV_LINKS.length * 0.05, duration: 0.4 }}>
                 <a
                   href={onHome ? "#contact" : "/#contact"}
                   className="btn btn--primary drawer__cta"
                   onClick={(e) => goHash(e, "#contact")}>
-                  Start a project <FiArrowUpRight aria-hidden />
+                  {t.nav.startProject} <FiArrowUpRight aria-hidden />
                 </a>
                 <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="btn btn--ghost drawer__call">
-                  <FiCalendar aria-hidden /> Book a call
+                  <FiCalendar aria-hidden /> {t.nav.bookCall}
                 </a>
-                <p className="drawer__reach">or reach us directly</p>
+                <p className="drawer__reach">{t.nav.reach}</p>
                 <a className="drawer__contact" href={`mailto:${EMAIL}`}>{EMAIL}</a>
                 <a className="drawer__contact" href={`tel:${PHONE_HREF}`}>{PHONE}</a>
               </motion.div>

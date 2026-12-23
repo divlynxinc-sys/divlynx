@@ -108,21 +108,18 @@
 
 .foot__bar a:hover { color: var(--text); }
 
-.foot__social { display: flex; gap: 8px; margin-top: 20px; }
+.foot__social { display: flex; gap: 10px; margin-top: 18px; margin-inline-start: -4px; }
 
 .foot__social a {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
-  border: 1px solid var(--line-hi);
-  border-radius: 50%;
-  color: var(--text-dim);
-  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+  padding: 4px;
+  border-radius: 8px;
+  transition: transform 0.2s, opacity 0.2s;
 }
 
-.foot__social a:hover { background: var(--amber); border-color: var(--amber); color: var(--ink); }
-.foot__social svg { width: 18px; height: 18px; }
+.foot__social a:hover { transform: translateY(-2px); }
+.foot__social svg { width: 24px; height: 24px; }
 
 @media (max-width: 900px) {
   .foot__cols { grid-template-columns: 1fr 1fr; }
@@ -139,3 +136,23 @@
   margin-top: 14px;
   font-size: 1.4rem;
 }
+
+/* The wordmark, full width and faint, above the bottom bar. A mask so the colour stays in CSS. */
+.foot__wordmark {
+  width: min(720px, 78%);
+  aspect-ratio: 1600 / 450;
+  margin: 24px auto 0;
+  /* Solid enough to read at the top, fading out toward the baseline. */
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.1) 55%, rgba(255, 255, 255, 0) 100%);
+  -webkit-mask: url("/assets/brand/divlynx-wordmark.webp") center / contain no-repeat;
+  mask: url("/assets/brand/divlynx-wordmark.webp") center / contain no-repeat;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* On wide screens the wordmark rises into the empty space beside the social icons. */
+@media (min-width: 900px) {
+  .foot__wordmark { margin-top: -72px; }
+}
+/* The wordmark already spaces the bar from the columns; keep the gap under it short. */
+.foot__wordmark + .foot__bar { margin-top: 28px; }

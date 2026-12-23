@@ -19,9 +19,11 @@ import Audit from "./routes/Audit";
 import NotFound from "./routes/NotFound";
 import Privacy from "./routes/Privacy";
 import TeamPage from "./routes/TeamPage";
+import HowWeWork from "./routes/HowWeWork";
 import WorkPage from "./routes/WorkPage";
 import CookieNotice from "./components/CookieNotice";
 import { metaForPath } from "./seo";
+import { useI18n } from "./i18n/index.js";
 import { pageForHiddenSection } from "./site";
 import { beforeSend, watchLeadClicks } from "./analytics";
 import useRevealOnScroll from "./hooks/useRevealOnScroll";
@@ -32,12 +34,24 @@ import "./css/sketch.css";
  * values are baked into the prerendered HTML; this only handles what happens
  * after a link click.
  */
+/* The prerendered pages already carry the language, direction and Arabic
+   font; the dev server serves one plain index.html, so set them here too. */
+function useDocumentLanguage() {
+  const { locale, dir } = useI18n();
+  useEffect(() => {
+    const root = document.documentElement;
+    root.lang = locale;
+    root.dir = dir;
+  }, [locale, dir]);
+}
+
 function useDocumentMeta() {
+  const { locale } = useI18n();
   const { pathname, hash } = useLocation();
   const navigate = useNavigate();
 
   useEffect(() => {
-    const meta = metaForPath(pathname);
+    const meta = metaForPath(pathname, locale);
     document.title = meta.title;
 
     const set = (selector, attr, value) => {
@@ -52,7 +66,7 @@ function useDocumentMeta() {
     set('meta[name="twitter:title"]', "content", meta.title);
     set('meta[name="twitter:description"]', "content", meta.description);
     set('meta[name="robots"]', "content", meta.noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1");
-  }, [pathname]);
+  }, [pathname, locale]);
 
   // Route changes start at the top; in-page hashes scroll to their target.
   useEffect(() => {
@@ -73,7 +87,9 @@ function useDocumentMeta() {
 }
 
 export default function App() {
+  const { t } = useI18n();
   useDocumentMeta();
+  useDocumentLanguage();
   const { pathname } = useLocation();
   useRevealOnScroll(pathname);
   useEffect(watchLeadClicks, []);
@@ -83,7 +99,7 @@ export default function App() {
        animation below, CSS alone cannot, since those are inline styles. */
     <MotionConfig reducedMotion="user">
       <a className="skip-link" href="#main">
-        Skip to content
+        {t.skip}
       </a>
 
       {/* Wobble filter for the hand-drawn frames behind project screenshots
@@ -106,6 +122,7 @@ export default function App() {
             <Route path="/services/:slug" element={<ServicePage />} />
             <Route path="/work" element={<WorkPage />} />
             <Route path="/team" element={<TeamPage />} />
+            <Route path="/how-we-work" element={<HowWeWork />} />
             <Route path="/free-automation-audit" element={<Audit />} />
             <Route path="/about" element={<About />} />
             <Route path="/careers" element={<CareersPage />} />
