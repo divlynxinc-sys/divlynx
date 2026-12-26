@@ -264,7 +264,7 @@ const CASES = [
 /* Live screenshots shared with the home page's work section */
 const SHOTS = {
   "Sincere Capital": "sincere-estate-project-v2",
-  "Cricket Tickets 3D": "cricket-tickets-3d-v2",
+  "Cricket Tickets 3D": "cricket-tickets-3d-v3",
   "JobSynk AI": "jobsynk-project-v2",
   Mise: "mise-project-v1",
   "Divlynx Pilates": "pilates-project-v1",
