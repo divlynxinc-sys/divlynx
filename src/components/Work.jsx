@@ -22,10 +22,10 @@ const PROJECTS = [
     title: "3D stadium ticket booking",
     kind: "3D web",
     region: "Pakistan",
-    note: "A concept demo for cricket in Pakistan. Fans explore 3D models of the Lahore, Karachi and Rawalpindi grounds, sit in any free seat and check the view before they book.",
+    note: "A 3D ticket booking experience for cricket fans in Pakistan, built with Three.js as a concept demo. Fans explore detailed models of the Lahore, Karachi and Rawalpindi grounds, compare enclosures by price and sit in any free seat to see the pitch from there. Each seat shows its distance to the pitch, viewing angle and afternoon sun, so fans know what they are paying for before they book a demo ticket.",
     tech: ["Three.js", "WebGL", "Seat selection", "Ticket booking"],
-    image: "/assets/projects/cricket-tickets-3d-v1",
-    imageHeight: 875,
+    image: "/assets/projects/cricket-tickets-3d-v2",
+    imageHeight: 621,
     href: "https://3d-ticket-booking-two.vercel.app/",
   },
   {
