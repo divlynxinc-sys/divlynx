@@ -228,6 +228,7 @@ const services = {
       { q: "¿Podéis trabajar en un juego que ya existe?", a: "Sí. Revisamos el proyecto, la versión del motor, el rendimiento y el trabajo pendiente, y acordamos una parte definida, como una función, una optimización o una actualización de la interfaz." },
       { q: "¿De quién son el juego y sus archivos fuente?", a: "El código del proyecto y los recursos creados para ti son tuyos. Los recursos con licencia de terceros y la tecnología del motor siguen sujetos a sus propios términos." },
     ],
+    cases: [{ client: "Cricket Tickets 3D", label: "Cricket Tickets 3D: asientos de estadio que puedes probar en 3D" }],
   },
   "pos-system-development": {
     name: "Sistemas TPV",

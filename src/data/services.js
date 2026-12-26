@@ -280,7 +280,7 @@ export const SERVICES = [
       { q: "Can you work on an existing game project?", a: "Yes. We review the project, engine version, performance and outstanding work, then agree a defined piece such as a feature, optimisation or interface update." },
       { q: "Who owns the game and its source files?", a: "You own the project code and the assets created for you. Licensed third-party assets and engine technology remain under their own terms." },
     ],
-    cases: [],
+    cases: [{ client: "Cricket Tickets 3D", label: "Cricket Tickets 3D: stadium seats you can try in 3D" }],
     posts: ["threejs-performance-guide-production-websites", "threejs-webgpu-react-three-fiber-what-to-choose"],
   },
   {

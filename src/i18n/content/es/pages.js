@@ -306,6 +306,15 @@ export default {
       outcome: ["Un canal de ventas activo donde los nuevos inmuebles llegan a posibles clientes", "Servicios de intermediación y cartera de inmuebles bajo una misma marca coherente", "Un camino más claro del primer interés a una conversación con el equipo de Sincere"],
       stack: ["Anuncios de inmuebles", "Interfaz responsive", "Captación de contactos", "Gestión de contenidos"],
     },
+    "Cricket Tickets 3D": {
+      service: "Concepto 3D interactivo",
+      title: "Mira la vista desde tu asiento antes de reservarlo",
+      numbers: ["estadios de críquet modelados en 3D", "gradas para elegir", "vistas de cámara por estadio"],
+      challenge: "Un plano de asientos muestra el nombre de la grada y un precio, pero no lo que verás desde allí. Creamos esta demo conceptual para mostrar cómo podría funcionar la venta de entradas de críquet en Pakistán si los aficionados pudieran sentarse antes en su sitio.",
+      built: ["Modelos 3D del Gaddafi Stadium de Lahore y de los estadios de Karachi y Rawalpindi, en el navegador con Three.js", "Selección de grada y asiento con filtro de precio y hasta cinco asientos juntos", "La vista desde cualquier asiento libre, con la distancia al pitch y al límite del campo, el ángulo y el sol de la tarde", "Luz de día, atardecer y noche, público opcional y vistas desde la cámara de televisión, el pitch y la galería", "Comparación de los asientos guardados y una entrada de demostración que se guarda como imagen"],
+      outcome: ["Los aficionados pueden valorar un asiento por su vista además de por su precio", "Elegir estadio, grada y asiento ocurre en una sola escena 3D continua", "La calidad de imagen se ajusta sola cuando el dispositivo va justo", "La demo no cobra y usa disponibilidad de ejemplo, así que cualquiera puede probar todo el recorrido"],
+      stack: ["Three.js", "WebGL", "Modelado 3D", "Selección de asientos", "Reserva de entradas"],
+    },
     "JobSynk AI": {
       service: "Desarrollo de producto con IA",
       title: "Un espacio para candidaturas construido en torno al puesto",

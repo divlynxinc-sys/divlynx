@@ -5,11 +5,11 @@ import { fill, localized, placeName, useI18n } from "../i18n/index.js";
 import Rich from "../i18n/Rich";
 import { caseAnchor } from "../site";
 
-/** Live client projects only. Outcomes remain qualitative until a client has
+/** Live client projects, plus our own concept demos, which must say so in the text. Outcomes remain qualitative until a client has
  * approved measurable commercial results for publication.
  * `numbers` describe what was built, never business results. They were counted
  * on the live products on 21 December 2026 (El Club and Melado B17: from the
- * delivered scope). Recount them when a product changes. */
+ * delivered scope; Cricket Tickets 3D: 26 December 2026). Recount them when a product changes. */
 const CASES = [
   {
     featured: true,
@@ -33,6 +33,30 @@ const CASES = [
     ],
     stack: ["Property listings", "Responsive UI", "Lead capture", "Content management"],
     href: "https://www.sincere-estate.nl/",
+  },
+  {
+    service: "Interactive 3D concept",
+    client: "Cricket Tickets 3D",
+    numbers: [{ value: "3", label: "cricket grounds modelled in 3D" }, { value: "44", label: "enclosures to choose from" }, { value: "7", label: "camera views of each ground" }],
+    region: "Pakistan",
+    title: "See the view from your seat before you book it",
+    challenge:
+      "A flat seating plan shows an enclosure name and a price, but not what you will see from the seat. We built this concept demo to show how cricket ticketing in Pakistan could work if fans could sit in the seat first.",
+    built: [
+      "3D models of Gaddafi Stadium in Lahore and the Karachi and Rawalpindi grounds, running in the browser with Three.js",
+      "Enclosure and seat selection with a price filter and up to five seats together",
+      "The view from any free seat, with its distance to the pitch and rope, viewing angle and afternoon sun",
+      "Day, dusk and night lighting, an optional crowd, and views from the TV camera, pitch and gallery",
+      "Side-by-side comparison of kept seats and a demo ticket to save as an image",
+    ],
+    outcome: [
+      "Fans can judge a seat by its view as well as its price",
+      "Choosing a ground, an enclosure and a seat happens in one continuous 3D scene",
+      "Picture quality adjusts itself when a device struggles to keep up",
+      "The demo takes no payments and uses sample availability, so anyone can try the full journey",
+    ],
+    stack: ["Three.js", "WebGL", "3D modelling", "Seat selection", "Ticket booking"],
+    href: "https://3d-ticket-booking-two.vercel.app/",
   },
   {
     service: "AI product development",
@@ -237,9 +261,11 @@ const CASES = [
   },
 ];
 
-/* Live screenshots shared with the home page's work section */
+/* Live screenshots shared with the home page's work section (Cricket Tickets 3D
+   shows the view from a seat here and the whole ground there) */
 const SHOTS = {
   "Sincere Capital": "sincere-estate-project-v2",
+  "Cricket Tickets 3D": "cricket-tickets-3d-seat-v1",
   "JobSynk AI": "jobsynk-project-v2",
   Mise: "mise-project-v1",
   "Divlynx Pilates": "pilates-project-v1",

@@ -228,6 +228,7 @@ const services = {
       { q: "Kunnen jullie aan een bestaand gameproject werken?", a: "Ja. We beoordelen het project, de engineversie, de prestaties en het resterende werk, en spreken dan een afgebakend deel af, zoals een functie, optimalisatie of UI-update." },
       { q: "Van wie zijn de game en de bronbestanden?", a: "Jij bent eigenaar van de projectcode en assets die voor jou gemaakt zijn. Gelicentieerde assets van derden en engine-technologie blijven onder hun eigen voorwaarden." },
     ],
+    cases: [{ client: "Cricket Tickets 3D", label: "Cricket Tickets 3D: stadionstoelen uitproberen in 3D" }],
   },
   "pos-system-development": {
     name: "Kassasystemen (POS)",

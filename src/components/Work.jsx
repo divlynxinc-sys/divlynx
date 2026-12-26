@@ -18,6 +18,17 @@ const PROJECTS = [
     href: "https://www.sincere-estate.nl/",
   },
   {
+    client: "Cricket Tickets 3D",
+    title: "3D stadium ticket booking",
+    kind: "3D web",
+    region: "Pakistan",
+    note: "A concept demo for cricket in Pakistan. Fans explore 3D models of the Lahore, Karachi and Rawalpindi grounds, sit in any free seat and check the view before they book.",
+    tech: ["Three.js", "WebGL", "Seat selection", "Ticket booking"],
+    image: "/assets/projects/cricket-tickets-3d-v1",
+    imageHeight: 875,
+    href: "https://3d-ticket-booking-two.vercel.app/",
+  },
+  {
     client: "Melado B17",
     title: "Restaurant point-of-sale system",
     kind: "POS",

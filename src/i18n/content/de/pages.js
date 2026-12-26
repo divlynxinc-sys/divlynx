@@ -306,6 +306,15 @@ export default {
       outcome: ["Ein aktiver Vertriebskanal, auf dem neue Objekte auf Interessenten treffen", "Maklerleistungen und Immobilienbestand unter einer einheitlichen Marke", "Ein klarerer Weg vom ersten Interesse zum Gespräch mit dem Sincere-Team"],
       stack: ["Immobilieninserate", "Responsive UI", "Lead-Erfassung", "Content-Management"],
     },
+    "Cricket Tickets 3D": {
+      service: "Interaktives 3D-Konzept",
+      title: "Sieh die Aussicht von deinem Platz, bevor du buchst",
+      numbers: ["Cricketstadien in 3D modelliert", "Blöcke zur Auswahl", "Kameraansichten pro Stadion"],
+      challenge: "Ein flacher Sitzplan zeigt den Namen eines Blocks und einen Preis, aber nicht, was du vom Platz aus siehst. Mit dieser Konzeptdemo zeigen wir, wie Cricket-Ticketing in Pakistan funktionieren könnte, wenn Fans vorher Probe sitzen können.",
+      built: ["3D-Modelle des Gaddafi Stadium in Lahore und der Stadien in Karachi und Rawalpindi, im Browser mit Three.js", "Block- und Sitzplatzwahl mit Preisfilter und bis zu fünf Plätzen nebeneinander", "Die Sicht von jedem freien Platz, mit Entfernung zu Pitch und Spielfeldgrenze, Blickwinkel und Nachmittagssonne", "Licht für Tag, Dämmerung und Nacht, zuschaltbares Publikum und Ansichten von TV-Kamera, Pitch und Galerie", "Vorgemerkte Plätze direkt vergleichen und ein Demo-Ticket als Bild speichern"],
+      outcome: ["Fans können einen Platz nach Sicht und Preis beurteilen", "Stadion, Block und Platz werden in einer durchgehenden 3D-Szene gewählt", "Die Bildqualität passt sich an, wenn ein Gerät nicht mithält", "Die Demo nimmt keine Zahlungen an und nutzt Beispielverfügbarkeiten, sodass jeder den ganzen Ablauf testen kann"],
+      stack: ["Three.js", "WebGL", "3D-Modellierung", "Sitzplatzwahl", "Ticketbuchung"],
+    },
     "JobSynk AI": {
       service: "KI-Produktentwicklung",
       title: "Ein Bewerbungs-Arbeitsbereich rund um die Stelle",

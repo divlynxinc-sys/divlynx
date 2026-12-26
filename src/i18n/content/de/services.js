@@ -228,6 +228,7 @@ const services = {
       { q: "Könnt ihr an einem bestehenden Spieleprojekt arbeiten?", a: "Ja. Wir prüfen Projekt, Engine-Version, Performance und die verbleibende Arbeit und vereinbaren dann einen klar umrissenen Teil, etwa ein Feature, eine Optimierung oder ein UI-Update." },
       { q: "Wem gehören das Spiel und die Quelldateien?", a: "Dir gehören der Projektcode und die für dich erstellten Assets. Lizenzierte Assets Dritter und die Engine-Technologie unterliegen weiterhin ihren eigenen Bedingungen." },
     ],
+    cases: [{ client: "Cricket Tickets 3D", label: "Cricket Tickets 3D: Stadionplätze in 3D ausprobieren" }],
   },
   "pos-system-development": {
     name: "Kassensysteme (POS)",

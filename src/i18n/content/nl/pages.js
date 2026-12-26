@@ -306,6 +306,15 @@ export default {
       outcome: ["Een actief verkoopkanaal waar nieuw aanbod potentiële klanten ontmoet", "Makelaarsdiensten en woningaanbod onder één consistent merk", "Een duidelijkere route van eerste interesse naar een gesprek met het Sincere-team"],
       stack: ["Woningaanbod", "Responsive UI", "Leads verzamelen", "Contentbeheer"],
     },
+    "Cricket Tickets 3D": {
+      service: "Interactief 3D-concept",
+      title: "Bekijk het uitzicht vanaf je stoel voordat je boekt",
+      numbers: ["cricketstadions in 3D gemodelleerd", "vakken om uit te kiezen", "camerastandpunten per stadion"],
+      challenge: "Een platte plattegrond toont de naam van een vak en een prijs, maar niet wat je vanaf je stoel ziet. We bouwden deze conceptdemo om te laten zien hoe cricketticketing in Pakistan kan werken als fans eerst op de stoel kunnen plaatsnemen.",
+      built: ["3D-modellen van het Gaddafi Stadium in Lahore en de stadions in Karachi en Rawalpindi, in de browser met Three.js", "Vak- en stoelkeuze met een prijsfilter en maximaal vijf stoelen naast elkaar", "Het uitzicht vanaf elke vrije stoel, met de afstand tot de pitch en de boundary, de kijkhoek en de middagzon", "Dag-, schemer- en avondlicht, optioneel publiek, en beelden vanaf de tv-camera, de pitch en de galerij", "Bewaarde stoelen naast elkaar vergelijken en een demoticket opslaan als afbeelding"],
+      outcome: ["Fans kunnen een stoel beoordelen op het uitzicht én de prijs", "Stadion, vak en stoel kiezen gebeurt in één doorlopende 3D-scène", "De beeldkwaliteit past zich aan als een apparaat het niet bijhoudt", "De demo neemt geen betalingen aan en gebruikt voorbeeldbeschikbaarheid, dus iedereen kan het hele traject proberen"],
+      stack: ["Three.js", "WebGL", "3D-modellering", "Stoelkeuze", "Tickets boeken"],
+    },
     "JobSynk AI": {
       service: "AI-productontwikkeling",
       title: "Een sollicitatiewerkplek gebouwd rond de functie",
